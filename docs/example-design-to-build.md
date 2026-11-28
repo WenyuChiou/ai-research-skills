@@ -23,6 +23,17 @@
 
 ## Shared starting point
 
+> **Readiness prerequisite (`research-hub` `v1.4.0+`).** As shipped,
+> [`example-design-brief.md`](example-design-brief.md) carries
+> `status: draft` and `placeholder_segments: [2, 3, 4]` (synthetic stub
+> content for §§2–4) and is **blocked** by `workflow_runtime` /
+> `check_design_brief_readiness` from active Stage 4/5 execution. Before
+> running either path on a real study, replace synthetic stubs with
+> genuine researcher decisions, set `placeholder_segments: []`, and
+> advance `status` to `reviewed` (or `confirmed` / `locked`). Treat the
+> `1-week-prototype` (`~100`-household) slice below as a bounded smoke
+> and feasibility check rather than confirmatory hypothesis testing.
+
 The input is [`example-design-brief.md`](example-design-brief.md) — a
 Stage 3a brief for a research question about LLM agents predicting
 household flood-adaptation adoption. Re-read it before either path:

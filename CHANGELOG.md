@@ -47,6 +47,26 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Staged upstream/dependent integration guidance with explicit structural,
   production-boundary, host-loading and research-quality verification limits.
 
+## [1.7.26] - 2026-11-28
+
+### Changed
+
+- Align the `research-workspace` cache observation with the released
+  `research-hub` `v1.4.0` / plugin `0.5.46` manifest at
+  `bd8369026de9fa4ee35334f2c23faccf51a273f3` (tree
+  `d9041d6533c73fc46e73fd4a69be68fce5e5b4fa`, manifest blob
+  `69e662675be4dba9c0ab6343ba0c7927d56f249c`), keeping the historical `0.5.20`
+  accepted-source baseline unchanged.
+- Update `catalog/skills.yml` (`updated: "2026-11-28"`),
+  `docs/accepted-source-verification.md`, `docs/glossary*.md`,
+  `docs/scientific-lifecycle*.md`, `docs/example-design-brief.md`, and
+  `docs/example-design-to-build.md` to document Stage 3 `v1.4.0` pragmatic
+  whole-brief approval (`reviewed` / `confirmed` / `locked` +
+  `placeholder_segments: []` + resolved §1 RQ), unified `.research/` and
+  `.research/projects/<id>/` layout parity, 7 research archetypes + Type C
+  `reframing`, Gate 1 `already_in_library` retention with `--rank-by
+  classic | dual`, redacted YAML diagnostics, and pilot stopping-rule framing.
+
 ## [1.7.25] - 2026-11-27
 
 ### Changed
@@ -2076,7 +2096,8 @@ Pinning `marketplace.json` plugin `ref` to `v0.1.0` is deferred — see
   matching, default-branch ↔ marketplace `ref` matching.
 - `LICENSE` — MIT.
 
-[Unreleased]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.25...HEAD
+[Unreleased]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.26...HEAD
+[1.7.26]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.25...v1.7.26
 [1.7.25]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.24...v1.7.25
 [1.7.24]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.23...v1.7.24
 [1.7.23]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.22...v1.7.23
