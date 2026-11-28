@@ -29,14 +29,16 @@ placeholder_segments: [2, 3, 4]
 >    Socratic dialog still ran for those segments, but the starting
 >    points came from the dossier — saving the researcher from
 >    re-articulating context the dossier already captured.
-> 3. **`placeholder_segments` (v0.3.15+)** — Segments 2-4 in this
->    example were filled by AI-generated stub content (not real
->    Socratic answers from a human) to exercise the Stage 3b handoff
->    in testing. The frontmatter `placeholder_segments: [2, 3, 4]`
->    flags this so downstream tools refuse to gate real research on
->    a brief whose segments are non-empty but synthetic. When all
->    five segments come from genuine Socratic dialog, leave the list
->    empty (`[]`).
+> 3. **`placeholder_segments` (v0.3.15+ / `research-hub` `v1.4.0+`)** —
+>    Segments 2-4 in this example were filled by AI-generated stub content
+>    (not real Socratic answers from a human) to exercise the Stage 3b
+>    handoff in testing. The frontmatter `placeholder_segments: [2, 3, 4]`
+>    (paired with `status: draft`) flags this so `check_design_brief_readiness`
+>    and downstream tools refuse to gate real research on a brief whose
+>    segments are non-empty but synthetic. Whole-brief pragmatic readiness
+>    requires frontmatter `status` in `reviewed | confirmed | locked`,
+>    explicit `placeholder_segments: []`, and a resolved §1 Sharpened RQ
+>    (optional `_TODO_` markers in §§2–5 emit non-blocking advisories).
 
 ## 1. Research question
 
@@ -48,11 +50,14 @@ a flood-protection measure within a 2-year window) at AUC > a
 discrete-choice baseline trained on the same features, by ≥ 0.05
 (p < 0.05, paired DeLong test).*
 
-**Falsification condition** (what would you observe if FALSE):
+**Falsification condition / pilot stopping rule** (what would you observe if the candidate fails the bar):
 The LLM-agent AUC fails to exceed the discrete-choice baseline by
-≥ 0.05 on the held-out set, OR the difference is not significant
-at p < 0.05. Either outcome falsifies "LLM agents add representational
-value over conventional ABM in this domain."
+≥ 0.05 on the held-out set, OR the difference does not clear p < 0.05
+on the paired DeLong test. Either outcome fails the pre-specified pilot
+go/no-go rule for this prototype setup — triggering abandonment or
+redesign before scaling up, rather than serving as statistical proof
+of zero representational value across the whole domain given the small
+sample size (`~100` households).
 
 **Smallest answerable version** (1-week prototype scope):
 One region (single FEMA flood zone or equivalent administrative unit),

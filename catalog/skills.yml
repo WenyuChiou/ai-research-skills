@@ -1,5 +1,5 @@
 version: 4
-updated: "2026-11-27"
+updated: "2026-11-28"
 catalog_name: ai-research-skills
 description: Curated AI skills for research workflows, literature management, academic writing, and multi-agent delegation.
 
@@ -142,6 +142,11 @@ families:
           show it). Also adds the absent-state rule (omit the
           `provenance:` block entirely when there's no upstream; do
           NOT write `provenance: {}` or `null`).
+          Sync note (`research-hub` `v1.4.0` / `0.5.46`): supports both
+          standalone `.research/` and `.research/projects/<id>/`;
+          records `provenance.brief_status` and `provenance.brief_sha256`,
+          while `context_audit` surfaces readiness blockers, selected
+          dossier/gap checks, and redacted PyYAML parse locations.
         lifecycle_status: active
         workflow_stages: [orient]
         runtime_mode: instructions
@@ -166,6 +171,9 @@ families:
           test-corpus/ai-agents-social-interaction/.research/orientation_memo.md.
           Followed the exact memo template in SKILL.md; read 0 source
           files outside .research/ (per skill's token-saving rule).
+          Sync note (`research-hub` `v1.4.0` / `0.5.46`): checks
+          `design_brief.md` whole-brief readiness and manifest provenance
+          freshness across standalone and Workspace project layouts.
         lifecycle_status: active
         workflow_stages: [orient]
         runtime_mode: instructions
@@ -238,6 +246,11 @@ families:
           duration establishes feasibility. This source-contract sync does
           not refresh the historical verification date/tier or establish
           a research-quality improvement.
+          Sync note (`research-hub` `v1.4.0` / `0.5.46`): adopts whole-brief
+          pragmatic approval (`status` in `reviewed | confirmed | locked`,
+          `placeholder_segments: []`, non-`_TODO_` §1 RQ; §§2–5 `_TODO_`s
+          emit non-blocking advisories), supports all 7 research archetypes,
+          and ships hardened `brief_to_docx.js` + `check_design_brief_readiness`.
         lifecycle_status: active
         workflow_stages: [scope, design]
         runtime_mode: instructions
@@ -477,6 +490,11 @@ families:
           update an installed Python wheel or establish command availability.
           This source-contract sync does not refresh the historical T1
           evidence or establish a research-quality improvement.
+          Sync note (`research-hub` `v1.4.0` / `0.5.46`): retains
+          `already_in_library` matches in Gate 1 `--screen` funnels with
+          5-stage counts, adds `--rank-by classic | dual`, supports Type C /
+          `reframing` contribution typing across `contribution-typing.md`
+          and `dossier_to_docx.js`, and removes artificial 2–3 gap quotas.
         lifecycle_status: active
         workflow_stages: [scope, discover]
         runtime_mode: hybrid
@@ -532,7 +550,13 @@ families:
         verified_on: "2026-08-30"
         verification_status: pass
         verification_tier: T2
-        verification_notes: 86 targeted structural/parity tests plus a deterministic HITL smoke.
+        verification_notes: |
+          86 targeted structural/parity tests plus a deterministic HITL smoke.
+          Sync note (`research-hub` `v1.4.0` / `0.5.46`): validates nested
+          `.research/projects/<id>/workflow_state.yml` via MCP with root/ID
+          containment, blocks unready briefs or brief/orient-only grounding
+          in `execute`/`write`/`release`, and exempts human stop/revise
+          decisions plus completed external-write reconciliation.
         lifecycle_status: active
         workflow_stages: [orient, scope, discover, synthesize, design, execute, write, release]
         runtime_mode: hybrid
