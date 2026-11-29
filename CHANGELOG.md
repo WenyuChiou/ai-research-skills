@@ -47,6 +47,25 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Staged upstream/dependent integration guidance with explicit structural,
   production-boundary, host-loading and research-quality verification limits.
 
+## [1.7.27] - 2026-11-29
+
+### Changed
+
+- Align the `academic-writing-skills` cache version with the released `1.7.0`
+  manifest at merged `main` commit `1077a61452232af0e9b22041b980da4d9073dd53`
+  (tree `e079f39c9e611022a53ca3af00425c0cbcb99264`, manifest blob
+  `1676fe38a97424fde99c7a48fefc8596e0f9fa80`), incorporating PR #56
+  deterministic `<= 4,500`-token manuscript architecture spine and context
+  envelope (`build_context_envelope.py`), partitioned numeric provenance and
+  `Class B` downstream orphan verifier (`verify_delegate_numbers.py`),
+  host-agnostic `Agent A -> Agent B` runner (`run_scoped_manuscript_pass.py` +
+  `manuscript-delegate-pass` alias), `PROSE018` inline numeric overload
+  diagnostic, and trilingual `en`/`zh-TW`/`zh-CN` two-stage evidence-value
+  triage.
+- Synchronize observation provenance notes, bilingual glossary version labels
+  (`1.7.27`), and exact-identity regression expectations. Historical
+  accepted-source pins (`1.3.24`) remain unchanged.
+
 ## [1.7.26] - 2026-11-28
 
 ### Changed
@@ -2096,7 +2115,8 @@ Pinning `marketplace.json` plugin `ref` to `v0.1.0` is deferred — see
   matching, default-branch ↔ marketplace `ref` matching.
 - `LICENSE` — MIT.
 
-[Unreleased]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.26...HEAD
+[Unreleased]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.27...HEAD
+[1.7.27]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.26...v1.7.27
 [1.7.26]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.25...v1.7.26
 [1.7.25]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.24...v1.7.25
 [1.7.24]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.23...v1.7.24
