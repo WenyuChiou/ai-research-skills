@@ -47,6 +47,27 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Staged upstream/dependent integration guidance with explicit structural,
   production-boundary, host-loading and research-quality verification limits.
 
+## [1.7.28] - 2026-11-30
+
+### Changed
+
+- Align the `research-workspace` cache observation with the released
+  `research-hub` `v1.5.0` / plugin `0.5.47` manifest at
+  `095db197e407a5b4b7a6d85108a1eb32c32f80ab` (tree
+  `93269299fa90bd4ee8571e71ab290ba4f58f3f3f`, manifest blob
+  `3324421b368bf1e0b8d052ef1160fa96290676cb`), keeping the historical `0.5.20`
+  accepted-source baseline unchanged.
+- Update `catalog/skills.yml` (`updated: "2026-11-30"`),
+  `docs/accepted-source-verification.md`, `docs/glossary*.md`, and
+  `docs/scientific-lifecycle*.md` to document Stage 4–6 `v1.5.0` additions:
+  `research-hub context check-scope` (`--write-snapshot` / `--before-snapshot`
+  / `--baseline-commit`), immutable `context record-run` execution receipts,
+  confirmatory `target_stage="confirmatory"` brief readiness gates, typed
+  `.paper/claims.yml` ↔ `.paper/figures.yml` (`tables[]`) reciprocity with
+  `manuscript_anchors` and `research-hub-check-claims` /
+  `research-hub-check-figures --strict`, and Workspace `decision-preview` /
+  exact `action_hash` approval binding.
+
 ## [1.7.27] - 2026-11-29
 
 ### Changed
@@ -2115,7 +2136,8 @@ Pinning `marketplace.json` plugin `ref` to `v0.1.0` is deferred — see
   matching, default-branch ↔ marketplace `ref` matching.
 - `LICENSE` — MIT.
 
-[Unreleased]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.27...HEAD
+[Unreleased]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.28...HEAD
+[1.7.28]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.27...v1.7.28
 [1.7.27]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.26...v1.7.27
 [1.7.26]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.25...v1.7.26
 [1.7.25]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.24...v1.7.25
