@@ -1,5 +1,5 @@
 version: 4
-updated: "2026-11-28"
+updated: "2026-11-30"
 catalog_name: ai-research-skills
 description: Curated AI skills for research workflows, literature management, academic writing, and multi-agent delegation.
 
@@ -100,6 +100,12 @@ families:
           2026-08-30 catalog update records codex-delegate +
           antigravity-delegate as the supported leaves and heterogeneous
           per-task results as the reconciliation surface.
+          Sync note (`research-hub` `v1.5.0` / `0.5.47`): pairs with
+          `research-hub context check-scope` (`--write-snapshot` pre-run
+          capture + `--before-snapshot` / `--baseline-commit` post-run
+          isolation covering `.research/`, `.paper/`, and `.git/` config/hooks),
+          Windows host `C:/...` path normalization, explicit builder-vs-evaluated
+          model attribution, and non-empirical Stage 4 acceptance checks.
         lifecycle_status: active
         workflow_stages: [execute, cross-cutting]
         runtime_mode: instructions
@@ -251,6 +257,11 @@ families:
           `placeholder_segments: []`, non-`_TODO_` §1 RQ; §§2–5 `_TODO_`s
           emit non-blocking advisories), supports all 7 research archetypes,
           and ships hardened `brief_to_docx.js` + `check_design_brief_readiness`.
+          Sync note (`research-hub` `v1.5.0` / `0.5.47`): adds
+          `target_stage="confirmatory"` readiness checks requiring resolved
+          §§3–4 items and falsification conditions (or `not-applicable: <reason>`)
+          before Stage 5 confirmatory execution, plus Central Theorem / Thesis
+          framing for formal and qualitative briefs.
         lifecycle_status: active
         workflow_stages: [scope, design]
         runtime_mode: instructions
@@ -321,6 +332,14 @@ families:
           evidence chain. Pure additive doc change; mirrored in
           skills_data; sentinel additions are documented as
           limitation rather than permanent solution.
+          Sync note (`research-hub` `v1.5.0` / `0.5.47`): adds
+          `manuscript_anchors` (separating prose locators from filesystem
+          `evidence_artifacts`), `evidence_type` / `run_ids` /
+          `execution_status` / `scientific_outcome`, `figures.schema.json`
+          (`source_data`, `generating_script`, `tables[]`, embedded
+          `document_sha256` + `embedded_locator`), and strict two-way claim ↔
+          display verification via `research-hub-check-claims` and
+          `research-hub-check-figures` (`--strict`).
         lifecycle_status: active
         workflow_stages: [synthesize, write]
         runtime_mode: instructions
@@ -557,6 +576,11 @@ families:
           containment, blocks unready briefs or brief/orient-only grounding
           in `execute`/`write`/`release`, and exempts human stop/revise
           decisions plus completed external-write reconciliation.
+          Sync note (`research-hub` `v1.5.0` / `0.5.47`): enforces
+          tamper-evident `context record-run` receipts, fail-closed symlink/junction
+          path guards across locks and workflow roots, preserved external-action
+          reconciliation states across revise/decline/cancel, and Workspace
+          `decision-preview` / exact `action_hash` approval binding.
         lifecycle_status: active
         workflow_stages: [orient, scope, discover, synthesize, design, execute, write, release]
         runtime_mode: hybrid
