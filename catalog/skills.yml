@@ -1,5 +1,5 @@
 version: 4
-updated: "2026-11-30"
+updated: "2026-12-01"
 catalog_name: ai-research-skills
 description: Curated AI skills for research workflows, literature management, academic writing, and multi-agent delegation.
 
@@ -629,6 +629,15 @@ families:
           qualitative, and computational manuscripts, and exact-package
           release gates without forcing IMRAD or unsupported mechanisms.
           Source v1.1.6 passed 12 tests.
+          2026-12-01 sync note (1.7.1, manifest-only commit `e13880e`): fixes
+          `_load_simple_yaml_records` in `scripts/build_context_envelope.py`
+          so PyYAML dict loading collects all list-of-dicts records (e.g.
+          `tables:` after empty `figures: []`) rather than returning early on
+          the first list key, mirrored across `en`/`zh-TW`/`zh-CN`; adapter
+          provenance records `adapter_version: 1.0.0`, `verified_files: 165`
+          (`manifest_sha256: 77ac2ec65f8da0ba26086c136ff6e31e6085c1b002cd9f551cf36275063e30f5`,
+          `bundle_sha256: 8eb010039b48b34621693280f0c8102f5337e6b231d74322b414b61e1c097e7a`).
+          Historical accepted baseline `1.3.24` and `verified_on` remain unchanged.
         lifecycle_status: active
         workflow_stages: [write, release]
         runtime_mode: instructions
@@ -738,6 +747,15 @@ families:
         verification_status: pass
         verification_tier: T1
         verification_notes: |
+          2026-12-01 sync note (0.1.6, manifest-only commit `727ef10`): adds
+          opt-in `--stdin-prompt`/`-StdinPrompt`, `--timeout`/`-Timeout`
+          (process-tree kill, exit `124`), `--strict-exit`/`-StrictExit` (exit
+          `4` on quota fallback), and `--scope-check`/`-ScopeCheck` (invoking
+          `research-hub context check-scope`; fail-closed exit `2` pre-run /
+          exit `3` post-run), plus Windows/MSYS2 path, npm shim, repo-toplevel
+          snapshot, and BOM-free UTF-8 fixes across `run_codex.sh` and
+          `run_codex.ps1`. Historical accepted baseline `0.1.5` and
+          `verified_on` remain unchanged.
           2026-10-17 (0.1.3, `73eb7d8`): optional `--effort` / `-Effort`
           (default from CODEX_DELEGATE_EFFORT) passes
           `-c model_reasoning_effort=<level>`; with neither the flag nor the
@@ -795,6 +813,13 @@ families:
         verification_status: pass
         verification_tier: T2
         verification_notes: |
+          2026-12-01 sync note (0.1.4, manifest-only commit `1cdc3b8`): hardens
+          `run_agy.sh` (`cygpath -m` MSYS2 normalization, duplicate
+          `--verify-sentinel` rejection, relative `--verify-file` resolution,
+          closed stdin, portable timeout exit `124`, opt-in `--scope-check`)
+          and adds byte-parity `run_agy.ps1` PowerShell wrapper plus
+          Ubuntu/Windows CI workflow. Historical accepted baseline `0.1.3` and
+          `verified_on` remain unchanged.
           2026-10-25 source refresh (0.1.3, accepted `49d9569`): independent
           optional `--effort` with Argon `--model` forwarding; no default,
           permission or global-setting changes. Two pytest tests and 62 synthetic
