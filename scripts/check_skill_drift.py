@@ -51,6 +51,7 @@ CHANGELOG = ROOT / "CHANGELOG.md"
 CACHE_ROOT = Path.home() / ".claude" / "plugins" / "cache" / "ai-research-skills"
 INSTALLED_PLUGINS_JSON = Path.home() / ".claude" / "plugins" / "installed_plugins.json"
 SKILLS_DIR = Path.home() / ".claude" / "skills"
+_UNSET = object()
 
 _HEADING = re.compile(r"^## \[(\d+\.\d+\.\d+)\]", re.MULTILINE)
 _FOOTER = re.compile(r"^\[(\d+\.\d+\.\d+)\]:", re.MULTILINE)
@@ -88,21 +89,68 @@ def _is_link_or_reparse(path: Path) -> bool:
         return False
 
 
-def _protected_skill_names(
+def _normalize_repo_url(url: str) -> str:
+    return re.sub(r"\.git/?$", "", url.rstrip("/"))
+
+
+def _skill_plugin_owners(
     cache_root: Path | None = None,
     catalog_path: Path = CATALOG,
     marketplace_path: Path = MARKETPLACE,
-) -> set[str]:
-    names = set(_marketplace_pins(marketplace_path).keys())
+) -> dict[str, str]:
+    """Map each marketplace plugin and catalog skill name to its owning plugin name."""
+    marketplace = _load_json(marketplace_path)
+    owners: dict[str, str] = {}
+    repo_to_plugin: dict[str, str] = {}
+    for plugin in marketplace["plugins"]:
+        pname = plugin["name"]
+        owners[pname] = pname
+        for url in (plugin.get("homepage"), plugin.get("source", {}).get("url")):
+            if url:
+                repo_to_plugin[_normalize_repo_url(url)] = pname
+
     catalog = _load_yaml(catalog_path)
-    for _, skill in _iter_skills(catalog):
-        if skill.get("name"):
-            names.add(skill["name"])
+    for family, skill in _iter_skills(catalog):
+        sname = skill.get("name")
+        if not sname:
+            continue
+        repo_url = skill.get("repo_url") or family.get("canonical_repo") or ""
+        owner = repo_to_plugin.get(_normalize_repo_url(repo_url), family.get("id", sname))
+        owners.setdefault(sname, owner)
+
     if cache_root is not None and cache_root.exists():
-        for entry in cache_root.iterdir():
-            if entry.is_dir():
-                names.add(entry.name)
-    return names
+        try:
+            for entry in cache_root.iterdir():
+                if entry.is_dir():
+                    owners.setdefault(entry.name, entry.name)
+        except OSError:
+            pass
+    return owners
+
+
+def _installed_marketplace_plugins(
+    cache_root: Path | None,
+    installed_json: Path | None,
+) -> set[str]:
+    """Return plugin names installed in marketplace cache or installed_plugins.json."""
+    installed: set[str] = set()
+    if cache_root is not None and cache_root.exists():
+        try:
+            for entry in cache_root.iterdir():
+                if entry.is_dir():
+                    installed.add(entry.name)
+        except OSError:
+            pass
+    if installed_json is not None and installed_json.exists():
+        try:
+            data = _load_json(installed_json)
+        except (OSError, ValueError, TypeError):
+            data = None
+        if isinstance(data, dict) and isinstance(data.get("plugins"), dict):
+            for key in data["plugins"]:
+                if isinstance(key, str) and key.endswith("@ai-research-skills"):
+                    installed.add(key.removesuffix("@ai-research-skills"))
+    return installed
 
 
 def check_links(report):
@@ -137,6 +185,9 @@ def check_links(report):
 
 
 def check_cache_versions(report):
+    if _is_link_or_reparse(CACHE_ROOT) and not CACHE_ROOT.exists():
+        report.append("[cache] error — broken symlink at ~/.claude/plugins/cache/ai-research-skills.")
+        return 1
     if not CACHE_ROOT.exists():
         report.append("[cache] skipped — no local plugin cache at ~/.claude/plugins/cache.")
         return 0
@@ -144,11 +195,21 @@ def check_cache_versions(report):
     drift = 0
     for name, pin in pins.items():
         plugin_dir = CACHE_ROOT / name
+        if _is_link_or_reparse(plugin_dir) and not plugin_dir.exists():
+            report.append(f"[cache] {name}: error — broken symlink in cache.")
+            drift += 1
+            continue
         if not plugin_dir.exists():
             report.append(f"[cache] {name}: pin {pin} but not installed in cache.")
             continue
+        try:
+            entries = list(plugin_dir.iterdir())
+        except OSError as exc:
+            report.append(f"[cache] {name}: error — unreadable cache directory ({type(exc).__name__}).")
+            drift += 1
+            continue
         versions = sorted(
-            (d.name for d in plugin_dir.iterdir()
+            (d.name for d in entries
              if d.is_dir() and re.fullmatch(r"\d+\.\d+\.\d+", d.name)),
             key=lambda v: tuple(int(x) for x in v.split(".")),
         )
@@ -163,11 +224,14 @@ def check_cache_versions(report):
 
 def check_installed_plugins_json(
     report,
-    installed_json: Path | None = INSTALLED_PLUGINS_JSON,
+    installed_json: Path | None = None,
     pins: dict[str, str] | None = None,
 ):
     """Inspect ~/.claude/plugins/installed_plugins.json against marketplace pins."""
     target = Path(installed_json) if installed_json is not None else INSTALLED_PLUGINS_JSON
+    if _is_link_or_reparse(target) and not target.exists():
+        report.append(f"[installed_plugins] error — broken symlink at {target}.")
+        return 1
     if not target.exists():
         report.append("[installed_plugins] skipped — no local installed_plugins.json.")
         return 0
@@ -248,12 +312,20 @@ def check_installed_plugins_json(
 
 def check_skills_dir_layout(
     report,
-    skills_dir: Path | None = SKILLS_DIR,
-    cache_root: Path | None = CACHE_ROOT,
+    skills_dir: Path | None = None,
+    cache_root: Path | None = None,
+    installed_json: Path | None | object = _UNSET,
 ):
-    """Flag non-symlink directories in ~/.claude/skills/ colliding with marketplace names."""
+    """Flag shadowing or whole-repo clones in ~/.claude/skills/, preserving standalone installs."""
     target = Path(skills_dir) if skills_dir is not None else SKILLS_DIR
     cache = Path(cache_root) if cache_root is not None else CACHE_ROOT
+    if installed_json is _UNSET:
+        registry: Path | None = INSTALLED_PLUGINS_JSON
+    else:
+        registry = Path(installed_json) if installed_json is not None else None
+    if _is_link_or_reparse(target) and not target.exists():
+        report.append(f"[skills_dir] error — broken symlink at {target}.")
+        return 1
     if not target.exists():
         report.append("[skills_dir] skipped — no local skills directory at ~/.claude/skills.")
         return 0
@@ -261,11 +333,21 @@ def check_skills_dir_layout(
         report.append(f"[skills_dir] error — {target} is not a directory.")
         return 1
 
-    protected = _protected_skill_names(cache_root=cache)
+    try:
+        entries = sorted(target.iterdir(), key=lambda p: p.name)
+    except OSError as exc:
+        report.append(
+            f"[skills_dir] error — unreadable skills directory ({type(exc).__name__})."
+        )
+        return 1
+
+    owners = _skill_plugin_owners(cache_root=cache)
+    installed_plugins = _installed_marketplace_plugins(cache, registry)
     collisions = []
     links = []
+    standalone = []
 
-    for entry in sorted(target.iterdir(), key=lambda p: p.name):
+    for entry in entries:
         if _is_link_or_reparse(entry):
             try:
                 link_target = os.readlink(entry)
@@ -273,23 +355,38 @@ def check_skills_dir_layout(
                 link_target = "<unreadable>"
             links.append(f"{entry.name} -> {link_target}")
             continue
-        if entry.is_dir() and entry.name in protected:
-            in_cache = cache.exists() and (cache / entry.name).exists()
-            note = "collides with marketplace plugin/skill (also in cache)" if in_cache else (
-                "non-symlink directory collides with marketplace plugin/skill"
+        if not entry.is_dir() or entry.name not in owners:
+            continue
+        try:
+            is_whole_repo = (entry / ".claude-plugin" / "plugin.json").exists()
+        except OSError:
+            is_whole_repo = False
+        if is_whole_repo:
+            collisions.append(
+                f"{entry.name}: whole-repository plugin clone inside ~/.claude/skills/ "
+                "— extract inner skills/<name>/ instead"
             )
-            collisions.append(f"{entry.name}: {note}")
+            continue
+        owner = owners[entry.name]
+        if owner in installed_plugins or (cache.exists() and (cache / owner).is_dir()):
+            collisions.append(f"{entry.name}: shadows installed marketplace plugin {owner}")
+        else:
+            standalone.append(entry.name)
 
     if links:
         report.append(f"[skills_dir] info — {len(links)} symlink/reparse link(s):")
         report.extend(f"          {item}" for item in links)
+    if standalone:
+        report.append(
+            f"[skills_dir] info — {len(standalone)} standalone skill dir(s): {', '.join(standalone)}"
+        )
     if collisions:
         report.append(
             f"[skills_dir] {len(collisions)} unexpected non-symlink directory collision(s):"
         )
         report.extend(f"          {item}" for item in collisions)
         return len(collisions)
-    report.append("[skills_dir] OK — no non-symlink plugin/skill directory collisions.")
+    report.append("[skills_dir] OK — no shadowing or misplaced plugin directory collisions.")
     return 0
 
 

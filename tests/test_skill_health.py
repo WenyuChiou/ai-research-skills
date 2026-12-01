@@ -217,45 +217,127 @@ def test_installed_plugins_json_detects_version_and_path_drift(tmp_path):
     assert "does not match .../codex-delegate/0.1.6" in joined
 
 
-def test_skills_dir_layout_skips_absent_and_flags_non_symlink_collisions(tmp_path):
+def test_skills_dir_layout_allows_standalone_and_shims_while_flagging_shadows_and_clones(tmp_path):
     absent_report: list[str] = []
     assert drift.check_skills_dir_layout(
-        absent_report, skills_dir=tmp_path / "no-skills", cache_root=tmp_path / "no-cache"
+        absent_report,
+        skills_dir=tmp_path / "no-skills",
+        cache_root=tmp_path / "no-cache",
+        installed_json=tmp_path / "no-installed.json",
     ) == 0
     assert any("skipped" in line for line in absent_report)
 
     skills_dir = tmp_path / "skills"
     skills_dir.mkdir()
     cache_root = tmp_path / "cache"
-    (cache_root / "academic-writing-skills" / "1.7.1").mkdir(parents=True)
+    absent_registry = tmp_path / "absent_installed.json"
 
-    # Custom directory and symlink/reparse flat-host shims must not be flagged as errors.
+    # (a) Standalone skill dirs (e.g. `research-hub setup`) with empty/absent cache & registry -> 0 drift.
     (skills_dir / "custom-local-skill").mkdir()
+    (skills_dir / "research-hub").mkdir()
+    (skills_dir / "research-context-compressor").mkdir()
     shim_target = tmp_path / "shim-target"
     shim_target.mkdir()
     _make_dir_link(skills_dir / "manuscript-delegate-pass", shim_target)
     _make_dir_link(skills_dir / "paper-review", shim_target)
 
-    clean_report: list[str] = []
-    assert drift.check_skills_dir_layout(clean_report, skills_dir=skills_dir, cache_root=cache_root) == 0
-    clean_text = "\n".join(clean_report)
-    assert "symlink/reparse link(s)" in clean_text
-    assert "manuscript-delegate-pass" in clean_text
-    assert "OK" in clean_text
+    standalone_report: list[str] = []
+    assert drift.check_skills_dir_layout(
+        standalone_report,
+        skills_dir=skills_dir,
+        cache_root=cache_root,
+        installed_json=absent_registry,
+    ) == 0
+    standalone_text = "\n".join(standalone_report)
+    assert "symlink/reparse link(s)" in standalone_text
+    assert "manuscript-delegate-pass" in standalone_text
+    assert "standalone skill dir(s): research-context-compressor, research-hub" in standalone_text
+    assert "OK" in standalone_text
 
-    # Real non-symlink directories colliding with marketplace plugin/skill names are flagged.
-    for name in (
-        "academic-writing-skills",
-        "codex-delegate",
-        "antigravity-delegate",
-        "zotero-skills",
-        "research-hub",
-    ):
-        (skills_dir / name).mkdir()
+    # (b) Skill dirs shadowing cached parent plugin (`research-workspace`) or registered plugin -> drift.
+    (cache_root / "research-workspace" / "0.5.47").mkdir(parents=True)
+    registry = tmp_path / "installed_plugins.json"
+    registry.write_text(
+        json.dumps(
+            {
+                "version": 2,
+                "plugins": {
+                    "codex-delegate@ai-research-skills": [
+                        {
+                            "scope": "user",
+                            "version": "0.1.6",
+                            "installPath": str(cache_root / "codex-delegate" / "0.1.6"),
+                        }
+                    ]
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
+    (skills_dir / "codex-delegate").mkdir()
+    (skills_dir / "zotero-skills").mkdir()  # not cached or registered -> still standalone info
 
-    dirty_report: list[str] = []
-    assert drift.check_skills_dir_layout(dirty_report, skills_dir=skills_dir, cache_root=cache_root) == 5
-    dirty_text = "\n".join(dirty_report)
-    assert "academic-writing-skills: collides with marketplace plugin/skill (also in cache)" in dirty_text
-    assert "research-hub:" in dirty_text
-    assert "symlink/reparse link(s)" in dirty_text
+    # (c) Misplaced whole-repository clone inside ~/.claude/skills/ -> drift even without cache.
+    whole_repo = skills_dir / "antigravity-delegate"
+    (whole_repo / ".claude-plugin").mkdir(parents=True)
+    (whole_repo / ".claude-plugin" / "plugin.json").write_text(
+        json.dumps({"name": "antigravity-delegate", "version": "0.1.4"}), encoding="utf-8"
+    )
+
+    shadow_report: list[str] = []
+    assert drift.check_skills_dir_layout(
+        shadow_report,
+        skills_dir=skills_dir,
+        cache_root=cache_root,
+        installed_json=registry,
+    ) == 4
+    shadow_text = "\n".join(shadow_report)
+    assert "research-hub: shadows installed marketplace plugin research-workspace" in shadow_text
+    assert "research-context-compressor: shadows installed marketplace plugin research-workspace" in shadow_text
+    assert "codex-delegate: shadows installed marketplace plugin codex-delegate" in shadow_text
+    assert "antigravity-delegate: whole-repository plugin clone" in shadow_text
+    assert "standalone skill dir(s): zotero-skills" in shadow_text
+
+
+def test_drift_checks_handle_permission_error_and_continue_main(monkeypatch, tmp_path, capsys):
+    skills_dir = tmp_path / "skills"
+    skills_dir.mkdir()
+    cache_root = tmp_path / "cache"
+    (cache_root / "academic-writing-skills" / "1.7.1").mkdir(parents=True)
+    absent_registry = tmp_path / "missing.json"
+
+    orig_iterdir = Path.iterdir
+
+    def guarded_iterdir(self: Path):
+        if self == skills_dir or self == cache_root / "academic-writing-skills":
+            raise PermissionError("access denied")
+        return orig_iterdir(self)
+
+    monkeypatch.setattr(Path, "iterdir", guarded_iterdir)
+
+    skills_report: list[str] = []
+    assert drift.check_skills_dir_layout(
+        skills_report,
+        skills_dir=skills_dir,
+        cache_root=cache_root,
+        installed_json=absent_registry,
+    ) == 1
+    assert any("unreadable skills directory (PermissionError)" in line for line in skills_report)
+
+    monkeypatch.setattr(drift, "CACHE_ROOT", cache_root)
+    monkeypatch.setattr(drift, "SKILLS_DIR", skills_dir)
+    monkeypatch.setattr(drift, "INSTALLED_PLUGINS_JSON", absent_registry)
+    monkeypatch.setattr(drift, "check_links", lambda report: report.append("[links] OK") or 0)
+    monkeypatch.setattr(drift, "check_verified_on", lambda report, _days: report.append("[verified_on] OK") or 0)
+    monkeypatch.setattr(drift, "check_changelog", lambda report: report.append("[changelog] OK") or 0)
+    monkeypatch.setattr(drift.sys, "argv", ["check_skill_drift.py"])
+
+    with pytest.raises(SystemExit) as excinfo:
+        drift.main()
+    assert excinfo.value.code == 0
+    out = capsys.readouterr().out
+    assert "unreadable cache directory (PermissionError)" in out
+    assert "unreadable skills directory (PermissionError)" in out
+    assert "[verified_on] OK" in out
+    assert "[changelog] OK" in out
+    assert "RESULT: 2 drift item(s) found." in out
