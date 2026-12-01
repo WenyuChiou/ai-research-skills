@@ -132,16 +132,33 @@ with tree `93269299fa90bd4ee8571e71ab290ba4f58f3f3f` and plugin manifest
 blob `3324421b368bf1e0b8d052ef1160fa96290676cb`, not an accepted-source
 review. The accepted Hub baseline remains 0.5.20, and the floating installation
 ref remains `master`. No source-content or host-loading acceptance is renewed.
-The academic-writing-skills 1.7.0 cache observation is bound to commit
-`1077a61452232af0e9b22041b980da4d9073dd53`, tree
-`e079f39c9e611022a53ca3af00425c0cbcb99264` and plugin manifest blob
-`1676fe38a97424fde99c7a48fefc8596e0f9fa80`. The accepted academic snapshot
-remains 1.3.24. At that observed commit, the two cataloged English entrypoints
-remain `skills/academic-writing-skills/SKILL.md` and
-`skills/paper-review/SKILL.md`; upstream also contains four `-zh-tw`/`-zh-cn`
-companion entrypoints. This cache-only update neither adds those companions to
-the 17-skill catalog nor reviews their content, translation parity or host
-loading. The floating installation ref remains `main`; it is not a source pin.
+The academic-writing-skills 1.7.1 cache observation is bound to commit
+`e13880e9b0c8b03f50e53be9e71b1a3e4aada440`, tree
+`05972995bbe2ac8d925d6b13c684187bc8bd4dc2` and plugin manifest blob
+`2e1d1b5481f94b705b57174366f7aeb784a7a7aa` (adapter provenance:
+`adapter_version` `1.0.0`, `verified_files` `165`, `manifest_sha256`
+`77ac2ec65f8da0ba26086c136ff6e31e6085c1b002cd9f551cf36275063e30f5`,
+`bundle_sha256`
+`8eb010039b48b34621693280f0c8102f5337e6b231d74322b414b61e1c097e7a`). The
+accepted academic snapshot remains 1.3.24. At that observed commit, the two
+cataloged English entrypoints remain `skills/academic-writing-skills/SKILL.md`
+and `skills/paper-review/SKILL.md`; upstream also contains four
+`-zh-tw`/`-zh-cn` companion entrypoints. This cache-only update neither adds
+those companions to the 17-skill catalog nor reviews their content, translation
+parity or host loading. The floating installation ref remains `main`; it is not
+a source pin.
+
+The codex-delegate 0.1.6 cache observation is bound to commit
+`727ef10cfc37e0bcc822fd8dd29d48ff1ca30b1c`, tree
+`c88108123b3ffff9741fbd184a7a212a97a42c2d` and plugin manifest blob
+`19ba25a845a2df4f1a170d3486d545692d817562`; the accepted codex-delegate
+baseline remains 0.1.5 and the floating installation ref remains `master`. The
+antigravity-delegate 0.1.4 cache observation is bound to commit
+`1cdc3b84b2457ea15851ea5fb0b66fa521071337`, tree
+`8f6cda9a3febfae31546a63027d5f60220b61d14` and plugin manifest blob
+`331c443a2407bb4053cd47e4fa710a41e1f89056`; the accepted antigravity-delegate
+baseline remains 0.1.3 and the floating installation ref remains `master`. No
+source-content or host-loading acceptance is renewed for either delegate.
 
 The validator still rejects extra records for an unchanged accepted version.
 
