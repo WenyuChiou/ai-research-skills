@@ -47,6 +47,26 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Staged upstream/dependent integration guidance with explicit structural,
   production-boundary, host-loading and research-quality verification limits.
 
+## [1.7.29] - 2026-12-01
+
+### Changed
+
+- Align the `academic-writing-skills` cache observation with the released
+  `v1.8.0` manifest at merged `main` commit
+  `e8bebcef31dcb646a1115b04e1148ef4e90c3469` (incorporating `v1.7.1` YAML
+  list-of-dicts fix PR #57 and `v1.8.0` PR #58 non-contiguous multi-block
+  `prepare -> verify` contract + `GROUP_VALUE_SWAP` checks, unified scholarly
+  sentence splitting + `PROSE019`/`PROSE020` cadence telemetry, opt-in
+  `.writing/` outline & principles ledger with layered cache keys, fail-closed
+  OOXML verification + `audit_revision_triad.py`, and complete
+  `manuscript-delegate-pass` flat-shim assets); record its exact tree
+  (`8dff6c27cdedabfd61f4664e91e89c0c6b3a4ff4`), manifest blob
+  (`670240511f8ed4408293ac59f6057248590b2c5c`), and bytes in the manifest-only
+  observation.
+- Synchronize `marketplace.json`, observation provenance notes, bilingual
+  glossary version labels, and exact-identity regression expectations.
+  Historical accepted-source baseline (`1.3.24`) remains unchanged.
+
 ## [1.7.28] - 2026-11-30
 
 ### Changed
@@ -2136,7 +2156,8 @@ Pinning `marketplace.json` plugin `ref` to `v0.1.0` is deferred — see
   matching, default-branch ↔ marketplace `ref` matching.
 - `LICENSE` — MIT.
 
-[Unreleased]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.28...HEAD
+[Unreleased]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.29...HEAD
+[1.7.29]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.28...v1.7.29
 [1.7.28]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.27...v1.7.28
 [1.7.27]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.26...v1.7.27
 [1.7.26]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.25...v1.7.26
