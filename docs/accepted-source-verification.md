@@ -135,13 +135,28 @@ ref remains `master`. No source-content or host-loading acceptance is renewed.
 The academic-writing-skills 1.8.0 cache observation is bound to commit
 `e8bebcef31dcb646a1115b04e1148ef4e90c3469`, tree
 `8dff6c27cdedabfd61f4664e91e89c0c6b3a4ff4` and plugin manifest blob
-`670240511f8ed4408293ac59f6057248590b2c5c`. The accepted academic snapshot
-remains 1.3.24. At that observed commit, the two cataloged English entrypoints
-remain `skills/academic-writing-skills/SKILL.md` and
-`skills/paper-review/SKILL.md`; upstream also contains four `-zh-tw`/`-zh-cn`
-companion entrypoints. This cache-only update neither adds those companions to
-the 17-skill catalog nor reviews their content, translation parity or host
-loading. The floating installation ref remains `main`; it is not a source pin.
+`670240511f8ed4408293ac59f6057248590b2c5c` (adapter provenance:
+`adapter_version` `1.0.0`, `verified_files` `171`, `manifest_sha256`
+`2308adfbd6349087c891e3dd73a07ff1acbd75b63cd7aafb66db663b9447d780`). The
+accepted academic snapshot remains 1.3.24. At that observed commit, the two
+cataloged English entrypoints remain `skills/academic-writing-skills/SKILL.md`
+and `skills/paper-review/SKILL.md`; upstream also contains four
+`-zh-tw`/`-zh-cn` companion entrypoints. This cache-only update neither adds
+those companions to the 17-skill catalog nor reviews their content, translation
+parity or host loading. The floating installation ref remains `main`; it is not
+a source pin.
+
+The codex-delegate 0.1.6 cache observation is bound to commit
+`727ef10cfc37e0bcc822fd8dd29d48ff1ca30b1c`, tree
+`c88108123b3ffff9741fbd184a7a212a97a42c2d` and plugin manifest blob
+`19ba25a845a2df4f1a170d3486d545692d817562`; the accepted codex-delegate
+baseline remains 0.1.5 and the floating installation ref remains `master`. The
+antigravity-delegate 0.1.4 cache observation is bound to commit
+`1cdc3b84b2457ea15851ea5fb0b66fa521071337`, tree
+`8f6cda9a3febfae31546a63027d5f60220b61d14` and plugin manifest blob
+`331c443a2407bb4053cd47e4fa710a41e1f89056`; the accepted antigravity-delegate
+baseline remains 0.1.3 and the floating installation ref remains `master`. No
+source-content or host-loading acceptance is renewed for either delegate.
 
 The validator still rejects extra records for an unchanged accepted version.
 

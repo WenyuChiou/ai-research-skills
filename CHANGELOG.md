@@ -47,25 +47,73 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Staged upstream/dependent integration guidance with explicit structural,
   production-boundary, host-loading and research-quality verification limits.
 
-## [1.7.29] - 2026-12-01
+## [1.7.30] - 2026-12-01
 
 ### Changed
 
 - Align the `academic-writing-skills` cache observation with the released
   `v1.8.0` manifest at merged `main` commit
-  `e8bebcef31dcb646a1115b04e1148ef4e90c3469` (incorporating `v1.7.1` YAML
-  list-of-dicts fix PR #57 and `v1.8.0` PR #58 non-contiguous multi-block
-  `prepare -> verify` contract + `GROUP_VALUE_SWAP` checks, unified scholarly
-  sentence splitting + `PROSE019`/`PROSE020` cadence telemetry, opt-in
-  `.writing/` outline & principles ledger with layered cache keys, fail-closed
-  OOXML verification + `audit_revision_triad.py`, and complete
-  `manuscript-delegate-pass` flat-shim assets); record its exact tree
+  `e8bebcef31dcb646a1115b04e1148ef4e90c3469` (incorporating PR #58
+  non-contiguous multi-block `prepare -> verify` contract +
+  `GROUP_VALUE_SWAP` checks, unified scholarly sentence splitting +
+  `PROSE019`/`PROSE020` cadence telemetry, opt-in `.writing/` outline &
+  principles ledger with layered cache keys, fail-closed OOXML verification +
+  `audit_revision_triad.py`, and complete `manuscript-delegate-pass`
+  flat-shim assets); record its exact tree
   (`8dff6c27cdedabfd61f4664e91e89c0c6b3a4ff4`), manifest blob
-  (`670240511f8ed4408293ac59f6057248590b2c5c`), and bytes in the manifest-only
-  observation.
+  (`670240511f8ed4408293ac59f6057248590b2c5c`), adapter provenance
+  (`1.0.0`, `171` verified files, `manifest_sha256`
+  `2308adfbd6349087c891e3dd73a07ff1acbd75b63cd7aafb66db663b9447d780`), and
+  bytes in the manifest-only observation.
 - Synchronize `marketplace.json`, observation provenance notes, bilingual
-  glossary version labels, and exact-identity regression expectations.
-  Historical accepted-source baseline (`1.3.24`) remains unchanged.
+  glossary version labels (`1.7.30`), and exact-identity regression
+  expectations. Historical accepted-source baseline (`1.3.24`) remains
+  unchanged.
+
+## [1.7.29] - 2026-12-01
+
+### Changed
+
+- Sync marketplace pins and manifest-only cache observations for three upstream
+  releases, keeping historical accepted-source baselines (`academic-writing-skills`
+  `1.3.24`, `codex-delegate` `0.1.5`, `antigravity-delegate` `0.1.3`) and
+  `verified_on` dates unchanged:
+  - `academic-writing-skills` -> `1.7.1` (`main` commit
+    `e13880e9b0c8b03f50e53be9e71b1a3e4aada440`, tree
+    `05972995bbe2ac8d925d6b13c684187bc8bd4dc2`, manifest blob
+    `2e1d1b5481f94b705b57174366f7aeb784a7a7aa`; adapter `1.0.0`, `165`
+    verified files, `manifest_sha256`
+    `77ac2ec65f8da0ba26086c136ff6e31e6085c1b002cd9f551cf36275063e30f5`,
+    `bundle_sha256`
+    `8eb010039b48b34621693280f0c8102f5337e6b231d74322b414b61e1c097e7a`):
+    fixes multi-list YAML loading in `scripts/build_context_envelope.py`.
+  - `codex-delegate` -> `0.1.6` (`master` commit
+    `727ef10cfc37e0bcc822fd8dd29d48ff1ca30b1c`, tree
+    `c88108123b3ffff9741fbd184a7a212a97a42c2d`, manifest blob
+    `19ba25a845a2df4f1a170d3486d545692d817562`): adds opt-in
+    `--stdin-prompt`, `--timeout` (`exit 124`), `--strict-exit`, and
+    `--scope-check`, plus Windows/MSYS2 path and BOM-free UTF-8 hardening.
+  - `antigravity-delegate` -> `0.1.4` (`master` commit
+    `1cdc3b84b2457ea15851ea5fb0b66fa521071337`, tree
+    `8f6cda9a3febfae31546a63027d5f60220b61d14`, manifest blob
+    `331c443a2407bb4053cd47e4fa710a41e1f89056`): hardens `run_agy.sh`
+    (MSYS2 path normalization, closed stdin, timeout `124`, opt-in
+    `--scope-check`) and adds `run_agy.ps1` with CI coverage.
+- Update `catalog/skills.yml` (`updated: "2026-12-01"`),
+  `test-corpus/integration/manifest-observations.json`,
+  `docs/accepted-source-verification.md`, `docs/glossary*.md` (`1.7.29`), and
+  `tests/test_academic_manifest_observation.py`.
+
+### Added
+
+- Upgrade `scripts/check_skill_drift.py` with two read-only, report-only local
+  layout checks (skipped cleanly when `~/.claude/` paths are absent):
+  `check_installed_plugins_json` (verifies `<plugin>@ai-research-skills`
+  recorded `version` and `installPath` against marketplace pins) and
+  `check_skills_dir_layout` (flags non-symlink directories colliding with
+  marketplace plugin/catalog names while reporting symlink/reparse shims such
+  as `manuscript-delegate-pass` as info), backed by offline `tmp_path` unit
+  tests in `tests/test_skill_health.py`.
 
 ## [1.7.28] - 2026-11-30
 
@@ -2156,7 +2204,8 @@ Pinning `marketplace.json` plugin `ref` to `v0.1.0` is deferred — see
   matching, default-branch ↔ marketplace `ref` matching.
 - `LICENSE` — MIT.
 
-[Unreleased]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.29...HEAD
+[Unreleased]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.30...HEAD
+[1.7.30]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.29...v1.7.30
 [1.7.29]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.28...v1.7.29
 [1.7.28]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.27...v1.7.28
 [1.7.27]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.26...v1.7.27
