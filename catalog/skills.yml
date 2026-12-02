@@ -1,5 +1,5 @@
 version: 4
-updated: "2026-12-01"
+updated: "2026-12-02"
 catalog_name: ai-research-skills
 description: Curated AI skills for research workflows, literature management, academic writing, and multi-agent delegation.
 
@@ -30,7 +30,7 @@ families:
     install:
       summary: Install all packaged research-hub skills through the research-hub CLI; `setup` is the recommended onboarding (init + install + persona + optional NotebookLM login in one command), and `open` (in `research-hub-pipeline>=1.3.0` or source install; check `research-hub open --help` first) launches the local SQLite visual workstation.
       commands:
-        - pip install -U "research-hub-pipeline>=1.3.0"
+        - pip install -U "research-hub-pipeline>=1.6.0"
         - research-hub setup --persona researcher  # or: analyst | humanities | internal
       optional_commands:
         - pip install "research-hub-pipeline[playwright]"
@@ -63,7 +63,17 @@ families:
         verified_on: "2026-04-25"
         verification_status: pass
         verification_tier: T1
-        verification_notes: doctor green; search returned 3 real results from CrossRef + DBLP
+        verification_notes: |
+          doctor green; search returned 3 real results from CrossRef + DBLP
+          Sync note (`research-hub` `v1.6.0` / `0.5.48`, 2026-12-02): adds
+          `ActionService.redact_action_for_read` pre-approval delivery redaction,
+          non-overwriting atomic ZIP placement + `POST /api/v1/actions/<id>/recover`
+          (`inspect`/`retry`/`abandon`), strict `no_tools=True` LLM CLI isolation
+          (excluding `gemini` from no-tools auto-selection), Zotero
+          `expected_library`/`expected_plan_digest`/`expected_revisions` guards,
+          progressive NotebookLM/Zotero sync receipts (`upload_receipt.json`,
+          `sync_receipt.json` with `locked_notebook_id`), decrypted flat
+          `zotero_api_key` credentials, and PyPI `research-hub-pipeline==1.6.0`.
         lifecycle_status: active
         workflow_stages: [discover, synthesize, cross-cutting]
         runtime_mode: hybrid
@@ -340,6 +350,14 @@ families:
           `document_sha256` + `embedded_locator`), and strict two-way claim ↔
           display verification via `research-hub-check-claims` and
           `research-hub-check-figures` (`--strict`).
+          Sync note (`research-hub` `v1.6.0` / `0.5.48`, 2026-12-02): rejects
+          residual `rejected` claims in `supports_claims`, adds bounded
+          `.docx`/`.tex`/`.md` embedded locator and structural heading
+          verification, pins `academic-writing-skills` `1.7.1` with
+          `WritingAdapter.rebind` / `build_envelope` / `verify_numbers`,
+          unifies single `.paper/` authority resolution across `context_cli.py`
+          and `core.py`, and adds `GET /api/v1/tasks/<id>/preview` + Stage 4
+          writing freshness accuracy.
         lifecycle_status: active
         workflow_stages: [synthesize, write]
         runtime_mode: instructions
@@ -581,6 +599,12 @@ families:
           path guards across locks and workflow roots, preserved external-action
           reconciliation states across revise/decline/cancel, and Workspace
           `decision-preview` / exact `action_hash` approval binding.
+          Sync note (`research-hub` `v1.6.0` / `0.5.48`, 2026-12-02): enforces
+          `release_authorization` + `candidate_manifest_sha256` binding with
+          `research-hub workflow complete`, adds fresh re-proposal after
+          `declined`/`cancelled` (`prior_rejected_actions`), and surfaces
+          `partial_failure`/`failed` sync receipts and `.paper/` authority drift
+          in `check_alignment`.
         lifecycle_status: active
         workflow_stages: [orient, scope, discover, synthesize, design, execute, write, release]
         runtime_mode: hybrid
