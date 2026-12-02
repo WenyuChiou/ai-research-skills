@@ -126,10 +126,12 @@ linkage from the canonical source before adding a real observation. The Zotero
 0.4.0 observation comes from commit `e390313c82e76856a525e87a0ae2d0281499e3ab`;
 that is an unpublished source candidate, not a published release (latest checked
 release v0.2.0). The earlier Hub 0.5.10 observation and accepted source reviews through 0.5.20
-are preserved in the Hub source history. The active Hub 0.5.47 record is a
-manifest-only observation at commit `095db197e407a5b4b7a6d85108a1eb32c32f80ab`,
-with tree `93269299fa90bd4ee8571e71ab290ba4f58f3f3f` and plugin manifest
-blob `3324421b368bf1e0b8d052ef1160fa96290676cb`, not an accepted-source
+are preserved in the Hub source history. The active Hub 0.5.48 record
+(`research-hub` `v1.6.0`, PyPI `research-hub-pipeline==1.6.0`, wheel SHA-256
+`4c0641b7b3f18528f14b551e02815606dcdfa3e590e6bd40c7eafb449fa648ba`) is a
+manifest-only observation at commit `78bd02eb080f572660d667b2b61b67c4f4c07664`,
+with tree `edb37995771b605c54f64b61f96870c4cf1fe408` and plugin manifest
+blob `b39ed91086db604efa3a9856a0b18e91f17ada8d`, not an accepted-source
 review. The accepted Hub baseline remains 0.5.20, and the floating installation
 ref remains `master`. No source-content or host-loading acceptance is renewed.
 The academic-writing-skills 1.8.0 cache observation is bound to commit

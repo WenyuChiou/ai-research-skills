@@ -47,6 +47,46 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Staged upstream/dependent integration guidance with explicit structural,
   production-boundary, host-loading and research-quality verification limits.
 
+## [1.7.31] - 2026-12-02
+
+### Changed
+
+- Sync `research-workspace` marketplace pin and manifest-only cache
+  observation to `0.5.48` (`research-hub` `v1.6.0`, merged `master` PR #326 at
+  commit `78bd02eb080f572660d667b2b61b67c4f4c07664`, tree
+  `edb37995771b605c54f64b61f96870c4cf1fe408`, manifest blob
+  `b39ed91086db604efa3a9856a0b18e91f17ada8d`; live PyPI
+  `research-hub-pipeline==1.6.0`, wheel SHA-256
+  `4c0641b7b3f18528f14b551e02815606dcdfa3e590e6bd40c7eafb449fa648ba`),
+  preserving `academic-writing-skills` `1.8.0` and leaving historical
+  accepted-source baselines (`research-workspace` `0.5.20`) and `verified_on`
+  dates unchanged:
+  - `research-hub`: records pre-approval delivery redaction
+    (`ActionService.redact_action_for_read`), non-overwriting atomic ZIP
+    placement + `POST /api/v1/actions/<id>/recover`
+    (`inspect`/`retry`/`abandon`), strict `no_tools=True` LLM CLI isolation
+    (excluding `gemini` from no-tools auto-selection), Zotero
+    `expected_library`/`expected_plan_digest`/`expected_revisions` guards,
+    progressive NotebookLM/Zotero sync receipts (`upload_receipt.json`,
+    `sync_receipt.json` with `locked_notebook_id`), and decrypted flat
+    `zotero_api_key` credentials.
+  - `paper-memory-builder`: records residual `rejected`-claim exclusion in
+    `supports_claims`, bounded `.docx`/`.tex`/`.md` embedded locator and
+    structural heading verification, pinned `academic-writing-skills` `1.7.1`
+    wrappers (`WritingAdapter.rebind`/`build_envelope`/`verify_numbers`),
+    unified `.paper/` authority resolution across `context_cli.py` and
+    `core.py`, and `GET /api/v1/tasks/<id>/preview` + Stage 4 freshness checks.
+  - `research-workflow-orchestrator`: records `release_authorization` +
+    `candidate_manifest_sha256` binding (`research-hub workflow complete`),
+    fresh re-proposal after `declined`/`cancelled` (`prior_rejected_actions`),
+    and visible `partial_failure`/`failed` sync receipts plus `.paper/`
+    authority drift in `check_alignment`.
+- Update `catalog/skills.yml` (`updated: "2026-12-02"` and install command
+  `research-hub-pipeline>=1.6.0`), `docs/accepted-source-verification.md`,
+  `docs/glossary*.md` (`1.7.31`), `docs/scientific-lifecycle*.md` (Stage 7–8
+  `v1.6.0` additions), and exact-identity regression expectations in
+  `tests/test_hub_source_acceptance.py` and `tests/test_install_contract.py`.
+
 ## [1.7.30] - 2026-12-01
 
 ### Changed
@@ -2204,7 +2244,8 @@ Pinning `marketplace.json` plugin `ref` to `v0.1.0` is deferred — see
   matching, default-branch ↔ marketplace `ref` matching.
 - `LICENSE` — MIT.
 
-[Unreleased]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.30...HEAD
+[Unreleased]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.31...HEAD
+[1.7.31]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.30...v1.7.31
 [1.7.30]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.29...v1.7.30
 [1.7.29]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.28...v1.7.29
 [1.7.28]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.27...v1.7.28
