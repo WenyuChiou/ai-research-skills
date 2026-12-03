@@ -47,6 +47,28 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Staged upstream/dependent integration guidance with explicit structural,
   production-boundary, host-loading and research-quality verification limits.
 
+## [1.7.33] - 2026-12-02
+
+### Changed
+
+- Align the `academic-writing-skills` cache observation with the released
+  `v2.0.0` manifest at merged `main` commit
+  `8d8a6633b908e3c00f78c90709a30e3be295ce6b` (incorporating PR #60 breaking
+  rename of `ethan-style-overlay.md` -> `advisor-strict-overlay.md` with
+  named-advisor de-personalization across EN/zh-TW/zh-CN, slimmed core
+  `SKILL.md` across all three locales, and calibrated `manuscript_check.py`
+  blocking vs. non-blocking diagnostic severity); record its exact tree
+  (`af8cceab2a5b08b2f4fd2898d16bd344c764902c`), manifest blob
+  (`2060c0eb8217693b1c33110a987918572b7646ae`), adapter provenance
+  (`1.0.0`, `177` verified files, `manifest_sha256`
+  `4d5c2f13c0176978a048302092a7d3d1b03b329c0ff9dfaf620af3ece7a630ee`), and
+  bytes in the manifest-only observation.
+- Synchronize `marketplace.json` (`1.7.33`), `catalog/skills.yml` and
+  bilingual pipeline docs (`advisor-strict`), observation provenance notes,
+  bilingual glossary version labels (`1.7.33`), and exact-identity
+  regression expectations. Historical accepted-source baseline (`1.3.24`)
+  remains unchanged.
+
 ## [1.7.32] - 2026-12-02
 
 ### Changed
@@ -2267,7 +2289,8 @@ Pinning `marketplace.json` plugin `ref` to `v0.1.0` is deferred — see
   matching, default-branch ↔ marketplace `ref` matching.
 - `LICENSE` — MIT.
 
-[Unreleased]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.32...HEAD
+[Unreleased]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.33...HEAD
+[1.7.33]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.32...v1.7.33
 [1.7.32]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.31...v1.7.32
 [1.7.31]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.30...v1.7.31
 [1.7.30]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.29...v1.7.30

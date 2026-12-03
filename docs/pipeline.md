@@ -286,7 +286,7 @@ with the primary model.
 | Skill | What it does |
 |---|---|
 | [`academic-writing-skills`](https://github.com/WenyuChiou/academic-writing-skills/blob/main/skills/academic-writing-skills/SKILL.md) | Cross-file synchronization, submission-package checks, and blocking release readiness. |
-| [`paper-review`](https://github.com/WenyuChiou/academic-writing-skills/blob/main/skills/paper-review/SKILL.md) | Round-calibrated top-to-bottom review and prior-comment regression checks; Ethan-style activates only when explicitly requested. |
+| [`paper-review`](https://github.com/WenyuChiou/academic-writing-skills/blob/main/skills/paper-review/SKILL.md) | Round-calibrated top-to-bottom review and prior-comment regression checks; advisor-strict overlay activates only when explicitly requested. |
 | [`research-context-compressor`](https://github.com/WenyuChiou/research-hub/blob/master/skills/research-context-compressor/SKILL.md) | Freeze the project's final state so future AI sessions (or future you) can resume in seconds. |
 
 ## Cross-cutting tools — used at every stage

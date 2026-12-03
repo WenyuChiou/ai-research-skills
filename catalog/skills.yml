@@ -678,7 +678,7 @@ families:
           - Review psychometrics or SEM, AI or LLM, water or CNHS, flood or hydrodynamic, computational, or hybrid studies.
           - Audit equation symbols, derived display quantities, normalization, aggregation, uncertainty displays, or cross-artifact notation consistency.
           - Calibrate a developmental, substantive, integration, submission, or explicit R1-R4 review.
-          - Compare a current revision with supplied prior comments or explicitly request an Ethan-style lab review.
+          - Compare a current revision with supplied prior comments or explicitly request an advisor-strict internal review.
         outputs:
           - Priority-ranked scientific review memo
           - Selected-module and review-basis header
