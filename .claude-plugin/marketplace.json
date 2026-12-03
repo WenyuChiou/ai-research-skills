@@ -7,7 +7,7 @@
   },
   "metadata": {
     "description": "Catalog of AI skills for the research workflow — researcher-led, AI-assisted",
-    "version": "1.7.33"
+    "version": "1.7.34"
   },
   "plugins": [
     {
@@ -15,7 +15,7 @@
       "description": "12 research-hub skills: a resumable human-in-the-loop workflow orchestrator plus literature search, comparison, orientation, context compression, design, verified multi-agent routing, NotebookLM verification, paper memory and summaries, Zotero curation, and gap-to-topic decisions.",
       "category": "productivity",
       "homepage": "https://github.com/WenyuChiou/research-hub",
-      "version": "0.5.48",
+      "version": "0.5.49",
       "strict": true,
       "source": {
         "source": "url",
@@ -51,10 +51,10 @@
     },
     {
       "name": "codex-delegate",
-      "description": "Minimal synchronous Codex CLI adapter for legacy on-disk briefs, result/sentinel contracts and Bash/PowerShell portability; supervisor scope/test acceptance remains required.",
+      "description": "Delegate bounded mechanical coding work to OpenAI Codex CLI via synchronous Bash/PowerShell wrappers with result contracts and supervisor acceptance gates.",
       "category": "productivity",
       "homepage": "https://github.com/WenyuChiou/codex-delegate",
-      "version": "0.1.6",
+      "version": "0.1.7",
       "strict": true,
       "source": {
         "source": "url",
@@ -64,10 +64,10 @@
     },
     {
       "name": "antigravity-delegate",
-      "description": "Bounded cheap-executor lane for non-honesty-critical mechanical edits through Google Antigravity CLI, with brief-first scope and result verification.",
+      "description": "Delegate bounded mechanical coding tasks to Google Antigravity CLI (agy) with timeout, result-contract, and scope guards.",
       "category": "productivity",
       "homepage": "https://github.com/WenyuChiou/antigravity-delegate",
-      "version": "0.1.4",
+      "version": "0.1.5",
       "strict": true,
       "source": {
         "source": "url",

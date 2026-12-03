@@ -8,8 +8,8 @@
         "version": "0.4.0"
       },
       "ref": "master",
-      "commit": "e390313c82e76856a525e87a0ae2d0281499e3ab",
-      "tree": "34b3d35da77abc822acb349a0cda75ad63c76025",
+      "commit": "9313766a53f1335929e59520fd5c33adbae601b5",
+      "tree": "292a87b11c6b748fa7681692fe6e1644be49186c",
       "manifest_blob": "eaabcb7b42c437f8cf052b4079d44001f2228a60",
       "manifest_text": "{\n  \"name\": \"zotero-skills\",\n  \"description\": \"Full Zotero CRUD: search, add, update, tag, trash/restore, delete, merge duplicates, and attach PDFs via pyzotero. Dual local/Web API routing; writes work even when the separately configured zotero MCP server is read-only.\",\n  \"version\": \"0.4.0\",\n  \"author\": {\n    \"name\": \"Wenyu Chiou\"\n  },\n  \"homepage\": \"https://github.com/WenyuChiou/zotero-skills\",\n  \"repository\": \"https://github.com/WenyuChiou/zotero-skills\",\n  \"license\": \"MIT\",\n  \"keywords\": [\n    \"zotero\",\n    \"research\",\n    \"citations\",\n    \"literature-management\"\n  ]\n}\n",
       "scope": "manifest-only; not accepted-source or published-release verification"
@@ -18,13 +18,13 @@
       "repo_url": "https://github.com/WenyuChiou/research-hub",
       "plugin": {
         "name": "research-workspace",
-        "version": "0.5.48"
+        "version": "0.5.49"
       },
       "ref": "master",
-      "commit": "78bd02eb080f572660d667b2b61b67c4f4c07664",
-      "tree": "edb37995771b605c54f64b61f96870c4cf1fe408",
-      "manifest_blob": "b39ed91086db604efa3a9856a0b18e91f17ada8d",
-      "manifest_text": "{\n  \"name\": \"research-workspace\",\n  \"description\": \"12 research-hub skills, including a resumable human-in-the-loop workflow orchestrator, literature triage, context compression, project orientation, research design, verified multi-agent routing, NotebookLM brief verification, paper memory and summaries, Zotero curation, gap-to-topic decisions, and the research-hub CLI operator. Auto-discovered from skills/<name>/SKILL.md.\",\n  \"version\": \"0.5.48\",\n  \"author\": {\n    \"name\": \"Wenyu Chiou\"\n  },\n  \"homepage\": \"https://github.com/WenyuChiou/research-hub\",\n  \"repository\": \"https://github.com/WenyuChiou/research-hub\",\n  \"license\": \"MIT\",\n  \"keywords\": [\"research\", \"zotero\", \"obsidian\", \"notebooklm\", \"literature-review\", \"academic\"]\n}\n",
+      "commit": "e0fb905e81c2efba13f1b2ba8eca87e17e459104",
+      "tree": "dbf7fcdb1fd1abe46f218f07143bdb345d756f7f",
+      "manifest_blob": "beb470127ff60e1f8309574962b43121d574fbe7",
+      "manifest_text": "{\n  \"name\": \"research-workspace\",\n  \"description\": \"12 research-hub skills, including a resumable human-in-the-loop workflow orchestrator, literature triage, context compression, project orientation, research design, verified multi-agent routing, NotebookLM brief verification, paper memory and summaries, Zotero curation, gap-to-topic decisions, and the research-hub CLI operator. Auto-discovered from skills/<name>/SKILL.md.\",\n  \"version\": \"0.5.49\",\n  \"author\": {\n    \"name\": \"Wenyu Chiou\"\n  },\n  \"homepage\": \"https://github.com/WenyuChiou/research-hub\",\n  \"repository\": \"https://github.com/WenyuChiou/research-hub\",\n  \"license\": \"MIT\",\n  \"keywords\": [\"research\", \"zotero\", \"obsidian\", \"notebooklm\", \"literature-review\", \"academic\"]\n}\n",
       "scope": "manifest-only; not accepted-source or published-release verification"
     },
     {
@@ -44,26 +44,26 @@
       "repo_url": "https://github.com/WenyuChiou/codex-delegate",
       "plugin": {
         "name": "codex-delegate",
-        "version": "0.1.6"
+        "version": "0.1.7"
       },
       "ref": "master",
-      "commit": "727ef10cfc37e0bcc822fd8dd29d48ff1ca30b1c",
-      "tree": "c88108123b3ffff9741fbd184a7a212a97a42c2d",
-      "manifest_blob": "19ba25a845a2df4f1a170d3486d545692d817562",
-      "manifest_text": "{\n  \"name\": \"codex-delegate\",\n  \"description\": \"Hand token-heavy mechanical work (batch edits, scaffolding, refactors, test generation, plotting scripts) from Claude to Codex CLI.\",\n  \"version\": \"0.1.6\",\n  \"author\": {\n    \"name\": \"Wenyu Chiou\"\n  },\n  \"homepage\": \"https://github.com/WenyuChiou/codex-delegate\",\n  \"repository\": \"https://github.com/WenyuChiou/codex-delegate\",\n  \"license\": \"MIT\",\n  \"keywords\": [\n    \"codex\",\n    \"delegation\",\n    \"multi-ai\",\n    \"code-generation\"\n  ]\n}\n",
+      "commit": "5b3d10112237e64716a685ec07170cb951e26c2d",
+      "tree": "a93cb546d601a3054cd0179d644895e0976c2b17",
+      "manifest_blob": "fbbebe86f95ea742eff0a9ae235cda2b687efed4",
+      "manifest_text": "{\n  \"name\": \"codex-delegate\",\n  \"description\": \"Hand token-heavy mechanical work (batch edits, scaffolding, refactors, test generation, plotting scripts) from Claude to Codex CLI.\",\n  \"version\": \"0.1.7\",\n  \"author\": {\n    \"name\": \"Wenyu Chiou\"\n  },\n  \"homepage\": \"https://github.com/WenyuChiou/codex-delegate\",\n  \"repository\": \"https://github.com/WenyuChiou/codex-delegate\",\n  \"license\": \"MIT\",\n  \"keywords\": [\n    \"codex\",\n    \"delegation\",\n    \"multi-ai\",\n    \"code-generation\"\n  ]\n}\n",
       "scope": "manifest-only; not accepted-source or published-release verification"
     },
     {
       "repo_url": "https://github.com/WenyuChiou/antigravity-delegate",
       "plugin": {
         "name": "antigravity-delegate",
-        "version": "0.1.4"
+        "version": "0.1.5"
       },
       "ref": "master",
-      "commit": "1cdc3b84b2457ea15851ea5fb0b66fa521071337",
-      "tree": "8f6cda9a3febfae31546a63027d5f60220b61d14",
-      "manifest_blob": "331c443a2407bb4053cd47e4fa710a41e1f89056",
-      "manifest_text": "{\n  \"name\": \"antigravity-delegate\",\n  \"version\": \"0.1.4\",\n  \"description\": \"Bounded delegation to Google Antigravity CLI for mechanical, non-governance work.\",\n  \"author\": {\n    \"name\": \"Wenyu Chiou\"\n  },\n  \"homepage\": \"https://github.com/WenyuChiou/antigravity-delegate\",\n  \"repository\": \"https://github.com/WenyuChiou/antigravity-delegate\",\n  \"license\": \"MIT\",\n  \"keywords\": [\n    \"antigravity\",\n    \"delegation\",\n    \"multi-ai\",\n    \"mechanical-work\"\n  ]\n}\n",
+      "commit": "8f48484a41768fed3b67cbe37b41f57757dd7349",
+      "tree": "cfb9a366c3c75776557047b5a3d222ccdb27f5e4",
+      "manifest_blob": "92c119c72852a3317dbbddce81fb4776404bede4",
+      "manifest_text": "{\n  \"name\": \"antigravity-delegate\",\n  \"version\": \"0.1.5\",\n  \"description\": \"Bounded delegation to Google Antigravity CLI for mechanical, non-governance work.\",\n  \"author\": {\n    \"name\": \"Wenyu Chiou\"\n  },\n  \"homepage\": \"https://github.com/WenyuChiou/antigravity-delegate\",\n  \"repository\": \"https://github.com/WenyuChiou/antigravity-delegate\",\n  \"license\": \"MIT\",\n  \"keywords\": [\n    \"antigravity\",\n    \"delegation\",\n    \"multi-ai\",\n    \"mechanical-work\"\n  ]\n}\n",
       "scope": "manifest-only; not accepted-source or published-release verification"
     }
   ]
