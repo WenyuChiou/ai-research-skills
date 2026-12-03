@@ -227,7 +227,7 @@ token 重的工作，請用下方 **Cross-cutting tools**——`codex-delegate`
 | Skill | 用途 |
 |---|---|
 | [`academic-writing-skills`](https://github.com/WenyuChiou/academic-writing-skills/blob/main/skills/academic-writing-skills/SKILL.md) | 跨檔案同步、submission package 檢查與 blocking release readiness。 |
-| [`paper-review`](https://github.com/WenyuChiou/academic-writing-skills/blob/main/skills/paper-review/SKILL.md) | 依 round 校準的 top-to-bottom review 與 prior-comment regression checks；只有明確要求時才套用 Ethan-style。 |
+| [`paper-review`](https://github.com/WenyuChiou/academic-writing-skills/blob/main/skills/paper-review/SKILL.md) | 依 round 校準的 top-to-bottom review 與 prior-comment regression checks；只有明確要求時才套用 advisor-strict overlay。 |
 | [`research-context-compressor`](https://github.com/WenyuChiou/research-hub/blob/master/skills/research-context-compressor/SKILL.md) | 把專案最終狀態凍結進 `.research/` manifests，讓未來 AI session（或未來的你）幾秒就能回到狀況。 |
 
 ## Cross-cutting tools——每個階段都會用到

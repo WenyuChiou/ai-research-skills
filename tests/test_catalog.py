@@ -135,7 +135,7 @@ def test_paper_review_is_generic_with_progressive_and_explicit_overlays():
     assert "progressively loaded" in review["purpose"]
     assert "psychometrics or SEM" in use_when
     assert "hybrid studies" in use_when
-    assert "explicitly request an Ethan-style" in use_when
+    assert "explicitly request an advisor-strict" in use_when
 
     marketplace = (ROOT / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8")
     pipeline = (ROOT / "docs" / "pipeline.md").read_text(encoding="utf-8")
