@@ -122,16 +122,16 @@ records in tests are not upstream evidence.
 The offline validator binds recorded manifest bytes to their Git blob hash.
 Commit/tree IDs are recorded provenance: it does **not** independently prove
 commit-to-tree-to-path linkage or remote origin. A maintainer must verify that
-linkage from the canonical source before adding a real observation. The Zotero
-0.4.0 observation comes from commit `e390313c82e76856a525e87a0ae2d0281499e3ab`;
+lineage from the canonical source before adding a real observation. The Zotero
+0.4.0 observation comes from commit `9313766a53f1335929e59520fd5c33adbae601b5`;
 that is an unpublished source candidate, not a published release (latest checked
 release v0.2.0). The earlier Hub 0.5.10 observation and accepted source reviews through 0.5.20
-are preserved in the Hub source history. The active Hub 0.5.48 record
-(`research-hub` `v1.6.0`, PyPI `research-hub-pipeline==1.6.0`, wheel SHA-256
-`4c0641b7b3f18528f14b551e02815606dcdfa3e590e6bd40c7eafb449fa648ba`) is a
-manifest-only observation at commit `78bd02eb080f572660d667b2b61b67c4f4c07664`,
-with tree `edb37995771b605c54f64b61f96870c4cf1fe408` and plugin manifest
-blob `b39ed91086db604efa3a9856a0b18e91f17ada8d`, not an accepted-source
+are preserved in the Hub source history. The active Hub 0.5.49 record
+(`research-hub` `v1.7.0`, PyPI `research-hub-pipeline==1.7.0`, wheel SHA-256
+`e38816c0b512850e2274ce0f2075c6d5e99771350e2571ccab9ecb7dd1e2232a`) is a
+manifest-only observation at commit `e0fb905e81c2efba13f1b2ba8eca87e17e459104`,
+with tree `dbf7fcdb1fd1abe46f218f07143bdb345d756f7f` and plugin manifest
+blob `beb470127ff60e1f8309574962b43121d574fbe7`, not an accepted-source
 review. The accepted Hub baseline remains 0.5.20, and the floating installation
 ref remains `master`. No source-content or host-loading acceptance is renewed.
 The academic-writing-skills 2.0.0 cache observation is bound to commit
@@ -148,15 +148,15 @@ those companions to the 17-skill catalog nor reviews their content, translation
 parity or host loading. The floating installation ref remains `main`; it is not
 a source pin.
 
-The codex-delegate 0.1.6 cache observation is bound to commit
-`727ef10cfc37e0bcc822fd8dd29d48ff1ca30b1c`, tree
-`c88108123b3ffff9741fbd184a7a212a97a42c2d` and plugin manifest blob
-`19ba25a845a2df4f1a170d3486d545692d817562`; the accepted codex-delegate
+The codex-delegate 0.1.7 cache observation is bound to commit
+`5b3d10112237e64716a685ec07170cb951e26c2d`, tree
+`a93cb546d601a3054cd0179d644895e0976c2b17` and plugin manifest blob
+`fbbebe86f95ea742eff0a9ae235cda2b687efed4`; the accepted codex-delegate
 baseline remains 0.1.5 and the floating installation ref remains `master`. The
-antigravity-delegate 0.1.4 cache observation is bound to commit
-`1cdc3b84b2457ea15851ea5fb0b66fa521071337`, tree
-`8f6cda9a3febfae31546a63027d5f60220b61d14` and plugin manifest blob
-`331c443a2407bb4053cd47e4fa710a41e1f89056`; the accepted antigravity-delegate
+antigravity-delegate 0.1.5 cache observation is bound to commit
+`8f48484a41768fed3b67cbe37b41f57757dd7349`, tree
+`cfb9a366c3c75776557047b5a3d222ccdb27f5e4` and plugin manifest blob
+`92c119c72852a3317dbbddce81fb4776404bede4`; the accepted antigravity-delegate
 baseline remains 0.1.3 and the floating installation ref remains `master`. No
 source-content or host-loading acceptance is renewed for either delegate.
 

@@ -23,6 +23,19 @@ the 2026-05-09 archived `gemini-delegate` checks.
 papers in `knowledge-base`, active Zotero library, live NotebookLM
 session).
 
+## 2026-12-02 — Phase 2 Isolated Sandbox Live Stage 1→8 Verification (14/14 Stale Skills Verified)
+
+To clear all `verified_on > 120d` advisories ahead of `1.7.34` without touching Wenyu's personal Obsidian vault (`knowledge-base`) or active Zotero collections, all 14 skills older than 120 days were executed live on Windows 11 / Python 3.14 against an isolated sandbox project (`flood-sandbox`, *LLM-Assisted Flood-Risk Communication and Household Adaptation*, `research-hub 1.7.0` serving `http://127.0.0.1:8776/app/` + `academic-writing-skills 1.8.0` adapter):
+
+- **`research-hub` & `paper-review` (Writing 1.8.0):** Initialized `flood-sandbox`, verified `http://127.0.0.1:8776/app/` HTTP `200`, ran `project submission-readiness`, `manuscript bind`, `manuscript ledger` (`exit 0`, 6 outline nodes), `manuscript audit --check prose` (`PROSE012` diagnostic), `manuscript scoped-pass --mode review` (`envelope-only`, `ENVELOPE_READY`), and wrote review-only `paper_review_report.md` without altering `manuscript.md`.
+- **`literature-triage-matrix`, `gap-to-topic`, `research-design-helper`, `paper-summarize`:** Live `research-hub search --verify` + Crossref/OpenAlex checks confirmed 4 real DOIs (`10.59075/0nxvz726`, `10.1061/ajrua6.rueng-1899`, `10.5194/egusphere-egu26-8244`, `10.54560/jracr.v16i3.904`, all explicitly recorded `abstract-only`), authored a `source_curation` summary record, generated `gap_to_topic_brief.md` (`human_selection: outside-checker`, `execution_authorized: false`), and locked `.research/projects/flood-sandbox/design_brief.md`.
+- **`research-context-compressor`, `research-project-orienter`, `paper-memory-builder`, `research-hub-multi-ai`:** Ran `context init`, `orientation_memo.md`, `.coord/multi_ai_plan.md`, deterministic `scripts/run_eval.py` (`run-001` receipt + `figs/fig1.png`), `.paper/{claims,figures}.yml`; passed `research-hub-check-claims --strict`, `research-hub-check-figures --strict`, and `research-hub context audit --target-stage confirmatory --strict` (`exit 0`, all checks passed).
+- **`zotero-library-curator` & `zotero-skills`:** Executed read-only Web API collection/item scan (`collections=100`, `sampled_items=50`, `0` duplicates in sample), plus an isolated live CRUD cycle in temporary collection `[Sandbox-Phase2-20261202]` (create item → read & tag → delete item & collection → `remaining_cols: []`).
+- **`notebooklm-brief-verifier`:** Caught 2 omitted sources and 2 unsupported claims in offline bundle comparison (`nlm_brief_verification.md`); note honestly that `research-hub doctor` observed an expired `nlm_session` on `notebook.google.com`.
+- **`codex-delegate` (`0.1.7`):** Executed `scripts/run_codex.ps1 -Effort low -Timeout 180 -ScopeCheck -Allowed hello_sandbox.py` against an isolated git repo (`exit 0`, `status: "success"`, `scope_check.passed: true`, verified `compute_lift` diff). Note: an initial trial with default `reasoning_effort=ultra` timed out cleanly at 120s (`exit 124`), validating bounded timeout & process-group cleanup.
+
+*(The 3 remaining catalog skills—`research-workflow-orchestrator`, `academic-writing-skills`, and `antigravity-delegate`—remain within window at `verified_on: 2026-08-30`.)*
+
 This report is point-in-time. The `verified_on` field per skill in
 [`catalog/skills.yml`](../catalog/skills.yml) is the machine-readable
 source of truth for re-runs.

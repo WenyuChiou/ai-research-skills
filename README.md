@@ -52,13 +52,7 @@ Then ask, for example:
 
 > Build a literature triage matrix for human-in-the-loop research agents. Verify identifiers, preserve contradictions, and show me the evidence gaps before recommending next steps.
 
-Need an executable, resumable workflow instead of prompt-only skills? Continue
-with `pip install research-hub-pipeline` (`>=1.3.0`; upgrade with `-U`), then run `research-hub setup`,
-`research-hub doctor`, and — after checking `research-hub open --help` — `research-hub open`
-(the local SQLite visual workstation supporting scoped read-only Obsidian vault
-metadata import and workspace `.base` + Markdown export packs under
-`.research/exports/`; if your installed CLI is older and lacks `open`, upgrade
-or install from source per the [runtime contract](docs/runtime-contract.md#local-workspace-and-writing-adapter)).
+Need an executable, resumable workflow instead of prompt-only skills? Install `pip install -U research-hub-pipeline` (`v1.7.0`), then run `research-hub setup`, `research-hub doctor`, and `research-hub open --demo` (local SQLite visual workstation with read-only Obsidian vault import, `.base`/Markdown export packs, Writing 1.8.0 tools, and 5-pillar submission readiness checks; see [runtime contract](docs/runtime-contract.md#local-workspace-and-writing-adapter)).
 The full path is in [Install](#1-install--get-the-skills).
 
 ### Understand the two control layers
@@ -147,10 +141,9 @@ claude plugin install codex-delegate@ai-research-skills
 claude plugin install antigravity-delegate@ai-research-skills
 
 # 5. Literature pipeline automation (Python CLI behind research-hub skills)
-pip install research-hub-pipeline    # >=1.3.0 for `open` (upgrade with -U if already installed)
+pip install research-hub-pipeline    # v1.7.0 (upgrade with -U if installed)
 research-hub setup --persona researcher
-research-hub open --help             # confirm `open` exists in your installed wheel (or install from source)
-research-hub open --demo             # optional local SQLite visual workstation (vault metadata import + .base/Markdown export packs)
+research-hub open --demo             # local SQLite visual workstation
 research-hub doctor
 ```
 
@@ -355,23 +348,7 @@ If auto-trigger picks the wrong skill, name it explicitly:
 ### Already use Zotero / Obsidian / NotebookLM?
 
 > **Have any of Zotero / Obsidian / NotebookLM in your workflow — or want a local visual literature workspace?**
-> [`research-hub`](https://github.com/WenyuChiou/research-hub) pairs your AI
-> host's native paper discovery and reading with a local visual workspace
-> (split Reading Desk, sortable Master Literature Table with category overview
-> and Markdown/CSV export, inline category/metadata notes, and a one-command
-> launcher `research-hub open --demo` when `research-hub-pipeline>=1.3.0` or
-> source install is present — check `research-hub open --help` first) plus
-> optional Zotero status, Obsidian cluster notes, and NotebookLM brief
-> verification. **All three external tools are optional** — `research-hub`
-> adapts to whichever subset you have, or runs completely account-free locally
-> (older `1.2.0` wheels lack `open`; see [runtime contract](docs/runtime-contract.md#local-workspace-and-writing-adapter)).
->
-> Already run independent MCP servers for these tools (e.g.
-> `paper-search-mcp`, a Zotero MCP, a NotebookLM MCP)? They coexist —
-> the skill orchestrates workflows, the MCPs give raw tool access. The
-> CLI itself also exposes an MCP interface (`research-hub serve`).
-> Full setup + tool-by-tool modes:
-> [research-hub project README](https://github.com/WenyuChiou/research-hub).
+> [`research-hub`](https://github.com/WenyuChiou/research-hub) pairs your AI host's native search and reading with a local visual workstation (`research-hub open --demo` with `research-hub-pipeline`), optional Zotero status, Obsidian cluster notes, and NotebookLM brief verification. **All three external tools are optional** — run cleanly offline/account-free locally or connect independent MCP servers side by side (`research-hub serve`). Full setup: [research-hub project README](https://github.com/WenyuChiou/research-hub).
 
 ### All 17 skills
 
@@ -406,7 +383,8 @@ If auto-trigger picks the wrong skill, name it explicitly:
 
 ### Time + cost expectations
 
-Rough envelope from in-session use — adjust to your input size:
+<details>
+<summary>Typical session wall time and turn envelopes (maintainer-observed ranges)</summary>
 
 | Task | Typical wall time | Conversation turns | Notes |
 |---|---|---|---|
@@ -415,11 +393,9 @@ Rough envelope from in-session use — adjust to your input size:
 | Terminology, repetition, and flow audit on 1 paragraph (`academic-writing-skills`) | <1 min | 1 | Independent of manuscript size |
 | Reviewer response (6 comments) (`academic-writing-skills`) | 3–8 min | 3–5 | Scales with comment depth + revision required |
 | Audit 800-item Zotero library (`zotero-library-curator`) | 2–4 min | 1 | Read-only; library size matters less than tag diversity |
-| Summarize 5 papers per cluster (`paper-summarize`) | 4–10 min | 1 | Host-native study-type routed summary (7-section empirical or 5-part theoretical/formal/historical) or abstract-only CLI update (per-destination receipts; not a distributed transaction) |
+| Summarize 5 papers per cluster (`paper-summarize`) | 4–10 min | 1 | Host-native study-type routed summary or abstract-only CLI update |
 
-These are **maintainer-observed ranges**, not benchmark numbers. Your
-LLM provider, network, library state, and prompt phrasing all affect
-the actual time.
+</details>
 
 ### ⚠ Back up Zotero before any CRUD
 

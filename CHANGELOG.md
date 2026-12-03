@@ -47,6 +47,37 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Staged upstream/dependent integration guidance with explicit structural,
   production-boundary, host-loading and research-quality verification limits.
 
+## [1.7.34] - 2026-12-02
+
+### Changed
+
+- Sync `marketplace.json` (`1.7.34`) and manifest-only cache observations to
+  `research-workspace` `0.5.49` (`research-hub` `v1.7.0`, commit
+  `e0fb905e81c2efba13f1b2ba8eca87e17e459104`, tree
+  `dbf7fcdb1fd1abe46f218f07143bdb345d756f7f`, blob
+  `beb470127ff60e1f8309574962b43121d574fbe7`, PyPI `research-hub-pipeline==1.7.0`,
+  wheel SHA-256 `e38816c0b512850e2274ce0f2075c6d5e99771350e2571ccab9ecb7dd1e2232a`),
+  `codex-delegate` `0.1.7` (commit `5b3d10112237e64716a685ec07170cb951e26c2d`,
+  tree `a93cb546d601a3054cd0179d644895e0976c2b17`, blob
+  `fbbebe86f95ea742eff0a9ae235cda2b687efed4`), `antigravity-delegate` `0.1.5`
+  (commit `8f48484a41768fed3b67cbe37b41f57757dd7349`, tree
+  `cfb9a366c3c75776557047b5a3d222ccdb27f5e4`, blob
+  `92c119c72852a3317dbbddce81fb4776404bede4`), and `zotero-skills` `0.4.0`
+  docs commit `9313766a53f1335929e59520fd5c33adbae601b5` while preserving
+  `academic-writing-skills` `2.0.0`.
+- Complete Phase 2 isolated sandbox live Stage 1–8 verification across all 14
+  skills previously >120d since verification (`research-hub`,
+  `research-hub-multi-ai`, `research-context-compressor`,
+  `research-project-orienter`, `research-design-helper`,
+  `literature-triage-matrix`, `paper-memory-builder`, `paper-summarize`,
+  `notebooklm-brief-verifier`, `gap-to-topic`, `zotero-library-curator`,
+  `paper-review`, `zotero-skills`, `codex-delegate`), recording `verified_on:
+  "2026-12-02"` in `catalog/skills.yml` and `docs/verification.md`.
+- Update `docs/glossary*.md` (`1.7.34`), `docs/accepted-source-verification.md`,
+  `README.md` / `README.zh-TW.md` visual clarity and current CLI guidance, and
+  regression expectations in `tests/test_hub_source_acceptance.py`,
+  `tests/test_install_contract.py`, and `tests/test_catalog.py`.
+
 ## [1.7.33] - 2026-12-02
 
 ### Changed
@@ -2290,6 +2321,7 @@ Pinning `marketplace.json` plugin `ref` to `v0.1.0` is deferred — see
 - `LICENSE` — MIT.
 
 [Unreleased]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.33...HEAD
+[1.7.34]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.33...v1.7.34
 [1.7.33]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.32...v1.7.33
 [1.7.32]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.31...v1.7.32
 [1.7.31]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.30...v1.7.31
