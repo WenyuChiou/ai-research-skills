@@ -203,3 +203,10 @@ original visual design/topology and reviewed images stay unchanged. The prose
 cross-cutting table is corrected to include the orchestrator already shown in
 the diagram. A later topology change must update canonical sources and all
 reviewed exports in the original design, not introduce an unrelated diagram.
+
+## Current live catalog snapshot (2026-12-03)
+
+- `academic-writing-skills` plugin manifest: `2.0.1` (`92485ab`, adding `--project-root` to `manuscript_check.py`)
+- `research-hub` workstation: PyPI `1.7.0`, local `master` (`df1a0fa`) with Writing `2.0.1` adapter (`manuscript_check`, `apply_verified_pass`, `audit_figure_style`)
+- Local Codex CLI delegate effort recommended setting: `CODEX_DELEGATE_EFFORT=low`
+
