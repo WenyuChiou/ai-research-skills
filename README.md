@@ -52,7 +52,7 @@ Then ask, for example:
 
 > Build a literature triage matrix for human-in-the-loop research agents. Verify identifiers, preserve contradictions, and show me the evidence gaps before recommending next steps.
 
-Need an executable, resumable workflow instead of prompt-only skills? Install `pip install -U research-hub-pipeline` (`v1.7.0`, or latest `master` for Writing `2.0.1`), then run `research-hub setup`, `research-hub doctor`, and `research-hub open --demo` (local SQLite visual workstation with read-only Obsidian vault import, `.base`/Markdown export packs, Writing 2.0.1 tools, and 5-pillar submission readiness checks; see [runtime contract](docs/runtime-contract.md#local-workspace-and-writing-adapter)).
+Need an executable, resumable workflow instead of prompt-only skills? Install `pip install -U research-hub-pipeline` (`v1.7.0`, Writing `1.8.0` adapter) — or `pip install git+https://github.com/WenyuChiou/research-hub.git@master` for Writing `2.0.1` support — then run `research-hub setup`, `research-hub doctor`, and `research-hub open --demo` (local SQLite visual workstation with read-only Obsidian vault import, `.base`/Markdown export packs, Writing tools, and 5-pillar submission readiness checks; see [runtime contract](docs/runtime-contract.md#local-workspace-and-writing-adapter)).
 The full path is in [Install](#1-install--get-the-skills).
 
 ### Understand the two control layers
