@@ -54,7 +54,7 @@ claude plugin install research-workspace@ai-research-skills
 
 若需要可執行、可恢復的 workflow，而不只是 prompt-only skills，安裝
 `pip install -U research-hub-pipeline`（`v1.7.0`），接著執行 `research-hub setup`、
-`research-hub doctor` 與 `research-hub open --demo`（本機 SQLite 視覺工作台，支援唯讀 Obsidian vault metadata 匯入、`.base`／Markdown 匯出包、Writing 1.8.0 工具與投稿整備檢查；見 [runtime contract](docs/runtime-contract.zh-TW.md#本機視覺工作區)）。
+`research-hub doctor` 與 `research-hub open --demo`（本機 SQLite 視覺工作台，支援唯讀 Obsidian vault metadata 匯入、`.base`／Markdown 匯出包、Writing 2.0.1 工具（於最新 `master` 工作台提供）與投稿整備檢查；見 [runtime contract](docs/runtime-contract.zh-TW.md#本機視覺工作區)）。
 完整路徑請看[安裝章節](#1-安裝-install--取得這套-skills)。
 
 ### 看懂兩個控制層
