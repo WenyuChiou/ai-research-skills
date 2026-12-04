@@ -47,6 +47,28 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Staged upstream/dependent integration guidance with explicit structural,
   production-boundary, host-loading and research-quality verification limits.
 
+## [1.7.35] - 2026-12-04
+
+### Changed
+
+- Align the `academic-writing-skills` cache observation with the released
+  `v2.0.2` manifest at merged `main` commit
+  `204997872a3439b62e1de26a8f16a4889ef5851f` (incorporating PR #62 user-first
+  README value bullets and 4-row AI-tool setup table covering Claude Code,
+  Codex, Cursor, Antigravity, OpenCode, Hermes Agent, OpenClaw/Clawdbot,
+  Meta Muse / Muse Code, Factory Droid, and rules-only Web Chat across EN,
+  zh-TW, and zh-CN, plus PR #63 `TOOL_VERSION = "2.0.2"` sync and `CHANGELOG`
+  finalization); record its exact tree
+  (`cc52609e8e3054b6e8a5aac76145a9bf1c533aba`), manifest blob
+  (`8f3784c8f55c99e7ca0a57def03c14f16fa7fa38`), adapter provenance
+  (`1.0.0`, `177` verified files, `manifest_sha256`
+  `d711511f96d54cd177094a2ec405e5f5e37f12d27ddba6b892c2ad977973de6e`), and
+  bytes in the manifest-only observation.
+- Synchronize `marketplace.json` (`1.7.35`), observation provenance notes,
+  bilingual glossary version labels (`1.7.35`), and exact-identity
+  regression expectations. Historical accepted-source baseline (`1.3.24`)
+  remains unchanged.
+
 ## [1.7.34] - 2026-12-02
 
 ### Changed
@@ -2320,7 +2342,8 @@ Pinning `marketplace.json` plugin `ref` to `v0.1.0` is deferred — see
   matching, default-branch ↔ marketplace `ref` matching.
 - `LICENSE` — MIT.
 
-[Unreleased]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.33...HEAD
+[Unreleased]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.35...HEAD
+[1.7.35]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.34...v1.7.35
 [1.7.34]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.33...v1.7.34
 [1.7.33]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.32...v1.7.33
 [1.7.32]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.31...v1.7.32
