@@ -134,12 +134,12 @@ with tree `34c3ec0ebae63c7355ad32fb194d2190d85e5c39` and plugin manifest
 blob `615a16e0a2edba09796f26eebe03ea5e4726b066`, not an accepted-source
 review. The accepted Hub baseline remains 0.5.20, and the floating installation
 ref remains `master`. No source-content or host-loading acceptance is renewed.
-The academic-writing-skills 2.0.2 cache observation is bound to commit
-`204997872a3439b62e1de26a8f16a4889ef5851f`, tree
-`cc52609e8e3054b6e8a5aac76145a9bf1c533aba` and plugin manifest blob
-`8f3784c8f55c99e7ca0a57def03c14f16fa7fa38` (adapter provenance:
+The academic-writing-skills 2.0.3 cache observation is bound to commit
+`573b20c80f5f1f39128083bb46c2fc1cd80e3449`, tree
+`db7d1759db62aa7fd6a33f2cad95cf3ae0a0d252` and plugin manifest blob
+`f127d3b429a12391ecd9daa79171ee3f25450021` (adapter provenance:
 `adapter_version` `1.0.0`, `verified_files` `177`, `manifest_sha256`
-`d711511f96d54cd177094a2ec405e5f5e37f12d27ddba6b892c2ad977973de6e`). The
+`900c096d8c1a560621cdae8ec4222e8d7791900fb0a955d1ed0005a7e9f5b51f`). The
 accepted academic snapshot remains 1.3.24. At that observed commit, the two
 cataloged English entrypoints remain `skills/academic-writing-skills/SKILL.md`
 and `skills/paper-review/SKILL.md`; upstream also contains four
