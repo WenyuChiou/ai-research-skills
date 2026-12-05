@@ -1,5 +1,5 @@
 version: 4
-updated: "2026-12-02"
+updated: "2026-12-04"
 catalog_name: ai-research-skills
 description: Curated AI skills for research workflows, literature management, academic writing, and multi-agent delegation.
 
@@ -30,7 +30,7 @@ families:
     install:
       summary: Install all packaged research-hub skills through the research-hub CLI; `setup` is the recommended onboarding (init + install + persona + optional NotebookLM login in one command), and `open` (in `research-hub-pipeline>=1.3.0` or source install; check `research-hub open --help` first) launches the local SQLite visual workstation.
       commands:
-        - pip install -U "research-hub-pipeline>=1.7.0"
+        - pip install -U "research-hub-pipeline>=1.8.0"
         - research-hub setup --persona researcher  # or: analyst | humanities | internal
       optional_commands:
         - pip install "research-hub-pipeline[playwright]"
@@ -75,12 +75,20 @@ families:
           progressive NotebookLM/Zotero sync receipts (`upload_receipt.json`,
           `sync_receipt.json` with `locked_notebook_id`), decrypted flat
           `zotero_api_key` credentials, and PyPI `research-hub-pipeline==1.6.0`.
+          Sync note (`research-hub` `v1.8.0` / `0.5.50`, 2026-12-04): PyPI
+          `research-hub-pipeline==1.8.0` (wheel SHA-256
+          `5cd0c4628b1cd1dc6c8d68470f6eec5f1e2c9fd0f217d195e2f6c5b1642198b2`) ships the
+          docked Workstation Inspector Rail, Smart Visual Studio (4 interactive
+          SVG charts: Year Brick, Screen Sankey, PRISMA Flow, Evidence Landscape),
+          WebMCP `document`/`navigator.modelContext` (8 workstation tools), Workspace v2
+          optimistic concurrency (`expected_revision` / `409 Conflict`), and Writing
+          `2.0.1` adapter support.
         lifecycle_status: active
         workflow_stages: [discover, synthesize, cross-cutting]
         runtime_mode: hybrid
         mutation_class: mixed
         human_gates: [external_write, release_authorization]
-        integrations: [research-hub, mcp, cli, zotero, obsidian, notebooklm]
+        integrations: [research-hub, mcp, webmcp, cli, zotero, obsidian, notebooklm]
       - name: research-hub-multi-ai
         directory: skills/research-hub-multi-ai
         repo_url: https://github.com/WenyuChiou/research-hub

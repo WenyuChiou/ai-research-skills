@@ -52,7 +52,7 @@ Then ask, for example:
 
 > Build a literature triage matrix for human-in-the-loop research agents. Verify identifiers, preserve contradictions, and show me the evidence gaps before recommending next steps.
 
-Need an executable, resumable workflow instead of prompt-only skills? Install `pip install -U research-hub-pipeline` (`v1.7.0`, Writing `1.8.0` adapter) — or `pip install git+https://github.com/WenyuChiou/research-hub.git@master` for Writing `2.0.1` support — then run `research-hub setup`, `research-hub doctor`, and `research-hub open --demo` (local SQLite visual workstation with read-only Obsidian vault import, `.base`/Markdown export packs, Writing tools, and 5-pillar submission readiness checks; see [runtime contract](docs/runtime-contract.md#local-workspace-and-writing-adapter)).
+Need an executable, resumable workflow instead of prompt-only skills? Install `pip install -U research-hub-pipeline` (`v1.8.0` — includes Smart Visual Studio, docked Inspector Rail, WebMCP 8 tools, and Writing `2.0.1` adapter support), then run `research-hub setup`, `research-hub doctor`, and `research-hub open --demo` (local SQLite visual workstation with read-only Obsidian vault import, `.base`/Markdown export packs, Writing tools, and 5-pillar submission readiness checks; see [runtime contract](docs/runtime-contract.md#local-workspace-and-writing-adapter)).
 The full path is in [Install](#1-install--get-the-skills).
 
 ### Understand the two control layers
@@ -141,7 +141,7 @@ claude plugin install codex-delegate@ai-research-skills
 claude plugin install antigravity-delegate@ai-research-skills
 
 # 5. Literature pipeline automation (Python CLI behind research-hub skills)
-pip install research-hub-pipeline    # v1.7.0 (upgrade with -U if installed)
+pip install research-hub-pipeline    # v1.8.0 (upgrade with -U if installed)
 research-hub setup --persona researcher
 research-hub open --demo             # local SQLite visual workstation
 research-hub doctor

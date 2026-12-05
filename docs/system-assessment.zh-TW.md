@@ -169,9 +169,9 @@ prompt/Mermaid source 與 hash manifests。修改強化既有 contract/validator
 文字 cross-cutting table 補上原圖已有的 orchestrator；後續若 topology 改變，
 必須更新 canonical source，按原設計重繪全部 reviewed exports，不另造無關圖像。
 
-## 目前線上市集快照（2026-12-03）
+## 目前線上市集快照（2026-12-04）
 
-- `academic-writing-skills` 外掛資訊清單：`2.0.1`（`92485ab`，為 `manuscript_check.py` 新增 `--project-root`）
-- `research-hub` 工作台：PyPI `1.7.0`，最新 `master`（`df1a0fa`）已支援 Writing `2.0.1` 配接器（`manuscript_check`、`apply_verified_pass`、`audit_figure_style`）
+- `academic-writing-skills` 外掛資訊清單：`2.0.2`（`2049978`，使用者優先 README 價值重點與 4 列 AI 工具安裝對照表）
+- `research-hub` 工作台：PyPI `1.8.0`（`a1f5806`，支援 Smart Visual Studio 四大互動圖表、停駐式檢閱側欄、WebMCP 8 項工具、Workspace v2 樂觀並行鎖與 Writing `2.0.1` 配接器）
 - 本機 Codex CLI 委派思考深度建議設定：`CODEX_DELEGATE_EFFORT=low`
 
