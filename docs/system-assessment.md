@@ -204,9 +204,9 @@ cross-cutting table is corrected to include the orchestrator already shown in
 the diagram. A later topology change must update canonical sources and all
 reviewed exports in the original design, not introduce an unrelated diagram.
 
-## Current live catalog snapshot (2026-12-04)
+## Current live catalog snapshot (2026-12-06)
 
-- `academic-writing-skills` plugin manifest: `2.0.2` (`2049978`, user-first README value bullets and 4-row AI-tool setup table)
-- `research-hub` workstation: PyPI `1.8.0` (`a1f5806`, Smart Visual Studio 4 interactive SVG charts + docked Inspector Rail + WebMCP 8 tools + Workspace v2 optimistic concurrency + Writing `2.0.1` adapter)
+- `academic-writing-skills` plugin manifest: `2.0.3` (`573b20c`, forbid baked-in main figure titles and in-figure `Note:` text, direct `A`/`B`/`C` panel tags, data-metadata-only table notes)
+- `research-hub` workstation: PyPI `1.9.0` (`3a6c407`, One-Shot Topic Bootstrap + verified local Writing adapter auto-discovery + cross-host `install --mcp` / `antigravity` + Smart Visual Studio 4 interactive SVG charts + docked Inspector Rail + WebMCP 8 tools)
 - Local Codex CLI delegate effort recommended setting: `CODEX_DELEGATE_EFFORT=low`
 

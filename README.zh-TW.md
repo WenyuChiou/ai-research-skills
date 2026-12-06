@@ -53,8 +53,8 @@ claude plugin install research-workspace@ai-research-skills
 > 為 human-in-the-loop research agents 建立文獻分流矩陣；驗證 identifiers、保留互相矛盾的結果，並在建議下一步前列出 evidence gaps。
 
 若需要可執行、可恢復的 workflow，而不只是 prompt-only skills，安裝
-`pip install -U research-hub-pipeline`（`v1.8.0`），接著執行 `research-hub setup`、
-`research-hub doctor` 與 `research-hub open --demo`（本機 SQLite 視覺工作台，支援 Smart Visual Studio 四大智慧圖表、停駐式檢閱側欄、WebMCP 8 項工具、唯讀 Obsidian vault metadata 匯入、`.base`／Markdown 匯出包、Writing `2.0.1` 配接器與投稿整備檢查；見 [runtime contract](docs/runtime-contract.zh-TW.md#本機視覺工作區)）。
+`pip install -U research-hub-pipeline`（`v1.9.0`，含一步主題文獻啟動、本機 Writing 配接器自動偵測與跨平台 `install --mcp`），接著執行 `research-hub setup`、
+`research-hub doctor` 與 `research-hub open --demo`（本機 SQLite 視覺工作台，支援 Smart Visual Studio 四大智慧圖表、停駐式檢閱側欄、WebMCP 8 項工具、唯讀 Obsidian vault metadata 匯入、`.base`／Markdown 匯出包、Writing `2.0.1`+ 配接器與投稿整備檢查；見 [runtime contract](docs/runtime-contract.zh-TW.md#本機視覺工作區)）。
 完整路徑請看[安裝章節](#1-安裝-install--取得這套-skills)。
 
 ### 看懂兩個控制層
@@ -141,7 +141,7 @@ claude plugin install codex-delegate@ai-research-skills
 claude plugin install antigravity-delegate@ai-research-skills
 
 # 5. 文獻 pipeline 自動化 (research-hub skills 背後的 Python CLI)
-pip install research-hub-pipeline    # v1.8.0（若已安裝舊版請加 -U 升級）
+pip install research-hub-pipeline    # v1.9.0（若已安裝舊版請加 -U 升級）
 research-hub setup --persona researcher
 research-hub open --demo             # 啟動本機 SQLite 視覺工作台
 research-hub doctor
