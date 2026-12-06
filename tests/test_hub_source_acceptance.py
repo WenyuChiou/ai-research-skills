@@ -67,10 +67,10 @@ def test_hub_cache_observation_is_exact_and_fail_closed():
     marketplace = read('.claude-plugin/marketplace.json')
     observations = read('test-corpus/integration/manifest-observations.json')
     hub = next(r for r in observations['observations'] if r['repo_url'].endswith('/research-hub'))
-    assert hub['plugin'] == {'name': 'research-workspace', 'version': '0.5.50'}
-    assert hub['commit'] == 'a1f5806493bfb16d0a0cdbe6107047e616a471bd'
-    assert hub['tree'] == '34c3ec0ebae63c7355ad32fb194d2190d85e5c39'
-    assert hub['manifest_blob'] == '615a16e0a2edba09796f26eebe03ea5e4726b066'
+    assert hub['plugin'] == {'name': 'research-workspace', 'version': '0.5.51'}
+    assert hub['commit'] == '3a6c407dd84675e2fc48e5ab5738b2e9b9f97b12'
+    assert hub['tree'] == '7fe3b0faa1936d20ddc2bb5d80849951bd170800'
+    assert hub['manifest_blob'] == 'c7a71ae3e6759902e8e1cabce111b1ef9f25f559'
     plugin = next(p for p in marketplace['plugins'] if p['name'] == 'research-workspace')
     assert plugin['version'] == hub['plugin']['version']
     assert plugin['source']['ref'] == hub['ref'] == 'master'
@@ -90,6 +90,6 @@ def test_hub_stale_cache_version_is_rejected():
     observations = read('test-corpus/integration/manifest-observations.json')
     assert guard.validate(marketplace, snapshot, observations) == []
     plugin = next(p for p in marketplace['plugins'] if p['name'] == 'research-workspace')
-    plugin['version'] = '0.5.49'
+    plugin['version'] = '0.5.50'
     assert any('plugin name/version mismatch' in e
                for e in guard.validate(marketplace, snapshot, observations))

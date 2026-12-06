@@ -47,6 +47,26 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Staged upstream/dependent integration guidance with explicit structural,
   production-boundary, host-loading and research-quality verification limits.
 
+## [1.7.38] - 2026-12-06
+
+### Changed
+
+- Align the `research-workspace` cache observation and catalog snapshot with
+  released `research-hub` `v1.9.0` (`0.5.51` manifest at merged `master`
+  commit `3a6c407dd84675e2fc48e5ab5738b2e9b9f97b12`, tree
+  `7fe3b0faa1936d20ddc2bb5d80849951bd170800`, manifest blob
+  `c7a71ae3e6759902e8e1cabce111b1ef9f25f559`, PyPI
+  `research-hub-pipeline==1.9.0`, wheel SHA-256
+  `54a1999d72662b3dd811aa2f5d9e36073a54b0d1c234aa7ca8f7cf7000857366`).
+- Synchronize `marketplace.json` (`1.7.38`, `research-workspace` `0.5.51`),
+  `catalog/skills.yml` (`research-hub-pipeline>=1.9.0`, One-Shot Topic Bootstrap,
+  verified local Writing adapter auto-discovery, and cross-host `install --mcp`
+  / `antigravity` sync note without altering `verified_on`),
+  `docs/accepted-source-verification.md`, `README.md` / `README.zh-TW.md`,
+  `docs/system-assessment*.md`, `docs/glossary*.md`, and exact-identity
+  regression expectations (`tests/test_hub_source_acceptance.py`,
+  `tests/test_install_contract.py`).
+
 ## [1.7.37] - 2026-12-05
 
 ### Changed
@@ -2382,7 +2402,8 @@ Pinning `marketplace.json` plugin `ref` to `v0.1.0` is deferred — see
   matching, default-branch ↔ marketplace `ref` matching.
 - `LICENSE` — MIT.
 
-[Unreleased]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.37...HEAD
+[Unreleased]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.38...HEAD
+[1.7.38]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.37...v1.7.38
 [1.7.37]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.36...v1.7.37
 [1.7.36]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.35...v1.7.36
 [1.7.35]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.34...v1.7.35

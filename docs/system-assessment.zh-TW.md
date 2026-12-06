@@ -169,9 +169,9 @@ prompt/Mermaid source 與 hash manifests。修改強化既有 contract/validator
 文字 cross-cutting table 補上原圖已有的 orchestrator；後續若 topology 改變，
 必須更新 canonical source，按原設計重繪全部 reviewed exports，不另造無關圖像。
 
-## 目前線上市集快照（2026-12-04）
+## 目前線上市集快照（2026-12-06）
 
-- `academic-writing-skills` 外掛資訊清單：`2.0.2`（`2049978`，使用者優先 README 價值重點與 4 列 AI 工具安裝對照表）
-- `research-hub` 工作台：PyPI `1.8.0`（`a1f5806`，支援 Smart Visual Studio 四大互動圖表、停駐式檢閱側欄、WebMCP 8 項工具、Workspace v2 樂觀並行鎖與 Writing `2.0.1` 配接器）
+- `academic-writing-skills` 外掛資訊清單：`2.0.3`（`573b20c`，停用主圖內嵌標題與圖內 `Note:` 文字、改用直接 `A`/`B`/`C` 子圖標籤與資料中繼精簡表註）
+- `research-hub` 工作台：PyPI `1.9.0`（`3a6c407`，新增一步主題文獻啟動、本機 Writing 配接器自動偵測、跨平台 `install --mcp`／`antigravity`、Smart Visual Studio 四大互動圖表、停駐式檢閱側欄與 WebMCP 8 項工具）
 - 本機 Codex CLI 委派思考深度建議設定：`CODEX_DELEGATE_EFFORT=low`
 
