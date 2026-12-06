@@ -47,6 +47,25 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Staged upstream/dependent integration guidance with explicit structural,
   production-boundary, host-loading and research-quality verification limits.
 
+## [1.7.39] - 2026-12-06
+
+### Changed
+
+- Align the `academic-writing-skills` cache observation and catalog snapshot
+  with released `v2.1.0` at merged `main` commit
+  `dda89236d43e40dbc47fb255a94cccee0b033e72` (PR #65: bidirectional `.docx`/`.md`
+  citation-to-References reconciliation via `audit_citations.py` across
+  author-year, numeric, DOIs/URLs, personal communications, and Markdown/OOXML
+  edge cases; `FIG007` Figure Note / standalone-Model / Panel A/B lint in
+  `audit_figure_style.py`; concise data-metadata-only table note `COMP010`
+  diagnostic in `audit_companion_limits.py`), record its exact tree
+  (`1585189832b12123473f9b8d867e5e5b25d99455`), manifest blob
+  (`66ca09f4bd7f46d763f517bd31bbc5e2d28dbe69`), adapter provenance (`adapter_version`
+  `1.0.0`, `verified_files` `180`, `manifest_sha256`
+  `2315e0abb55014d081984a8498f2bd74b8a7e27cfebddef959269c1d563d4918`), and update
+  `tests/test_academic_manifest_observation.py` while leaving
+  `accepted-snapshots/academic-writing-skills` unchanged at `1.3.24`.
+
 ## [1.7.38] - 2026-12-06
 
 ### Changed
@@ -2402,7 +2421,8 @@ Pinning `marketplace.json` plugin `ref` to `v0.1.0` is deferred — see
   matching, default-branch ↔ marketplace `ref` matching.
 - `LICENSE` — MIT.
 
-[Unreleased]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.38...HEAD
+[Unreleased]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.39...HEAD
+[1.7.39]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.38...v1.7.39
 [1.7.38]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.37...v1.7.38
 [1.7.37]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.36...v1.7.37
 [1.7.36]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.35...v1.7.36
