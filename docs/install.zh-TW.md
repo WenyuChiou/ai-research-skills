@@ -98,13 +98,35 @@ Persona 速查表（互動式 setup 會問你；要事先指定也可以
 | `internal` | 純 catalog 閱讀、不裝 | 推薦給別人用、自己不安裝 |
 
 **其他 AI host：** `setup` 會自動偵測 Claude Code；用 Cursor / Codex
-/ Gemini 的話，若你安裝的 `research-hub-pipeline` 版本支援這些 platform
-adapter，安裝完之後再指定平台：
+/ Gemini / Antigravity 的話，若你安裝的 `research-hub-pipeline` 版本支援這些
+platform adapter，安裝完之後再指定平台（`antigravity` 會把 skills 寫入
+`~/.agents/skills`）：
 
 ```bash
 research-hub install --platform cursor
 research-hub install --platform codex
 research-hub install --platform gemini
+research-hub install --platform antigravity
+```
+
+**內建 MCP 自動設定（`install --mcp`）與工作區綁定 MCP：**
+將 `research-hub` STDIO server 寫入支援的 host 設定檔，不覆寫既有其他
+MCP server（遇到格式錯誤或 symlink 設定檔會 fail-closed，支援 `--dry-run`
+與 `--mcp-target PATH`）：
+
+```bash
+research-hub install --mcp --platform claude-desktop --dry-run
+research-hub install --mcp --platform claude-code   # ~/.claude.json
+research-hub install --mcp --platform cursor        # ~/.cursor/mcp.json
+research-hub install --mcp --platform antigravity   # ~/.gemini/antigravity/mcp_config.json
+research-hub install --mcp --platform codex         # ~/.codex/config.toml
+```
+
+若要直接為單一工作區啟動 STDIO MCP session（驗證既有非 symlink 目錄並設定
+`RESEARCH_HUB_WORKSPACE_ROOT`），可執行：
+
+```bash
+research-hub-mcp --root /path/to/workspace
 ```
 
 OpenClaw 與 generic API client 目前請使用
@@ -220,6 +242,7 @@ git clone https://github.com/WenyuChiou/antigravity-delegate
 | **Codex CLI** | 如果你的 Codex 版本支援 skills directory，就放進 Codex skills 目錄；否則把 `SKILL.md` inline 到 `codex exec` 或 task prompt。 | 結構上可攜；不是 marketplace install。 |
 | **Cursor / Windsurf** | 把 `SKILL.md` 放進 `.cursor/rules/`、`~/.cursor/skills/`，或目前 editor 支援的 rules / skills 位置。 | 結構上可攜；用 editor discovery 驗證。 |
 | **Gemini CLI** | 把 `SKILL.md` inline 進 prompt，例如 `gemini -p`。 | 結構上可攜；沒有 auto-trigger。 |
+| **Antigravity** | 把 `SKILL.md` 放進 `~/.agents/skills/<skill>/SKILL.md`（或搭配 `research-hub-pipeline` 執行 `research-hub install --platform antigravity`）。 | 結構上可攜；`research-hub-pipeline` 支援寫入 `~/.agents/skills`。 |
 | **Hermes Agent** | `hermes skills install <github-raw-url-to-SKILL.md>`。 | `literature-triage-matrix` 已在 Hermes 0.13.0 skill-load 驗證；inference loop 尚未測。 |
 | **OpenClaw** | 在你的 OpenClaw 安裝支援 `SKILL.md` skills 時，用 `~/.openclaw/skills/<skill>/SKILL.md` 這類目錄。 | 結構上相容；本 repo 尚未 release-grade verified。 |
 | **通用 API client** | 把 `SKILL.md` 當 system / developer prompt context，需要時附上引用的 `references/`。 | 可攜 prompt contract。 |

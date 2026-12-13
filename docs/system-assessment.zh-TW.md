@@ -169,9 +169,9 @@ prompt/Mermaid source 與 hash manifests。修改強化既有 contract/validator
 文字 cross-cutting table 補上原圖已有的 orchestrator；後續若 topology 改變，
 必須更新 canonical source，按原設計重繪全部 reviewed exports，不另造無關圖像。
 
-## 目前線上市集快照（2026-12-06）
+## 目前線上市集快照（2026-12-13）
 
-- `academic-writing-skills` 外掛資訊清單：`2.0.3`（`573b20c`，停用主圖內嵌標題與圖內 `Note:` 文字、改用直接 `A`/`B`/`C` 子圖標籤與資料中繼精簡表註）
-- `research-hub` 工作台：PyPI `1.9.0`（`3a6c407`，新增一步主題文獻啟動、本機 Writing 配接器自動偵測、跨平台 `install --mcp`／`antigravity`、Smart Visual Studio 四大互動圖表、停駐式檢閱側欄與 WebMCP 8 項工具）
+- `academic-writing-skills` 外掛資訊清單：`2.1.0`（`dda8923`，支援 `audit_citations.py` 雙向 `.docx`/`.md` 引文與參考文獻對帳、`audit_figure_style.py` `FIG007` 圖註／獨立 Model／Panel A/B 檢查，以及 `audit_companion_limits.py` 資料中繼精簡表註 `COMP010` 診斷）
+- `research-hub` 工作台：`v1.10.0+`（`f8f414d`／外掛 `0.5.52`，新增 `zh-CN` 介面在地化、Moderate Calm & Distill 介面與閱讀／檢閱側欄整合、5 項 P0 安全與契約封口、UX 加速與日常迴圈操作體驗、階段對照表、`--platform antigravity` `~/.agents/skills`、`install --mcp`、`research-hub-mcp --root <path>`，以及 `project bootstrap`／`source curate-batch`／`screen-batch` 快速路徑 CLI 對齊）
 - 本機 Codex CLI 委派思考深度建議設定：`CODEX_DELEGATE_EFFORT=low`
 

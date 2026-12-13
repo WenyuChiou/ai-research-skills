@@ -1,5 +1,5 @@
 version: 4
-updated: "2026-12-04"
+updated: "2026-12-13"
 catalog_name: ai-research-skills
 description: Curated AI skills for research workflows, literature management, academic writing, and multi-agent delegation.
 
@@ -30,13 +30,16 @@ families:
     install:
       summary: Install all packaged research-hub skills through the research-hub CLI; `setup` is the recommended onboarding (init + install + persona + optional NotebookLM login in one command), and `open` (in `research-hub-pipeline>=1.3.0` or source install; check `research-hub open --help` first) launches the local SQLite visual workstation.
       commands:
-        - pip install -U "research-hub-pipeline>=1.9.0"
+        - pip install -U "research-hub-pipeline>=1.10.0"
         - research-hub setup --persona researcher  # or: analyst | humanities | internal
       optional_commands:
         - pip install "research-hub-pipeline[playwright]"
         - research-hub notebooklm login
         - research-hub open --help && research-hub open --demo  # requires >=1.3.0 or source install
         - research-hub install --platform claude-code  # bare install if you skipped setup
+        - research-hub install --platform antigravity  # writes ~/.agents/skills
+        - research-hub install --mcp --platform claude-code  # also: claude-desktop | cursor | antigravity | codex
+        - research-hub-mcp --root /path/to/workspace
     tools:
       - Zotero
       - Obsidian
@@ -89,6 +92,16 @@ families:
           SHA-256-verified local Writing adapter auto-discovery, One-Shot Topic
           Bootstrap (`POST /api/v1/projects/{id}/bootstrap` / MCP `bootstrap` / inline UI),
           and cross-host `research-hub install --mcp` + `antigravity` platform support.
+          Sync note (`research-hub` `v1.10.0+` / `0.5.52`, 2026-12-13): source
+          `research-hub-pipeline==1.10.0` at `master` commit `f8f414d` adds
+          `zh-CN` UI localization, Moderate Calm & Distill UI + Reader/Inspector
+          unification, 5 P0 security/contract seals, UX speedups & daily-loop
+          ergonomics, Stage Crosswalk parity, `--platform antigravity`
+          (`~/.agents/skills`), `research-hub install --mcp` across
+          `claude-desktop`/`claude-code`/`cursor`/`antigravity`/`codex`,
+          `research-hub-mcp --root <path>`, and fast-path CLI commands
+          (`research-hub project bootstrap`, `research-hub source curate-batch`,
+          `research-hub source screen-batch`).
         lifecycle_status: active
         workflow_stages: [discover, synthesize, cross-cutting]
         runtime_mode: hybrid
