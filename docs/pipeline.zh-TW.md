@@ -18,6 +18,21 @@ pipeline 位置。見最下方的 **Cross-cutting tools**。
 每個既有階段的 AI-for-science 輸入、輸出、品質證據與研究者決策，見
 [科學研究生命週期與品質關卡](scientific-lifecycle.zh-TW.md)。
 
+## 階段對照表 (Stage Crosswalk)
+
+| `ai-research-skills` (Stages 0–8) | `research-workflow-orchestrator` | Web UI `ResearchStageStepper` | 主要 Hub / Skill 介面 |
+|---|---|---|---|
+| **0. 前置定向** (協調與定向) | `orient` -> `scope` | *（工作區初始化 / `open --demo`）* | `research-context-compressor`、`research-project-orienter` |
+| **1. 找文獻** (搜尋與分流) | `discover` | `stage1` Literature *（蒐集）* | `research-hub`、`project bootstrap`、`literature-triage-matrix` |
+| **2. 比較與找 Gap** (篩選、整理、選題) | `discover` -> `synthesize` | `stage2` Screening *（納入篩選）* | `source curate-batch`、`source screen-batch`、`gap-to-topic`、`zotero-library-curator` |
+| **3. 框問題與定計畫** (RQ、manifest、design brief) | `scope` -> `design` | `stage3` Evidence *（證據基礎）* | `research-design-helper`、`project direction-review`、`project research-plan` |
+| **4. 設計與建模** | `design` -> `execute` | `stage3` Evidence *（證據基礎）* | 領域建模 cookbook／實作規格、工作區實驗矩陣 |
+| **5. 執行與驗證** (實驗與檢核) | `execute` | `stage3` Evidence *（證據基礎）* | `project gates`、`task` 執行與 receipts |
+| **6. 視覺化與彙整** (主張與簡報綜整) | `synthesize` | `stage3` Evidence *（證據基礎）* | `paper-memory-builder`、`notebooklm-brief-verifier`、Smart Visual Studio |
+| **7–8. 寫稿／審查／發布** | `write` -> `release` | `stage4` Manuscript *（交付）* | `manuscript` scoped-pass/check、`project submission-readiness`、`academic-writing-skills` |
+
+> **Stage 4 邊界：** `research-design-helper` 負責 Stage 3a 的蘇格拉底式框定（`.research/design_brief.md`），並在 Stage 4 開頭重讀該 brief 以維持設計意圖一致；它不是 Stage 4 建模 cookbook，也不會代為發明模型架構、方程式或程式碼。
+
 ## 1. 找文獻
 
 > *「這個題目別人做過什麼？我該讀什麼？」*
@@ -171,11 +186,13 @@ pending 不會自動變成人才能決定的問題：在既有授權內繼續安
 > *「我需要什麼架構、什麼方程式、什麼 agents、什麼 prompt？」*
 
 重新讀 3a 的 `design_brief.md` 作為研究設計意圖，先與研究者建立
-專案的實作規格，再產生 scaffolding；design helper 不會發明 model architecture。
+專案的實作規格與領域建模 cookbook 選擇，再產生 scaffolding。請維持明確邊界：
+`research-design-helper` 負責 Stage 3a 的設計簡報，並在 Stage 4 開頭對齊設計意圖，
+但**不是** Stage 4 建模 cookbook，也不會代為發明模型架構、方程式或程式碼。
 
 | Skill | 用途 |
 |---|---|
-| [`research-design-helper`](https://github.com/WenyuChiou/research-hub/blob/master/skills/research-design-helper/SKILL.md) | 跟 3a 同一個 skill——準備把「要建什麼模型」翻成「怎麼建」時，重新讀 `.research/design_brief.md` 對照。 |
+| [`research-design-helper`](https://github.com/WenyuChiou/research-hub/blob/master/skills/research-design-helper/SKILL.md) | 跟 3a 同一個 skill——在選擇 Stage 4 建模 cookbook 或撰寫實作規格前，重新讀 `.research/design_brief.md` 對齊設計意圖；不會代為發明架構。 |
 
 實作 scaffolding（test harness、繪圖、batch edits）請用下方
 **Cross-cutting tools** 的 `codex-delegate` 與 `antigravity-delegate`。

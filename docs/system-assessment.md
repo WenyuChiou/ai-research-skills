@@ -204,9 +204,9 @@ cross-cutting table is corrected to include the orchestrator already shown in
 the diagram. A later topology change must update canonical sources and all
 reviewed exports in the original design, not introduce an unrelated diagram.
 
-## Current live catalog snapshot (2026-12-06)
+## Current live catalog snapshot (2026-12-13)
 
-- `academic-writing-skills` plugin manifest: `2.0.3` (`573b20c`, forbid baked-in main figure titles and in-figure `Note:` text, direct `A`/`B`/`C` panel tags, data-metadata-only table notes)
-- `research-hub` workstation: PyPI `1.9.0` (`3a6c407`, One-Shot Topic Bootstrap + verified local Writing adapter auto-discovery + cross-host `install --mcp` / `antigravity` + Smart Visual Studio 4 interactive SVG charts + docked Inspector Rail + WebMCP 8 tools)
+- `academic-writing-skills` plugin manifest: `2.1.0` (`dda8923`, bidirectional `.docx`/`.md` citation-to-References reconciliation via `audit_citations.py`, `FIG007` Figure Note / standalone-Model / Panel A/B lint in `audit_figure_style.py`, concise data-metadata-only table note `COMP010` diagnostic in `audit_companion_limits.py`)
+- `research-hub` workstation: `v1.10.0+` (`f8f414d` / plugin `0.5.52`, `zh-CN` UI localization, Moderate Calm & Distill UI + Reader/Inspector unification, 5 P0 security/contract seals, UX speedups & daily-loop ergonomics, Stage Crosswalk, `--platform antigravity` `~/.agents/skills`, `install --mcp`, `research-hub-mcp --root <path>`, and fast-path `project bootstrap` / `source curate-batch` / `screen-batch` CLI parity)
 - Local Codex CLI delegate effort recommended setting: `CODEX_DELEGATE_EFFORT=low`
 

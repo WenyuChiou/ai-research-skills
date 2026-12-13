@@ -47,6 +47,37 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Staged upstream/dependent integration guidance with explicit structural,
   production-boundary, host-loading and research-quality verification limits.
 
+## [1.7.40] - 2026-12-13
+
+### Changed
+
+- Align the `research-workspace` cache observation and catalog snapshot with
+  `research-hub` `v1.10.0+` (`0.5.52` manifest at merged `master` commit
+  `f8f414d374230c994fdd4444524dc37534a4e19a`, tree
+  `5ae6e7002e48a34aaea1aa9b4908f358b9f9333a`, manifest blob
+  `07a12030e2dd3e70186cf4f8ace95ae02c13f43c`, `research-hub-pipeline`
+  `1.10.0` source covering `zh-CN` UI localization, Moderate Calm & Distill UI +
+  Reader/Inspector unification, 5 P0 security/contract seals, UX speedups &
+  daily-loop ergonomics, Stage Crosswalk, `--platform antigravity`
+  `~/.agents/skills`, `install --mcp`, `research-hub-mcp --root <path>`, and
+  fast-path `project bootstrap` / `source curate-batch` / `screen-batch` CLI
+  parity).
+- Synchronize `marketplace.json` (`1.7.40`, `research-workspace` `0.5.52`),
+  `catalog/skills.yml` (`research-hub-pipeline>=1.10.0`, `antigravity` /
+  `install --mcp` / `research-hub-mcp --root` / batch CLI notes),
+  `docs/install.md` & `docs/install.zh-TW.md` (`--platform antigravity`,
+  `install --mcp`, `research-hub-mcp --root <path>`),
+  `docs/pipeline.md` & `docs/pipeline.zh-TW.md` (Stages 0–8 <->
+  `research-workflow-orchestrator` <-> `ResearchStageStepper` Stage Crosswalk
+  and Stage 4 cookbook vs `research-design-helper` boundary),
+  `docs/system-assessment.md` & `docs/system-assessment.zh-TW.md` (updated
+  live snapshot to `academic-writing-skills` `2.1.0` and `research-hub`
+  `v1.10.0+`), `docs/accepted-source-verification.md`, `docs/glossary*.md`,
+  `README*.md`, `test-corpus/integration/manifest-observations.json`,
+  `tests/test_hub_source_acceptance.py`, and `tests/test_install_contract.py`
+  while leaving historical accepted snapshots unchanged (`research-hub`
+  `0.5.20`, `academic-writing-skills` `1.3.24`).
+
 ## [1.7.39] - 2026-12-06
 
 ### Changed
@@ -2421,7 +2452,8 @@ Pinning `marketplace.json` plugin `ref` to `v0.1.0` is deferred — see
   matching, default-branch ↔ marketplace `ref` matching.
 - `LICENSE` — MIT.
 
-[Unreleased]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.39...HEAD
+[Unreleased]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.40...HEAD
+[1.7.40]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.39...v1.7.40
 [1.7.39]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.38...v1.7.39
 [1.7.38]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.37...v1.7.38
 [1.7.37]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.36...v1.7.37

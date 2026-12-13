@@ -52,7 +52,7 @@ Then ask, for example:
 
 > Build a literature triage matrix for human-in-the-loop research agents. Verify identifiers, preserve contradictions, and show me the evidence gaps before recommending next steps.
 
-Need an executable, resumable workflow instead of prompt-only skills? Install `pip install -U research-hub-pipeline` (`v1.9.0` — includes One-Shot Topic Bootstrap, verified local Writing adapter auto-discovery, cross-host `install --mcp`, Smart Visual Studio, docked Inspector Rail, and WebMCP 8 tools), then run `research-hub setup`, `research-hub doctor`, and `research-hub open --demo` (local SQLite visual workstation with read-only Obsidian vault import, `.base`/Markdown export packs, Writing tools, and 5-pillar submission readiness checks; see [runtime contract](docs/runtime-contract.md#local-workspace-and-writing-adapter)).
+Need an executable, resumable workflow instead of prompt-only skills? Install `pip install -U research-hub-pipeline` (`v1.10.0+` — adds `zh-CN` UI localization, Moderate Calm & Distill UI + Reader/Inspector unification, 5 P0 security/contract seals, UX speedups, `--platform antigravity` `~/.agents/skills`, cross-host `install --mcp`, `research-hub-mcp --root <path>`, and fast-path `project bootstrap` / `source curate-batch` / `screen-batch` CLI parity, alongside One-Shot Topic Bootstrap, Smart Visual Studio, docked Inspector Rail, and WebMCP 8 tools), then run `research-hub setup`, `research-hub doctor`, and `research-hub open --demo` (local SQLite visual workstation with read-only Obsidian vault import, `.base`/Markdown export packs, Writing tools, and 5-pillar submission readiness checks; see [runtime contract](docs/runtime-contract.md#local-workspace-and-writing-adapter)).
 The full path is in [Install](#1-install--get-the-skills).
 
 ### Understand the two control layers
@@ -141,7 +141,7 @@ claude plugin install codex-delegate@ai-research-skills
 claude plugin install antigravity-delegate@ai-research-skills
 
 # 5. Literature pipeline automation (Python CLI behind research-hub skills)
-pip install research-hub-pipeline    # v1.9.0 (upgrade with -U if installed)
+pip install research-hub-pipeline    # v1.10.0+ (upgrade with -U if installed)
 research-hub setup --persona researcher
 research-hub open --demo             # local SQLite visual workstation
 research-hub doctor

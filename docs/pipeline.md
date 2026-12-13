@@ -20,6 +20,21 @@ at the bottom.
 For end-to-end AI-for-science inputs, outputs, quality evidence, and researcher
 decisions at each existing stage, see [scientific lifecycle and quality gates](scientific-lifecycle.md).
 
+## Stage Crosswalk
+
+| `ai-research-skills` (Stages 0–8) | `research-workflow-orchestrator` | Web UI `ResearchStageStepper` | Primary Hub / Skill Surface |
+|---|---|---|---|
+| **0. Setup** (coordinate + orient) | `orient` -> `scope` | *(workspace init / `open --demo`)* | `research-context-compressor`, `research-project-orienter` |
+| **1. Discover** (sources & triage) | `discover` | `stage1` Literature *(Collection)* | `research-hub`, `project bootstrap`, `literature-triage-matrix` |
+| **2. Compare & Gap** (curate, screen, topic) | `discover` -> `synthesize` | `stage2` Screening *(Inclusion)* | `source curate-batch`, `source screen-batch`, `gap-to-topic`, `zotero-library-curator` |
+| **3. Frame & Plan** (RQ, manifest, design brief) | `scope` -> `design` | `stage3` Evidence *(Grounding)* | `research-design-helper`, `project direction-review`, `project research-plan` |
+| **4. Design & Build** | `design` -> `execute` | `stage3` Evidence *(Grounding)* | Domain modeling cookbook / implementation spec, workspace experiment matrix |
+| **5. Validate** (experiments & checks) | `execute` | `stage3` Evidence *(Grounding)* | `project gates`, `task` runs & receipts |
+| **6. Visualize** (synthesize claims & briefs) | `synthesize` | `stage3` Evidence *(Grounding)* | `paper-memory-builder`, `notebooklm-brief-verifier`, Smart Visual Studio |
+| **7–8. Draft / Review / Release** | `write` -> `release` | `stage4` Manuscript *(Delivery)* | `manuscript` scoped-pass/check, `project submission-readiness`, `academic-writing-skills` |
+
+> **Stage 4 boundary:** `research-design-helper` owns Stage 3a Socratic framing (`.research/design_brief.md`) and re-reading that brief as design intent at the front of Stage 4. It is not a Stage 4 modeling cookbook and does not invent model architecture, equations, or implementation code.
+
 ## 1. Discover literature
 
 > *"What has been done? What should I read?"*
@@ -212,12 +227,15 @@ repo.
 > *"What architecture, equations, agents, or prompts do I need?"*
 
 Re-read `design_brief.md` from Stage 3a as design intent. Develop the
-project-specific implementation specification with the researcher before
-generating scaffolding; the design helper does not invent model architecture.
+project-specific implementation specification and domain modeling cookbook
+choices with the researcher before generating scaffolding. Keep the boundary
+explicit: `research-design-helper` produces the Stage 3a design brief and
+anchors design intent at the start of Stage 4, whereas it does **not** act as
+a Stage 4 modeling cookbook or invent model architectures, equations, or code.
 
 | Skill | What it does |
 |---|---|
-| [`research-design-helper`](https://github.com/WenyuChiou/research-hub/blob/master/skills/research-design-helper/SKILL.md) | Same skill as 3a — re-read `.research/design_brief.md` here when translating "what to model" into "how to model". |
+| [`research-design-helper`](https://github.com/WenyuChiou/research-hub/blob/master/skills/research-design-helper/SKILL.md) | Same skill as 3a — re-read `.research/design_brief.md` here to keep design intent aligned before choosing Stage 4 modeling cookbooks or implementation specs; does not invent architecture. |
 
 For implementation scaffolding (test harness, plotting, batch edits),
 use the **Cross-cutting tools** (`codex-delegate`, `antigravity-delegate`)

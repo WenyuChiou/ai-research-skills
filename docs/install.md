@@ -134,13 +134,36 @@ Persona quick guide:
 | `internal` | catalog reader, no install | help others adopt this stack |
 
 **For other AI hosts:** `setup` auto-detects Claude Code; for Cursor / Codex /
-Gemini hosts, point install at the right platform afterward when your
-installed `research-hub-pipeline` version supports those platform adapters:
+Gemini / Antigravity hosts, point install at the right platform afterward when
+your installed `research-hub-pipeline` version supports those platform adapters
+(`antigravity` writes skills to `~/.agents/skills`):
 
 ```bash
 research-hub install --platform cursor
 research-hub install --platform codex
 research-hub install --platform gemini
+research-hub install --platform antigravity
+```
+
+**Built-in MCP auto-configuration (`install --mcp`) and workspace-scoped MCP:**
+write the `research-hub` STDIO server entry into a supported host config
+without overwriting existing unrelated servers (fail-closed on malformed or
+symlinked config files; supports `--dry-run` and `--mcp-target PATH`):
+
+```bash
+research-hub install --mcp --platform claude-desktop --dry-run
+research-hub install --mcp --platform claude-code   # ~/.claude.json
+research-hub install --mcp --platform cursor        # ~/.cursor/mcp.json
+research-hub install --mcp --platform antigravity   # ~/.gemini/antigravity/mcp_config.json
+research-hub install --mcp --platform codex         # ~/.codex/config.toml
+```
+
+To bind a STDIO MCP session directly to a specific workspace directory
+(validating an existing non-symlink directory and setting
+`RESEARCH_HUB_WORKSPACE_ROOT`), start the server with:
+
+```bash
+research-hub-mcp --root /path/to/workspace
 ```
 
 OpenClaw and generic API clients should use the raw `SKILL.md` loading
@@ -355,6 +378,7 @@ skill each.
 | **Codex CLI** | Put skills under a Codex skills directory when your Codex install supports it, or inline `SKILL.md` into `codex exec` / a task prompt. | Structurally portable; not marketplace-installed. |
 | **Cursor / Windsurf** | Copy `SKILL.md` into `.cursor/rules/`, `~/.cursor/skills/`, or the editor's current rules/skills location. | Structurally portable; use editor-side discovery to verify. |
 | **Gemini CLI** | Inline `SKILL.md` as prompt context, for example with `gemini -p`. | Structurally portable; no auto-trigger. |
+| **Antigravity** | Place `SKILL.md` under `~/.agents/skills/<skill>/SKILL.md` (or run `research-hub install --platform antigravity` with `research-hub-pipeline`). | Structurally portable; `~/.agents/skills` target supported by `research-hub-pipeline`. |
 | **Hermes Agent** | `hermes skills install <github-raw-url-to-SKILL.md>`. | `literature-triage-matrix` skill-load verified on Hermes 0.13.0; inference loop not tested. |
 | **OpenClaw** | Use a directory such as `~/.openclaw/skills/<skill>/SKILL.md` when your OpenClaw install supports `SKILL.md`-style skills. | Structurally compatible target; not release-grade verified here. |
 | **Generic API client** | Use `SKILL.md` as system/developer prompt context and include any referenced `references/` files needed for the task. | Portable prompt contract. |
