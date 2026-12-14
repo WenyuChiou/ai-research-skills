@@ -47,6 +47,24 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Staged upstream/dependent integration guidance with explicit structural,
   production-boundary, host-loading and research-quality verification limits.
 
+## [1.7.41] - 2026-12-14
+
+### Changed
+
+- Align the `research-workspace` observation and catalog documentation with
+  published `research-hub` `v1.11.0` (`0.5.52` manifest at tagged commit
+  `385672c2a021055e638db6c8651bab7e8a1251a7`, tree
+  `cf185158307a4226fb93d5b505def7679f2eaac4`, manifest blob
+  `07a12030e2dd3e70186cf4f8ace95ae02c13f43c`, PyPI
+  `research-hub-pipeline==1.11.0` wheel SHA-256
+  `8429d4e320cd0d101a2e352cf5e34f175cec2949d8330f3229641e2cc6696993`),
+  covering 18.5x `Workspace.snapshot()` speedup, dry-run-first
+  `research-hub workspace cleanup` storage hygiene (CLI/REST/MCP/UI), strict
+  task JSON `input_hash` verification, unified DOI/BibTeX quick-add, Windows
+  per-paper full-text file linking, `install --mcp --workspace-root`,
+  sequential OpenAlex-to-Crossref fallback bootstrap, Option A original-abstract
+  disclosure, and refreshed `v1.11.0` showcase visuals.
+
 ## [1.7.40] - 2026-12-13
 
 ### Changed
@@ -2452,7 +2470,8 @@ Pinning `marketplace.json` plugin `ref` to `v0.1.0` is deferred — see
   matching, default-branch ↔ marketplace `ref` matching.
 - `LICENSE` — MIT.
 
-[Unreleased]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.40...HEAD
+[Unreleased]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.41...HEAD
+[1.7.41]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.40...v1.7.41
 [1.7.40]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.39...v1.7.40
 [1.7.39]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.38...v1.7.39
 [1.7.38]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.37...v1.7.38
