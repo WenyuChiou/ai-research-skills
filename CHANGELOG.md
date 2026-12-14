@@ -15,6 +15,14 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- Regenerate all bilingual README and builder diagrams (`pipeline-overview*.png`,
+  `harness-architecture*.{svg,png}`, `hitl-state-machine*.{svg,png}`, and
+  `social-preview.png`) deterministically with `diagram-design` (`v2.6.259`) on
+  opaque navy/teal canvases, fixing earlier HITL arrow routing drift and
+  updating `docs/img/image-2-assets.sha256` and `docs/img/image-2-generation.md`.
+
 ### Fixed
 
 - Qualify the historical May 22 topic dossier and its bilingual Word/YAML
