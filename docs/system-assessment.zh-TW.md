@@ -169,9 +169,9 @@ prompt/Mermaid source 與 hash manifests。修改強化既有 contract/validator
 文字 cross-cutting table 補上原圖已有的 orchestrator；後續若 topology 改變，
 必須更新 canonical source，按原設計重繪全部 reviewed exports，不另造無關圖像。
 
-## 目前線上市集快照（2026-12-13）
+## 目前線上市集快照（2026-12-14）
 
 - `academic-writing-skills` 外掛資訊清單：`2.1.0`（`dda8923`，支援 `audit_citations.py` 雙向 `.docx`/`.md` 引文與參考文獻對帳、`audit_figure_style.py` `FIG007` 圖註／獨立 Model／Panel A/B 檢查，以及 `audit_companion_limits.py` 資料中繼精簡表註 `COMP010` 診斷）
-- `research-hub` 工作台：`v1.10.0+`（`f8f414d`／外掛 `0.5.52`，新增 `zh-CN` 介面在地化、Moderate Calm & Distill 介面與閱讀／檢閱側欄整合、5 項 P0 安全與契約封口、UX 加速與日常迴圈操作體驗、階段對照表、`--platform antigravity` `~/.agents/skills`、`install --mcp`、`research-hub-mcp --root <path>`，以及 `project bootstrap`／`source curate-batch`／`screen-batch` 快速路徑 CLI 對齊）
+- `research-hub` 工作台：`v1.11.0`（`385672c`／PyPI `research-hub-pipeline==1.11.0` wheel SHA-256 `8429d4e320cd0d101a2e352cf5e34f175cec2949d8330f3229641e2cc6696993`／外掛 `0.5.52`，新增 18.5× `Workspace.snapshot()` 效能優化、CJK／DOI FTS5 搜尋對齊、安全預覽先行之 `research-hub workspace cleanup`、任務 JSON `input_hash` 嚴格校驗、整合式 DOI／BibTeX 快速貼上、Windows 單篇全文檔案連結、`install --mcp --workspace-root`、循序 OpenAlex-to-Crossref fallback、Option A 原始摘要收合視圖，以及 `v1.11.0` 全新雙語展示畫面）
 - 本機 Codex CLI 委派思考深度建議設定：`CODEX_DELEGATE_EFFORT=low`
 

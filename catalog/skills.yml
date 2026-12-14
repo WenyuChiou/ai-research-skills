@@ -30,7 +30,7 @@ families:
     install:
       summary: Install all packaged research-hub skills through the research-hub CLI; `setup` is the recommended onboarding (init + install + persona + optional NotebookLM login in one command), and `open` (in `research-hub-pipeline>=1.3.0` or source install; check `research-hub open --help` first) launches the local SQLite visual workstation.
       commands:
-        - pip install -U "research-hub-pipeline>=1.10.0"
+        - pip install -U "research-hub-pipeline>=1.11.0"
         - research-hub setup --persona researcher  # or: analyst | humanities | internal
       optional_commands:
         - pip install "research-hub-pipeline[playwright]"
@@ -38,8 +38,9 @@ families:
         - research-hub open --help && research-hub open --demo  # requires >=1.3.0 or source install
         - research-hub install --platform claude-code  # bare install if you skipped setup
         - research-hub install --platform antigravity  # writes ~/.agents/skills
-        - research-hub install --mcp --platform claude-code  # also: claude-desktop | cursor | antigravity | codex
+        - research-hub install --mcp --platform claude-code --workspace-root /path/to/workspace  # also: claude-desktop | cursor | antigravity | codex
         - research-hub-mcp --root /path/to/workspace
+        - research-hub workspace cleanup --root /path/to/workspace --dry-run
     tools:
       - Zotero
       - Obsidian
@@ -92,6 +93,17 @@ families:
           SHA-256-verified local Writing adapter auto-discovery, One-Shot Topic
           Bootstrap (`POST /api/v1/projects/{id}/bootstrap` / MCP `bootstrap` / inline UI),
           and cross-host `research-hub install --mcp` + `antigravity` platform support.
+          Sync note (`research-hub` `v1.11.0` / `0.5.52`, 2026-12-14): PyPI
+          `research-hub-pipeline==1.11.0` (wheel SHA-256
+          `8429d4e320cd0d101a2e352cf5e34f175cec2949d8330f3229641e2cc6696993`, tag
+          `v1.11.0` at `master` commit `385672c`) adds strict `input_hash` task
+          JSON import guards, hash-only `relink` revision tracking,
+          18.5x `Workspace.snapshot()` speedup, CJK/DOI FTS5 search parity,
+          dry-run-first `workspace cleanup` storage hygiene (CLI/REST/MCP/UI),
+          zero-bloat `lookup-doi` & quick-paste drawer, Windows per-paper
+          full-text file linking, `--workspace-root` MCP auto-install,
+          collapsed Original Abstract Option A view, and refreshed `v1.11.0`
+          bilingual Hero & 2880x1800 workstation showcase captures.
           Sync note (`research-hub` `v1.10.0+` / `0.5.52`, 2026-12-13): source
           `research-hub-pipeline==1.10.0` at `master` commit `f8f414d` adds
           `zh-CN` UI localization, Moderate Calm & Distill UI + Reader/Inspector
