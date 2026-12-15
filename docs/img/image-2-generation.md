@@ -90,20 +90,57 @@ is not acceptance evidence.
 | `pipeline-overview.zh-TW.png` | 2160×2772 | `812af9631f554311a58b90b4975617b382f0f93b41c1d5dd7c633388805fcd8e` |
 | `harness-architecture.png` | 1840×2120 | `8324c2cd48d86edb0acd0ca53c3bb78dcc22d0e638a315d131b10a21859e02d0` |
 | `harness-architecture.zh-TW.png` | 1840×2120 | `be448bcffcdc9bd72701d31aca0c0aaa7db9114183980fa054cb69d29c01cb85` |
-| `hitl-state-machine.png` | 2560×1720 | `5fd2dbd03490905728a02b4059c56c0dbe94ea41392179822c6c56549e093d56` |
-| `hitl-state-machine.zh-TW.png` | 2560×1720 | `0063aa68222d676031621ce7976462bac88853e1b6b0574e37d2e5b76847e961` |
+| `hitl-state-machine.png` | 2560×1720 | `1034bb4a670357808cac677378bcb0ebb27af2a9a3427b5c6ad75e5ec25d8f24` |
+| `hitl-state-machine.zh-TW.png` | 2560×1720 | `ee9075da7f5b39c79ab1531120603fc9ccc42ba10fa61c860e6b9a67316c5903` |
 | `social-preview.png` | 1280×640 | `b02f9b2f264f292215d2375073c47a35eefa6de93661b7205e4d7e03dffcbcb1` |
 
 The machine-readable copy is [`image-2-assets.sha256`](image-2-assets.sha256).
 
+## Source HTML masters and reproduction commands
+
+All seven offline HTML + inline SVG source masters live under [`masters/`](masters/):
+
+- `docs/img/masters/pipeline-overview.html`, `docs/img/masters/pipeline-overview.zh-TW.html`
+- `docs/img/masters/harness-architecture.html`, `docs/img/masters/harness-architecture.zh-TW.html`
+- `docs/img/masters/hitl-state-machine.html`, `docs/img/masters/hitl-state-machine.zh-TW.html`
+- `docs/img/masters/social-preview.html`
+
+To validate, export standalone SVGs, and rasterize PNGs from these committed masters:
+
+```bash
+# 1. Verify all 7 offline HTML + inline SVG masters (requires cathrynlavery/diagram-design v2.6.259)
+python ~/.agents/skills/diagram-design/scripts/self_check.py --offline docs/img/masters/*.html
+
+# 2. Export standalone builder SVGs
+for stem in harness-architecture harness-architecture.zh-TW hitl-state-machine hitl-state-machine.zh-TW; do
+  python ~/.agents/skills/diagram-design/scripts/export_svg.py \
+    "docs/img/masters/${stem}.html" "docs/img/${stem}.svg" --system-fonts
+done
+
+# 3. Rasterize the root <svg> of each master with Playwright Chromium
+#    (@2x device_scale_factor for the 6 README PNGs; @1x for 1280x640 social-preview.png)
+python -c "
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+masters = Path('docs/img/masters')
+with sync_playwright() as p:
+    b = p.chromium.launch()
+    for name, scale in [('pipeline-overview',2),('pipeline-overview.zh-TW',2),('harness-architecture',2),('harness-architecture.zh-TW',2),('hitl-state-machine',2),('hitl-state-machine.zh-TW',2),('social-preview',1)]:
+        page = b.new_page(viewport={'width':1440,'height':1800}, device_scale_factor=scale)
+        page.goto((masters / f'{name}.html').resolve().as_uri(), wait_until='load')
+        page.evaluate('document.fonts.ready')
+        page.locator('svg').first.screenshot(path=f'docs/img/{name}.png', omit_background=True)
+        page.close()
+    b.close()
+"
+```
+
 ## Regeneration checklist
 
 1. Revalidate the 17-skill catalog and stage mappings.
-2. Use the current English image as the style reference and the Mermaid/content
-   source as the topology reference.
-3. Generate English first; reject any missing label, node, count, or edge.
-4. Localize zh-TW from the accepted English composition. Reject Simplified
-   Chinese, English-prose leakage, or topology drift.
-5. View all six outputs at original resolution and at README width.
-6. Run the bilingual topology, local-link, and asset-hash tests.
-7. Update `image-2-assets.sha256` only after independent review.
+2. Edit the corresponding HTML master(s) under `docs/img/masters/` while preserving the Mermaid `.mmd` / prompt contracts.
+3. Run `self_check.py --offline` and reject any width-budget overflow, missing label, node, count, or edge.
+4. Confirm Simplified Chinese absence (`软件`/`网络`/`数据`) and EN/zh-TW composition parity.
+5. Re-export SVGs (`--system-fonts`) and rasterize PNGs, then inspect all outputs via image viewer.
+6. Run `pytest tests/test_harness_contract.py` (and full `pytest -q`).
+7. Update `image-2-assets.sha256` after visual review.

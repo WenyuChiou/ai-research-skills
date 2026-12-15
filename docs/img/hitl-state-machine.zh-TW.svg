@@ -46,9 +46,9 @@
 <path d="M 294 439 L 294 342 Q 294 332 304 332 L 544 332 Q 554 332 554 322 L 554 316" fill="none" stroke="#0f766e" stroke-width="2.2" marker-end="url(#hitl-state-machine-zh-TW-hitl-state-machine-zh-TW-arrow-teal)"/>
 <rect x="384" y="321" width="48" height="22" rx="11" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
 <text x="408" y="336" text-anchor="middle" font-family="'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif" font-size="12" font-weight="600" fill="#0f766e">接受</text>
-<path d="M 354 468 L 478 468 Q 488 468 488 458 L 488 378 Q 488 368 498 368 L 582 368 Q 592 368 592 358 L 592 316" fill="none" stroke="#0f766e" stroke-width="2.2" marker-end="url(#hitl-state-machine-zh-TW-hitl-state-machine-zh-TW-arrow-teal)"/>
-<rect x="356" y="377" width="116" height="22" rx="11" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
-<text x="414" y="392" text-anchor="middle" font-family="'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif" font-size="12" font-weight="600" fill="#0f766e">以新 hash 修訂</text>
+<path d="M 354 468 L 382 468 Q 392 468 392 458 L 392 382 Q 392 372 402 372 L 576 372 Q 586 372 586 362 L 586 316" fill="none" stroke="#0f766e" stroke-width="2.2" marker-end="url(#hitl-state-machine-zh-TW-hitl-state-machine-zh-TW-arrow-teal)"/>
+<rect x="414" y="361" width="116" height="22" rx="11" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="472" y="376" text-anchor="middle" font-family="'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif" font-size="12" font-weight="600" fill="#0f766e">以新 hash 修訂</text>
 <line x1="640" y1="312" x2="640" y2="412" stroke="#0b2742" stroke-width="2.2" marker-end="url(#hitl-state-machine-zh-TW-hitl-state-machine-zh-TW-arrow-navy)"/>
 <rect x="604" y="351" width="72" height="22" rx="11" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
 <text x="640" y="366" text-anchor="middle" font-family="'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif" font-size="12" font-weight="600" fill="#0f766e">階段完成</text>
@@ -61,15 +61,15 @@
 <line x1="1056" y1="436" x2="1056" y2="628" stroke="#475569" stroke-width="2.2" marker-end="url(#hitl-state-machine-zh-TW-hitl-state-machine-zh-TW-arrow-navy)"/>
 <rect x="1010" y="525" width="92" height="22" rx="11" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
 <text x="1056" y="540" text-anchor="middle" font-family="'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif" font-size="12" font-weight="600" fill="#0f766e">retry 用盡</text>
-<path d="M 184 494 L 128 494 L 128 628" fill="none" stroke="#475569" stroke-width="2.2" marker-end="url(#hitl-state-machine-zh-TW-hitl-state-machine-zh-TW-arrow-navy)"/>
+<path d="M 184 494 L 138 494 Q 128 494 128 504 L 128 628" fill="none" stroke="#475569" stroke-width="2.2" marker-end="url(#hitl-state-machine-zh-TW-hitl-state-machine-zh-TW-arrow-navy)"/>
 <rect x="104" y="549" width="48" height="22" rx="11" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
 <text x="128" y="564" text-anchor="middle" font-family="'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif" font-size="12" font-weight="600" fill="#0f766e">取消</text>
-<path d="M 240 520 L 240 546 Q 240 556 250 556 L 330 556 Q 340 556 340 566 L 340 628" fill="none" stroke="#475569" stroke-width="2.2" marker-end="url(#hitl-state-machine-zh-TW-hitl-state-machine-zh-TW-arrow-navy)"/>
+<path d="M 240 520 L 240 546 Q 240 556 250 556 L 322 556 Q 332 556 332 566 L 332 628" fill="none" stroke="#475569" stroke-width="2.2" marker-end="url(#hitl-state-machine-zh-TW-hitl-state-machine-zh-TW-arrow-navy)"/>
 <rect x="260" y="545" width="48" height="22" rx="11" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
 <text x="284" y="560" text-anchor="middle" font-family="'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif" font-size="12" font-weight="600" fill="#0f766e">拒絕</text>
-<path d="M 526 468 L 414 468 Q 404 468 404 478 L 404 628" fill="none" stroke="#475569" stroke-width="2.2" marker-end="url(#hitl-state-machine-zh-TW-hitl-state-machine-zh-TW-arrow-navy)"/>
-<rect x="436" y="545" width="48" height="22" rx="11" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
-<text x="460" y="560" text-anchor="middle" font-family="'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif" font-size="12" font-weight="600" fill="#0f766e">拒絕</text>
+<path d="M 526 468 L 502 468 Q 492 468 492 478 L 492 546 Q 492 556 482 556 L 418 556 Q 408 556 408 566 L 408 628" fill="none" stroke="#475569" stroke-width="2.2" marker-end="url(#hitl-state-machine-zh-TW-hitl-state-machine-zh-TW-arrow-navy)"/>
+<rect x="426" y="545" width="48" height="22" rx="11" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="450" y="560" text-anchor="middle" font-family="'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif" font-size="12" font-weight="600" fill="#0f766e">拒絕</text>
 <line x1="640" y1="520" x2="640" y2="628" stroke="#0f766e" stroke-width="2.4" marker-end="url(#hitl-state-machine-zh-TW-hitl-state-machine-zh-TW-arrow-teal)"/>
 <rect x="566" y="563" width="148" height="22" rx="11" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
 <text x="640" y="578" text-anchor="middle" font-family="'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif" font-size="12" font-weight="600" fill="#0f766e">接受 authorization</text>
