@@ -1,16 +1,20 @@
-# Image 2.0 flowchart generation record
+# Diagram generation record (`diagram-design` v2.6.259)
 
-Checked on: **2026-08-31**
+Checked on: **2026-12-14**
 
-This record covers the six flowcharts rendered in the English and Traditional
-Chinese landing READMEs. It records an approved H3 external-generation run; it
-does not authorize unrelated API experiments, scholarly live dogfood, or writes
-to Zotero, Obsidian, or NotebookLM.
+This record covers the six README flowcharts and four builder SVGs (plus
+`social-preview.png`) regenerated deterministically from HTML + inline SVG
+masters using `cathrynlavery/diagram-design` (`v2.6.259`,
+`scripts/self_check.py --offline`, `scripts/export_svg.py --system-fonts`,
+and `@2x` Playwright Chromium rasterization), superseding the historical
+2026-08-31 OpenAI Image 2.0 renders. It does not authorize unrelated API
+experiments, scholarly live dogfood, or writes to Zotero, Obsidian, or
+NotebookLM.
 
 ## Visual system
 
-- OpenAI built-in Image 2.0 generation/editing path.
-- White and soft-blue canvas, navy `#0B2742`, teal `#2DA89C`.
+- `cathrynlavery/diagram-design` `v2.6.259` HTML + inline SVG masters (`--offline` / `--system-fonts`).
+- Opaque off-white/soft-blue canvas (`#F8FAFC` / `#FFFFFF` / `#EFF6FF`), navy `#0B2742`, teal `#2DA89C` / `#0F766E` / `#E8F7F5`.
 - Crisp vector-like lines, rounded cards, restrained shadows, high-contrast type.
 - Shared icon language and spacing across pipeline, architecture, and HITL views.
 - No warning palette, AI-brain imagery, watermark, or invented product claim.
@@ -82,23 +86,61 @@ is not acceptance evidence.
 
 | Asset | Dimensions | SHA-256 |
 |---|---:|---|
-| `pipeline-overview.png` | 917×1716 | `e8242b3b717ac1d8dc96ac7c0f90dbca126618385da45d53fa490e68fe8701d2` |
-| `pipeline-overview.zh-TW.png` | 917×1716 | `68f45b6c3cc4cb0be7fac35ba171d970ce30ff28adea9dc744410933a2eadf9c` |
-| `harness-architecture.png` | 913×1722 | `d2393d728352e6d18e5c06292d488d09903a69554acb30ca53209ca12055eae3` |
-| `harness-architecture.zh-TW.png` | 914×1721 | `c53415b4fa9fd7abfb836a19803642c4543df81c6ff113a3bdc6c507daf910c9` |
-| `hitl-state-machine.png` | 1536×1024 | `0006206f850bae11cbd98bb423fd21379c29ca517a4d45e7912946545e6d3322` |
-| `hitl-state-machine.zh-TW.png` | 1536×1024 | `58e2469ddabd02856409f08c23bcb95d52b7b4a8552221467654f4245d7f2281` |
+| `pipeline-overview.png` | 2160×2772 | `5e0be3951db99b614d0478aea274b05178dbf05accbca75f647606081c99f978` |
+| `pipeline-overview.zh-TW.png` | 2160×2772 | `812af9631f554311a58b90b4975617b382f0f93b41c1d5dd7c633388805fcd8e` |
+| `harness-architecture.png` | 1840×2120 | `8324c2cd48d86edb0acd0ca53c3bb78dcc22d0e638a315d131b10a21859e02d0` |
+| `harness-architecture.zh-TW.png` | 1840×2120 | `be448bcffcdc9bd72701d31aca0c0aaa7db9114183980fa054cb69d29c01cb85` |
+| `hitl-state-machine.png` | 2560×1720 | `1034bb4a670357808cac677378bcb0ebb27af2a9a3427b5c6ad75e5ec25d8f24` |
+| `hitl-state-machine.zh-TW.png` | 2560×1720 | `ee9075da7f5b39c79ab1531120603fc9ccc42ba10fa61c860e6b9a67316c5903` |
+| `social-preview.png` | 1280×640 | `b02f9b2f264f292215d2375073c47a35eefa6de93661b7205e4d7e03dffcbcb1` |
 
 The machine-readable copy is [`image-2-assets.sha256`](image-2-assets.sha256).
+
+## Source HTML masters and reproduction commands
+
+All seven offline HTML + inline SVG source masters live under [`masters/`](masters/):
+
+- `docs/img/masters/pipeline-overview.html`, `docs/img/masters/pipeline-overview.zh-TW.html`
+- `docs/img/masters/harness-architecture.html`, `docs/img/masters/harness-architecture.zh-TW.html`
+- `docs/img/masters/hitl-state-machine.html`, `docs/img/masters/hitl-state-machine.zh-TW.html`
+- `docs/img/masters/social-preview.html`
+
+To validate, export standalone SVGs, and rasterize PNGs from these committed masters:
+
+```bash
+# 1. Verify all 7 offline HTML + inline SVG masters (requires cathrynlavery/diagram-design v2.6.259)
+python ~/.agents/skills/diagram-design/scripts/self_check.py --offline docs/img/masters/*.html
+
+# 2. Export standalone builder SVGs
+for stem in harness-architecture harness-architecture.zh-TW hitl-state-machine hitl-state-machine.zh-TW; do
+  python ~/.agents/skills/diagram-design/scripts/export_svg.py \
+    "docs/img/masters/${stem}.html" "docs/img/${stem}.svg" --system-fonts
+done
+
+# 3. Rasterize the root <svg> of each master with Playwright Chromium
+#    (@2x device_scale_factor for the 6 README PNGs; @1x for 1280x640 social-preview.png)
+python -c "
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+masters = Path('docs/img/masters')
+with sync_playwright() as p:
+    b = p.chromium.launch()
+    for name, scale in [('pipeline-overview',2),('pipeline-overview.zh-TW',2),('harness-architecture',2),('harness-architecture.zh-TW',2),('hitl-state-machine',2),('hitl-state-machine.zh-TW',2),('social-preview',1)]:
+        page = b.new_page(viewport={'width':1440,'height':1800}, device_scale_factor=scale)
+        page.goto((masters / f'{name}.html').resolve().as_uri(), wait_until='load')
+        page.evaluate('document.fonts.ready')
+        page.locator('svg').first.screenshot(path=f'docs/img/{name}.png', omit_background=True)
+        page.close()
+    b.close()
+"
+```
 
 ## Regeneration checklist
 
 1. Revalidate the 17-skill catalog and stage mappings.
-2. Use the current English image as the style reference and the Mermaid/content
-   source as the topology reference.
-3. Generate English first; reject any missing label, node, count, or edge.
-4. Localize zh-TW from the accepted English composition. Reject Simplified
-   Chinese, English-prose leakage, or topology drift.
-5. View all six outputs at original resolution and at README width.
-6. Run the bilingual topology, local-link, and asset-hash tests.
-7. Update `image-2-assets.sha256` only after independent review.
+2. Edit the corresponding HTML master(s) under `docs/img/masters/` while preserving the Mermaid `.mmd` / prompt contracts.
+3. Run `self_check.py --offline` and reject any width-budget overflow, missing label, node, count, or edge.
+4. Confirm Simplified Chinese absence (`软件`/`网络`/`数据`) and EN/zh-TW composition parity.
+5. Re-export SVGs (`--system-fonts`) and rasterize PNGs, then inspect all outputs via image viewer.
+6. Run `pytest tests/test_harness_contract.py` (and full `pytest -q`).
+7. Update `image-2-assets.sha256` after visual review.

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vertical AI Research Reference Harness</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper: #f8fafc;
+      --color-ink: #0b2742;
+      --color-muted: #475569;
+      --color-accent: #0f766e;
+      --font-sans: 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif;
+      --font-serif: 'Georgia', 'Noto Serif TC', 'Microsoft JhengHei', serif;
+      --font-mono: 'Cascadia Mono', Consolas, ui-monospace, monospace;
+    }
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .diagram-container { width: auto; max-width: 100%; overflow-x: auto; }
+    svg { width: 920px; height: 1060px; min-width: 920px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="diagram-container">
+    <svg id="harness-architecture-zh-TW-root" xmlns="http://www.w3.org/2000/svg" width="920" height="1060" viewBox="0 0 920 1060" role="img" aria-labelledby="harness-architecture-zh-TW-title harness-architecture-zh-TW-desc">
+      <title id="harness-architecture-zh-TW-title">Vertical AI Research Reference Harness</title>
+      <desc id="harness-architecture-zh-TW-desc">語意研究 agents 運行於確定性驗證與人工核准控制之內</desc>
+      <defs>
+        <marker id="harness-architecture-zh-TW-arrow-teal" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto">
+          <polygon points="0 0, 10 4, 0 8" fill="#0f766e"/>
+        </marker>
+        <marker id="harness-architecture-zh-TW-arrow-navy" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto">
+          <polygon points="0 0, 10 4, 0 8" fill="#0b2742"/>
+        </marker>
+        <marker id="harness-architecture-zh-TW-arrow-teal-bright" markerWidth="9" markerHeight="7" refX="7" refY="3.5" orient="auto">
+          <polygon points="0 0, 9 3.5, 0 7" fill="#2da89c"/>
+        </marker>
+        <filter id="harness-architecture-zh-TW-card-shadow" x="-4%" y="-4%" width="108%" height="112%">
+          <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0b2742" flood-opacity="0.06"/>
+        </filter>
+      </defs>
+      <rect x="0" y="0" width="920" height="1060" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="36" y="28" width="8" height="44" rx="4" fill="#0f766e"/>
+<text x="56" y="54" font-family="'Georgia', 'Noto Serif TC', 'Microsoft JhengHei', serif" font-size="28" font-weight="700" fill="#0b2742">Vertical AI Research Reference Harness</text>
+<text x="56" y="78" font-family="'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif" font-size="14" font-weight="500" fill="#0f766e">語意研究 agents 運行於確定性驗證與人工核准控制之內</text>
+<line x1="36" y1="96" x2="884" y2="96" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect x="110" y="150" width="200" height="64" rx="12" fill="#0b2742" stroke="#2da89c" stroke-width="2" filter="url(#harness-architecture-zh-TW-card-shadow)"/>
+<text x="210" y="188" text-anchor="middle" font-family="'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif" font-size="16" font-weight="700" fill="#ffffff">研究者</text>
+<rect x="540" y="114" width="280" height="52" rx="12" fill="#0b2742" stroke="#2da89c" stroke-width="2" filter="url(#harness-architecture-zh-TW-card-shadow)"/>
+<text x="680" y="146" text-anchor="middle" font-family="'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif" font-size="16" font-weight="700" fill="#ffffff">私人 host adapter</text>
+<rect x="500" y="214" width="360" height="56" rx="12" fill="#ffffff" stroke="#0b2742" stroke-width="2" filter="url(#harness-architecture-zh-TW-card-shadow)"/>
+<text x="680" y="247" text-anchor="middle" font-family="'Cascadia Mono', Consolas, ui-monospace, monospace" font-size="14" font-weight="700" fill="#0b2742">agent-collab policy + checkpoint</text>
+<line x1="680" y1="166" x2="680" y2="210" stroke="#475569" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#harness-architecture-zh-TW-arrow-navy)"/>
+<rect x="616" y="176" width="128" height="22" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="680" y="191" text-anchor="middle" font-family="'Cascadia Mono', Consolas, ui-monospace, monospace" font-size="11.5" font-weight="600" fill="#0f766e">host-specific</text>
+<rect x="220" y="318" width="400" height="64" rx="12" fill="#0b2742" stroke="#2da89c" stroke-width="2" filter="url(#harness-architecture-zh-TW-card-shadow)"/>
+<text x="420" y="356" text-anchor="middle" font-family="'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif" font-size="16" font-weight="700" fill="#ffffff">research-hub 工作流程 runtime</text>
+<path d="M 210 214 L 210 264 Q 210 274 220 274 L 330 274 Q 340 274 340 284 L 340 314" fill="none" stroke="#0f766e" stroke-width="2.2" marker-end="url(#harness-architecture-zh-TW-arrow-teal)"/>
+<path d="M 680 270 L 680 286 Q 680 296 670 296 L 510 296 Q 500 296 500 306 L 500 314" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#harness-architecture-zh-TW-arrow-navy)"/>
+<rect x="520" y="284" width="152" height="22" rx="11" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="596" y="299" text-anchor="middle" font-family="'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#0f766e">選配公開層</text>
+<rect x="170" y="422" width="500" height="298" rx="16" fill="#f0fdfa" stroke="#2da89c" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="192" y="450" font-family="'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#0f766e">語意研究層</text>
+<rect x="250" y="468" width="340" height="56" rx="12" fill="#0b2742" stroke="#2da89c" stroke-width="2" filter="url(#harness-architecture-zh-TW-card-shadow)"/>
+<text x="420" y="502" text-anchor="middle" font-family="'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif" font-size="16" font-weight="700" fill="#ffffff">角色 agents</text>
+<rect x="240" y="558" width="360" height="56" rx="12" fill="#e8f7f5" stroke="#2da89c" stroke-width="2" filter="url(#harness-architecture-zh-TW-card-shadow)"/>
+<text x="420" y="592" text-anchor="middle" font-family="'Cascadia Mono', Consolas, ui-monospace, monospace" font-size="15.5" font-weight="700" fill="#0b2742">ResearchEvidencePacket</text>
+<rect x="250" y="646" width="340" height="56" rx="12" fill="#e8f7f5" stroke="#2da89c" stroke-width="2" filter="url(#harness-architecture-zh-TW-card-shadow)"/>
+<text x="420" y="680" text-anchor="middle" font-family="'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#0b2742">Deterministic validator</text>
+<line x1="420" y1="382" x2="420" y2="464" stroke="#0b2742" stroke-width="2.2" marker-end="url(#harness-architecture-zh-TW-arrow-navy)"/>
+<line x1="420" y1="524" x2="420" y2="554" stroke="#0f766e" stroke-width="2.2" marker-end="url(#harness-architecture-zh-TW-arrow-teal)"/>
+<line x1="420" y1="614" x2="420" y2="642" stroke="#0f766e" stroke-width="2.2" marker-end="url(#harness-architecture-zh-TW-arrow-teal)"/>
+<line x1="420" y1="720" x2="420" y2="746" stroke="#0b2742" stroke-width="2.2" marker-end="url(#harness-architecture-zh-TW-arrow-navy)"/>
+<polygon points="420,750 524,796 420,842 316,796" fill="#e8f7f5" stroke="#0f766e" stroke-width="2.4" filter="url(#harness-architecture-zh-TW-card-shadow)"/>
+<text x="420" y="802" text-anchor="middle" font-family="'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif" font-size="16" font-weight="700" fill="#0b2742">人類閘門</text>
+<path d="M 524 796 L 758 796 Q 768 796 768 786 L 768 360 Q 768 350 758 350 L 624 350" fill="none" stroke="#0b2742" stroke-width="2.2" marker-end="url(#harness-architecture-zh-TW-arrow-navy)"/>
+<rect x="704" y="544" width="128" height="28" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="768" y="562" text-anchor="middle" font-family="'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#0f766e">拒絕 / 修訂</text>
+<line x1="420" y1="842" x2="420" y2="884" stroke="#0f766e" stroke-width="2.2" marker-end="url(#harness-architecture-zh-TW-arrow-teal)"/>
+<rect x="386" y="848" width="68" height="24" rx="12" fill="#ffffff" stroke="#2da89c" stroke-width="1.2"/>
+<text x="420" y="864" text-anchor="middle" font-family="'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif" font-size="12" font-weight="700" fill="#0f766e">接受</text>
+<rect x="240" y="888" width="360" height="62" rx="12" fill="#0b2742" stroke="#2da89c" stroke-width="2" filter="url(#harness-architecture-zh-TW-card-shadow)"/>
+<text x="420" y="915" text-anchor="middle" font-family="'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif" font-size="16" font-weight="700" fill="#ffffff">Truth stores</text>
+<text x="420" y="936" text-anchor="middle" font-family="'Cascadia Mono', Consolas, ui-monospace, monospace" font-size="12" font-weight="500" fill="#bae6fd">Zotero · Obsidian · NotebookLM</text>
+<line x1="420" y1="950" x2="420" y2="976" stroke="#0f766e" stroke-width="2.2" marker-end="url(#harness-architecture-zh-TW-arrow-teal)"/>
+<rect x="280" y="980" width="280" height="54" rx="12" fill="#0b2742" stroke="#2da89c" stroke-width="2" filter="url(#harness-architecture-zh-TW-card-shadow)"/>
+<text x="420" y="1013" text-anchor="middle" font-family="'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif" font-size="16" font-weight="700" fill="#ffffff">發布產物</text>
+    </svg>
+  </div>
+</body>
+</html>
