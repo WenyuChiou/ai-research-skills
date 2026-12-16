@@ -51,13 +51,22 @@ esac
 
 ALL_PLATFORMS=(claude-code codex gemini antigravity cursor)
 
+scope_base_dir() {
+  case "$SCOPE" in
+    user) printf '%s' "$HOME" ;;
+    project|local) printf '%s' "$PWD" ;;
+  esac
+}
+
 platform_dir() {
+  local base
+  base="$(scope_base_dir)"
   case "$1" in
-    claude-code) printf '%s/.claude/skills' "$HOME" ;;
-    codex) printf '%s/.codex/skills' "$HOME" ;;
-    gemini) printf '%s/.gemini/skills' "$HOME" ;;
-    antigravity) printf '%s/.agents/skills' "$HOME" ;;
-    cursor) printf '%s/.cursor/skills' "$HOME" ;;
+    claude-code) printf '%s/.claude/skills' "$base" ;;
+    codex) printf '%s/.codex/skills' "$base" ;;
+    gemini) printf '%s/.gemini/skills' "$base" ;;
+    antigravity) printf '%s/.agents/skills' "$base" ;;
+    cursor) printf '%s/.cursor/skills' "$base" ;;
   esac
 }
 
@@ -177,7 +186,11 @@ for t in "${TARGETS[@]}"; do
 done
 
 TMP_CLONE_ROOT=""
+CURRENT_STAGE_DIR=""
 cleanup() {
+  if [[ -n "$CURRENT_STAGE_DIR" && -d "$CURRENT_STAGE_DIR" ]]; then
+    rm -rf "$CURRENT_STAGE_DIR"
+  fi
   if [[ -n "$TMP_CLONE_ROOT" && -d "$TMP_CLONE_ROOT" ]]; then
     rm -rf "$TMP_CLONE_ROOT"
   fi
@@ -194,8 +207,14 @@ if ((${#COPY_TARGETS[@]})); then
         for sk in $skills; do
           if [[ -n "$SOURCE_ROOT" ]]; then
             echo "  copy $SOURCE_ROOT/$slug/skills/$sk -> $dest_root/$sk"
+            if [[ "$slug" == "zotero-skills" && "$sk" == "zotero-skills" ]]; then
+              echo "  copy $SOURCE_ROOT/zotero-skills/scripts -> $dest_root/zotero-skills/scripts"
+            fi
           else
             echo "  install $slug ($branch) skills/$sk -> $dest_root/$sk"
+            if [[ "$slug" == "zotero-skills" && "$sk" == "zotero-skills" ]]; then
+              echo "  install zotero-skills ($branch) scripts/ -> $dest_root/zotero-skills/scripts"
+            fi
           fi
         done
       done
@@ -220,7 +239,12 @@ if ((${#COPY_TARGETS[@]})); then
     for t in "${COPY_TARGETS[@]}"; do
       dest_root="$(platform_dir "$t")"
       mkdir -p "$dest_root"
+      CURRENT_STAGE_DIR="$dest_root/.staging-$$"
+      rm -rf "$CURRENT_STAGE_DIR"
+      mkdir -p "$CURRENT_STAGE_DIR"
+
       count=0
+      staged_skills=()
       for spec in "${REPO_SPECS[@]}"; do
         IFS='|' read -r slug url branch skills <<< "$spec"
         for sk in $skills; do
@@ -229,27 +253,68 @@ if ((${#COPY_TARGETS[@]})); then
             echo "error: missing SKILL.md at $src_dir" >&2
             exit 1
           fi
-          rm -rf "$dest_root/$sk"
-          mkdir -p "$dest_root/$sk"
-          cp -R "$src_dir/." "$dest_root/$sk/"
+          mkdir -p "$CURRENT_STAGE_DIR/$sk"
+          cp -R "$src_dir/." "$CURRENT_STAGE_DIR/$sk/"
+          if [[ "$slug" == "zotero-skills" && "$sk" == "zotero-skills" ]]; then
+            helper_src="$SRC_BASE/zotero-skills/scripts"
+            if [[ ! -f "$helper_src/zotero_client.py" ]]; then
+              echo "error: missing zotero-skills helper at $helper_src/zotero_client.py" >&2
+              exit 1
+            fi
+            mkdir -p "$CURRENT_STAGE_DIR/$sk/scripts"
+            cp -R "$helper_src/." "$CURRENT_STAGE_DIR/$sk/scripts/"
+            if [[ -f "$SRC_BASE/zotero-skills/config.example.json" ]]; then
+              cp "$SRC_BASE/zotero-skills/config.example.json" "$CURRENT_STAGE_DIR/$sk/config.example.json"
+            fi
+          fi
+          if [[ ! -f "$CURRENT_STAGE_DIR/$sk/SKILL.md" ]]; then
+            echo "error: staged copy missing SKILL.md for $sk" >&2
+            exit 1
+          fi
+          staged_skills+=("$sk")
           count=$((count + 1))
         done
       done
+
+      backup_root="$dest_root/.backups/$(date -u +%Y%m%dT%H%M%SZ)-$$"
+      backed_up=0
+      for sk in "${staged_skills[@]}"; do
+        if [[ -e "$dest_root/$sk" || -L "$dest_root/$sk" ]]; then
+          mkdir -p "$backup_root"
+          mv "$dest_root/$sk" "$backup_root/$sk"
+          backed_up=$((backed_up + 1))
+        fi
+        mv "$CURRENT_STAGE_DIR/$sk" "$dest_root/$sk"
+      done
+      rmdir "$CURRENT_STAGE_DIR"
+      CURRENT_STAGE_DIR=""
+      if ((backed_up > 0)); then
+        echo "[Backup] Preserved $backed_up existing skill folder(s) -> $backup_root"
+      fi
       echo "[Deployed] $count skills -> $dest_root"
     done
   fi
 fi
 
 if ((WITH_WORKSTATION)); then
-  if ((DRY_RUN)); then
-    echo "[Dry Run] python3 -m pip install -U research-hub-pipeline"
-    echo "[Dry Run] research-hub setup"
-    echo "[Dry Run] research-hub doctor"
-  else
+  PY_EXEC=""
+  if command -v python3 >/dev/null 2>&1; then
     PY_EXEC="python3"
-    command -v python3 >/dev/null 2>&1 || PY_EXEC="python"
+  elif command -v python >/dev/null 2>&1; then
+    PY_EXEC="python"
+  fi
+  if ((DRY_RUN)); then
+    echo "[Dry Run] ${PY_EXEC:-python3} -m pip install -U research-hub-pipeline"
+    echo "[Dry Run] research-hub doctor"
+    echo "[Note] Interactive connector onboarding ('research-hub setup') is left as a separate manual step."
+  else
+    if [[ -z "$PY_EXEC" ]]; then
+      echo "error: python3 or python is required for --with-workstation" >&2
+      exit 1
+    fi
     "$PY_EXEC" -m pip install -U research-hub-pipeline
     research-hub doctor
+    echo "[Next Step] Run 'research-hub setup' interactively to configure Zotero, Obsidian, or NotebookLM."
   fi
 fi
 

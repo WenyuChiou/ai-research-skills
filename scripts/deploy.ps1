@@ -13,14 +13,20 @@ $ErrorActionPreference = "Stop"
 $UserHome = if ($env:HOME) { $env:HOME } else { $HOME }
 $AllPlatforms = @("claude-code", "codex", "gemini", "antigravity", "cursor")
 
+function Get-ScopeBaseDir {
+  if ($Scope -eq "user") { return $UserHome }
+  return (Get-Location).ProviderPath
+}
+
 function Get-PlatformDir {
   param([string]$Target)
+  $Base = Get-ScopeBaseDir
   switch ($Target) {
-    "claude-code" { return Join-Path $UserHome ".claude\skills" }
-    "codex"       { return Join-Path $UserHome ".codex\skills" }
-    "gemini"      { return Join-Path $UserHome ".gemini\skills" }
-    "antigravity" { return Join-Path $UserHome ".agents\skills" }
-    "cursor"      { return Join-Path $UserHome ".cursor\skills" }
+    "claude-code" { return [System.IO.Path]::Combine($Base, ".claude", "skills") }
+    "codex"       { return [System.IO.Path]::Combine($Base, ".codex", "skills") }
+    "gemini"      { return [System.IO.Path]::Combine($Base, ".gemini", "skills") }
+    "antigravity" { return [System.IO.Path]::Combine($Base, ".agents", "skills") }
+    "cursor"      { return [System.IO.Path]::Combine($Base, ".cursor", "skills") }
   }
 }
 
@@ -160,18 +166,25 @@ foreach ($t in $Targets) {
 }
 
 $TmpCloneRoot = ""
+$CurrentStageDir = ""
 try {
   if ($CopyTargets.Count -gt 0) {
     if ($DryRun) {
       foreach ($t in $CopyTargets) {
         $DestRoot = Get-PlatformDir $t
-        Write-Output ("[Dry Run] deploy 17 leaf skill folders -> " + $DestRoot + "\`"<skill>`"\")
+        Write-Output ("[Dry Run] deploy 17 leaf skill folders -> " + $DestRoot + [System.IO.Path]::DirectorySeparatorChar + "`"<skill>`"" + [System.IO.Path]::DirectorySeparatorChar)
         foreach ($spec in $RepoSpecs) {
           foreach ($sk in $spec.Skills) {
             if (-not [string]::IsNullOrEmpty($SourceRoot)) {
-              Write-Output ("  copy " + (Join-Path $SourceRoot ($spec.Slug + "\skills\" + $sk)) + " -> " + (Join-Path $DestRoot $sk))
+              Write-Output ("  copy " + [System.IO.Path]::Combine($SourceRoot, $spec.Slug, "skills", $sk) + " -> " + (Join-Path $DestRoot $sk))
+              if ($spec.Slug -eq "zotero-skills" -and $sk -eq "zotero-skills") {
+                Write-Output ("  copy " + [System.IO.Path]::Combine($SourceRoot, "zotero-skills", "scripts") + " -> " + [System.IO.Path]::Combine($DestRoot, "zotero-skills", "scripts"))
+              }
             } else {
               Write-Output ("  install " + $spec.Slug + " (" + $spec.Branch + ") skills/" + $sk + " -> " + (Join-Path $DestRoot $sk))
+              if ($spec.Slug -eq "zotero-skills" -and $sk -eq "zotero-skills") {
+                Write-Output ("  install zotero-skills (" + $spec.Branch + ") scripts/ -> " + [System.IO.Path]::Combine($DestRoot, "zotero-skills", "scripts"))
+              }
             }
           }
         }
@@ -194,21 +207,57 @@ try {
       foreach ($t in $CopyTargets) {
         $DestRoot = Get-PlatformDir $t
         New-Item -ItemType Directory -Force -Path $DestRoot | Out-Null
+        $CurrentStageDir = Join-Path $DestRoot (".staging-" + [guid]::NewGuid().ToString("N"))
+        New-Item -ItemType Directory -Force -Path $CurrentStageDir | Out-Null
+
         $Count = 0
+        $StagedSkills = @()
         foreach ($spec in $RepoSpecs) {
           foreach ($sk in $spec.Skills) {
-            $SkillSrc = Join-Path $SrcBase (Join-Path $spec.Slug (Join-Path "skills" $sk))
+            $SkillSrc = [System.IO.Path]::Combine($SrcBase, $spec.Slug, "skills", $sk)
             $SkillMd = Join-Path $SkillSrc "SKILL.md"
             if (-not (Test-Path $SkillMd)) {
               throw "missing SKILL.md at $SkillSrc"
             }
-            $SkillDst = Join-Path $DestRoot $sk
-            if (Test-Path $SkillDst) {
-              Remove-Item -Recurse -Force $SkillDst
+            $StageSkillDst = Join-Path $CurrentStageDir $sk
+            Copy-Item -Recurse -Force $SkillSrc $StageSkillDst
+            if ($spec.Slug -eq "zotero-skills" -and $sk -eq "zotero-skills") {
+              $HelperSrc = [System.IO.Path]::Combine($SrcBase, "zotero-skills", "scripts")
+              $ClientPy = Join-Path $HelperSrc "zotero_client.py"
+              if (-not (Test-Path $ClientPy)) {
+                throw "missing zotero-skills helper at $ClientPy"
+              }
+              $HelperDst = Join-Path $StageSkillDst "scripts"
+              New-Item -ItemType Directory -Force -Path $HelperDst | Out-Null
+              Copy-Item -Recurse -Force (Join-Path $HelperSrc "*") $HelperDst
+              $ExampleCfg = [System.IO.Path]::Combine($SrcBase, "zotero-skills", "config.example.json")
+              if (Test-Path $ExampleCfg) {
+                Copy-Item -Force $ExampleCfg (Join-Path $StageSkillDst "config.example.json")
+              }
             }
-            Copy-Item -Recurse -Force $SkillSrc $SkillDst
+            if (-not (Test-Path (Join-Path $StageSkillDst "SKILL.md"))) {
+              throw "staged copy missing SKILL.md for $sk"
+            }
+            $StagedSkills += $sk
             $Count += 1
           }
+        }
+
+        $BackupRoot = [System.IO.Path]::Combine($DestRoot, ".backups", ([DateTime]::UtcNow.ToString("yyyyMMddTHHmmssZ") + "-" + $PID))
+        $BackedUp = 0
+        foreach ($sk in $StagedSkills) {
+          $SkillDst = Join-Path $DestRoot $sk
+          if (Test-Path $SkillDst) {
+            New-Item -ItemType Directory -Force -Path $BackupRoot | Out-Null
+            Move-Item -Path $SkillDst -Destination (Join-Path $BackupRoot $sk)
+            $BackedUp += 1
+          }
+          Move-Item -Path (Join-Path $CurrentStageDir $sk) -Destination $SkillDst
+        }
+        Remove-Item -Recurse -Force $CurrentStageDir
+        $CurrentStageDir = ""
+        if ($BackedUp -gt 0) {
+          Write-Output ("[Backup] Preserved " + $BackedUp + " existing skill folder(s) -> " + $BackupRoot)
         }
         Write-Output ("[Deployed] " + $Count + " skills -> " + $DestRoot)
       }
@@ -218,14 +267,15 @@ try {
   if ($WithWorkstation) {
     if ($DryRun) {
       Write-Output "[Dry Run] python -m pip install -U research-hub-pipeline"
-      Write-Output "[Dry Run] research-hub setup"
       Write-Output "[Dry Run] research-hub doctor"
+      Write-Output "[Note] Interactive connector onboarding ('research-hub setup') is left as a separate manual step."
     } else {
       if (-not $PyCmd) { throw "python is required for -WithWorkstation." }
       & $PyCmd.Source -m pip install -U research-hub-pipeline
       if ($LASTEXITCODE -ne 0) { throw "pip install failed with exit code $LASTEXITCODE" }
       & research-hub doctor
       if ($LASTEXITCODE -ne 0) { throw "research-hub doctor failed with exit code $LASTEXITCODE" }
+      Write-Output "[Next Step] Run 'research-hub setup' interactively to configure Zotero, Obsidian, or NotebookLM."
     }
   }
 
@@ -233,6 +283,9 @@ try {
     Write-Output ("Done. Deployment complete for: " + ($Targets -join " "))
   }
 } finally {
+  if (-not [string]::IsNullOrEmpty($CurrentStageDir) -and (Test-Path $CurrentStageDir)) {
+    Remove-Item -Recurse -Force $CurrentStageDir
+  }
   if (-not [string]::IsNullOrEmpty($TmpCloneRoot) -and (Test-Path $TmpCloneRoot)) {
     Remove-Item -Recurse -Force $TmpCloneRoot
   }

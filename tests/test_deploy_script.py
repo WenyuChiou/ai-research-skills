@@ -43,11 +43,30 @@ def _build_synthetic_sources(base: Path) -> Path:
             skill_dir = base / repo_slug / "skills" / skill
             skill_dir.mkdir(parents=True, exist_ok=True)
             (skill_dir / "SKILL.md").write_text(f"# {skill}\n", encoding="utf-8")
+    (base / "zotero-skills" / "scripts").mkdir(parents=True, exist_ok=True)
+    (base / "zotero-skills" / "scripts" / "zotero_client.py").write_text("# zotero_client\n", encoding="utf-8")
+    (base / "zotero-skills" / "scripts" / "add_literature.py").write_text("# add_literature\n", encoding="utf-8")
+    (base / "zotero-skills" / "config.example.json").write_text("{}\n", encoding="utf-8")
     return base
 
 
+def _isolated_xdg_env(tmp_path: Path, fake_home: Path) -> dict[str, str]:
+    xdg = tmp_path / "xdg"
+    xdg.mkdir(exist_ok=True)
+    return dict(
+        os.environ,
+        HOME=str(fake_home),
+        XDG_CACHE_HOME=str(xdg / "cache"),
+        XDG_DATA_HOME=str(xdg / "data"),
+        XDG_CONFIG_HOME=str(xdg / "config"),
+        DOTNET_CLI_HOME=str(xdg / "dotnet"),
+    )
+
+
 def test_bash_deploy_dry_run_is_repeatable_and_side_effect_free(tmp_path):
-    env = dict(os.environ, HOME=str(tmp_path))
+    fake_home = tmp_path / "home"
+    fake_home.mkdir()
+    env = _isolated_xdg_env(tmp_path, fake_home)
     cmd = [
         _BASH,
         _bash_script_arg(ROOT / "scripts/deploy.sh"),
@@ -62,7 +81,11 @@ def test_bash_deploy_dry_run_is_repeatable_and_side_effect_free(tmp_path):
     assert first.stdout == second.stdout
     assert "[Environment Check]" in first.stdout
     assert "research-hub doctor" in first.stdout
-    assert not list(tmp_path.iterdir())
+    assert "Dry Run] research-hub setup" not in first.stdout
+    assert "zotero-skills (master) scripts/" in first.stdout
+    for host_dir in (".claude", ".codex", ".gemini", ".agents", ".cursor"):
+        assert not (fake_home / host_dir).exists()
+        assert not (tmp_path / host_dir).exists()
 
 
 @pytest.mark.parametrize(
@@ -103,13 +126,15 @@ def test_bash_deploy_copies_all_17_leaf_skills_from_source_root(tmp_path):
         if p.is_dir() and (p / "SKILL.md").is_file()
     }
     assert installed == expected
+    assert (fake_home / ".codex" / "skills" / "zotero-skills" / "scripts" / "zotero_client.py").is_file()
+    assert (fake_home / ".codex" / "skills" / "zotero-skills" / "config.example.json").is_file()
 
 
 @pytest.mark.skipif(_POWERSHELL is None, reason="PowerShell runtime not available")
 def test_powershell_deploy_dry_run_and_offline_source_copy(tmp_path):
     fake_home = tmp_path / "home"
     fake_home.mkdir()
-    env = dict(os.environ, HOME=str(fake_home))
+    env = _isolated_xdg_env(tmp_path, fake_home)
     dry_cmd = [
         _POWERSHELL,
         "-NoLogo",
@@ -127,7 +152,11 @@ def test_powershell_deploy_dry_run_and_offline_source_copy(tmp_path):
     assert first.stdout == second.stdout
     assert "[Environment Check]" in first.stdout
     assert "research-hub doctor" in first.stdout
-    assert not list(fake_home.iterdir())
+    assert "Dry Run] research-hub setup" not in first.stdout
+    assert "zotero-skills (master) scripts/" in first.stdout
+    for host_dir in (".claude", ".codex", ".gemini", ".agents", ".cursor"):
+        assert not (fake_home / host_dir).exists()
+        assert not (tmp_path / host_dir).exists()
 
     bad = subprocess.run(
         [
@@ -166,3 +195,215 @@ def test_powershell_deploy_dry_run_and_offline_source_copy(tmp_path):
         if p.is_dir() and (p / "SKILL.md").is_file()
     }
     assert installed == expected
+    assert (fake_home / ".agents" / "skills" / "zotero-skills" / "scripts" / "zotero_client.py").is_file()
+    assert (fake_home / ".agents" / "skills" / "zotero-skills" / "config.example.json").is_file()
+
+
+def test_deploy_scope_project_installs_into_cwd_not_home(tmp_path):
+    src_root = _build_synthetic_sources(tmp_path / "sources")
+    fake_home = tmp_path / "home"
+    fake_home.mkdir()
+    project_dir = tmp_path / "proj"
+    project_dir.mkdir()
+    env = _isolated_xdg_env(tmp_path, fake_home)
+
+    bash_res = subprocess.run(
+        [
+            _BASH,
+            _bash_script_arg(ROOT / "scripts/deploy.sh"),
+            "--platform",
+            "codex",
+            "--scope",
+            "project",
+            "--source-root",
+            _bash_script_arg(src_root),
+        ],
+        env=env,
+        cwd=project_dir,
+        capture_output=True,
+        text=True,
+    )
+    assert bash_res.returncode == 0, bash_res.stderr
+    expected = set(_catalog_skills())
+    assert {
+        p.name
+        for p in (project_dir / ".codex" / "skills").iterdir()
+        if p.is_dir() and (p / "SKILL.md").is_file()
+    } == expected
+    assert (project_dir / ".codex" / "skills" / "zotero-skills" / "scripts" / "zotero_client.py").is_file()
+    assert not (fake_home / ".codex").exists()
+
+    if _POWERSHELL is not None:
+        ps_proj = tmp_path / "ps_proj"
+        ps_proj.mkdir()
+        ps_res = subprocess.run(
+            [
+                _POWERSHELL,
+                "-NoLogo",
+                "-NoProfile",
+                "-File",
+                str(ROOT / "scripts/deploy.ps1"),
+                "-Platform",
+                "codex",
+                "-Scope",
+                "project",
+                "-SourceRoot",
+                str(src_root),
+            ],
+            env=env,
+            cwd=ps_proj,
+            capture_output=True,
+            text=True,
+        )
+        assert ps_res.returncode == 0, ps_res.stderr
+        assert {
+            p.name
+            for p in (ps_proj / ".codex" / "skills").iterdir()
+            if p.is_dir() and (p / "SKILL.md").is_file()
+        } == expected
+        assert (ps_proj / ".codex" / "skills" / "zotero-skills" / "scripts" / "zotero_client.py").is_file()
+        assert not (fake_home / ".codex").exists()
+
+
+def test_deploy_stages_atomically_and_backs_up_existing_skill_customizations(tmp_path):
+    src_root = _build_synthetic_sources(tmp_path / "sources")
+    fake_home = tmp_path / "home"
+    fake_home.mkdir()
+    env = _isolated_xdg_env(tmp_path, fake_home)
+
+    first = subprocess.run(
+        [
+            _BASH,
+            _bash_script_arg(ROOT / "scripts/deploy.sh"),
+            "--platform",
+            "codex",
+            "--source-root",
+            _bash_script_arg(src_root),
+        ],
+        env=env,
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+    )
+    assert first.returncode == 0, first.stderr
+
+    custom_cfg = fake_home / ".codex" / "skills" / "zotero-skills" / "config.json"
+    custom_cfg.write_text('{"custom": true}', encoding="utf-8")
+
+    second = subprocess.run(
+        [
+            _BASH,
+            _bash_script_arg(ROOT / "scripts/deploy.sh"),
+            "--platform",
+            "codex",
+            "--source-root",
+            _bash_script_arg(src_root),
+        ],
+        env=env,
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+    )
+    assert second.returncode == 0, second.stderr
+    assert "[Backup]" in second.stdout
+    backups = list((fake_home / ".codex" / "skills" / ".backups").iterdir())
+    assert len(backups) == 1
+    assert (backups[0] / "zotero-skills" / "config.json").read_text(encoding="utf-8") == '{"custom": true}'
+
+    # Break source and ensure existing installed skills remain intact with no leftover staging dir.
+    (src_root / "zotero-skills" / "scripts" / "zotero_client.py").unlink()
+    failed = subprocess.run(
+        [
+            _BASH,
+            _bash_script_arg(ROOT / "scripts/deploy.sh"),
+            "--platform",
+            "codex",
+            "--source-root",
+            _bash_script_arg(src_root),
+        ],
+        env=env,
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+    )
+    assert failed.returncode != 0
+    assert "zotero_client.py" in failed.stderr
+    assert {
+        p.name
+        for p in (fake_home / ".codex" / "skills").iterdir()
+        if p.is_dir() and not p.name.startswith(".") and (p / "SKILL.md").is_file()
+    } == set(_catalog_skills())
+    assert not list((fake_home / ".codex" / "skills").glob(".staging-*"))
+
+    if _POWERSHELL is not None:
+        ps_src = _build_synthetic_sources(tmp_path / "ps_sources")
+        ps_home = tmp_path / "ps_home"
+        ps_home.mkdir()
+        ps_env = _isolated_xdg_env(tmp_path, ps_home)
+        r1 = subprocess.run(
+            [
+                _POWERSHELL,
+                "-NoLogo",
+                "-NoProfile",
+                "-File",
+                str(ROOT / "scripts/deploy.ps1"),
+                "-Platform",
+                "codex",
+                "-SourceRoot",
+                str(ps_src),
+            ],
+            env=ps_env,
+            cwd=tmp_path,
+            capture_output=True,
+            text=True,
+        )
+        assert r1.returncode == 0, r1.stderr
+        (ps_home / ".codex" / "skills" / "zotero-skills" / "config.json").write_text('{"ps": true}', encoding="utf-8")
+        r2 = subprocess.run(
+            [
+                _POWERSHELL,
+                "-NoLogo",
+                "-NoProfile",
+                "-File",
+                str(ROOT / "scripts/deploy.ps1"),
+                "-Platform",
+                "codex",
+                "-SourceRoot",
+                str(ps_src),
+            ],
+            env=ps_env,
+            cwd=tmp_path,
+            capture_output=True,
+            text=True,
+        )
+        assert r2.returncode == 0, r2.stderr
+        assert "[Backup]" in r2.stdout
+        ps_backups = list((ps_home / ".codex" / "skills" / ".backups").iterdir())
+        assert len(ps_backups) == 1
+        assert (ps_backups[0] / "zotero-skills" / "config.json").read_text(encoding="utf-8") == '{"ps": true}'
+
+        (ps_src / "zotero-skills" / "scripts" / "zotero_client.py").unlink()
+        r3 = subprocess.run(
+            [
+                _POWERSHELL,
+                "-NoLogo",
+                "-NoProfile",
+                "-File",
+                str(ROOT / "scripts/deploy.ps1"),
+                "-Platform",
+                "codex",
+                "-SourceRoot",
+                str(ps_src),
+            ],
+            env=ps_env,
+            cwd=tmp_path,
+            capture_output=True,
+            text=True,
+        )
+        assert r3.returncode != 0
+        assert not list((ps_home / ".codex" / "skills").glob(".staging-*"))
+        assert {
+            p.name
+            for p in (ps_home / ".codex" / "skills").iterdir()
+            if p.is_dir() and not p.name.startswith(".") and (p / "SKILL.md").is_file()
+        } == set(_catalog_skills())

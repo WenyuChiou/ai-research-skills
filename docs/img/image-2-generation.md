@@ -102,12 +102,12 @@ The machine-readable CI copy for the six tracked core PNGs is [`image-2-assets.s
 
 ## Source HTML masters and reproduction commands
 
-All 4 builder HTML + inline SVG source masters live under [`masters/`](masters/) (`harness-architecture*`, `hitl-state-machine*`). The 11 Nano Banana README & Social assets were validated directly via `read_file` and GPT-6.3-Astra multimodal critique.
+All 4 builder HTML + inline SVG source masters live under [`masters/`](masters/) (`harness-architecture*`, `hitl-state-machine*`). The 6 Nano Banana Hero & Social assets and 5 Playwright `@2x` QHD `pipeline-overview*` assets were validated directly via `read_file` and GPT-6.3-Astra multimodal critique.
 
 To validate, export standalone SVGs, and rasterize PNGs from these committed masters:
 
 ```bash
-# 1. Verify all 7 offline HTML + inline SVG masters (requires cathrynlavery/diagram-design v2.6.259)
+# 1. Verify all 4 builder HTML + inline SVG masters (requires cathrynlavery/diagram-design v2.6.259)
 python ~/.agents/skills/diagram-design/scripts/self_check.py --offline docs/img/masters/*.html
 
 # 2. Export standalone builder SVGs
@@ -116,15 +116,15 @@ for stem in harness-architecture harness-architecture.zh-TW hitl-state-machine h
     "docs/img/masters/${stem}.html" "docs/img/${stem}.svg" --system-fonts
 done
 
-# 3. Rasterize the root <svg> of each master with Playwright Chromium
-#    (@2x device_scale_factor for the 6 README PNGs; @1x for 1280x640 social-preview.png)
+# 3. Rasterize the root <svg> of each builder master with Playwright Chromium
+#    (@2x device_scale_factor for the 4 builder PNGs)
 python -c "
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 masters = Path('docs/img/masters')
 with sync_playwright() as p:
     b = p.chromium.launch()
-    for name, scale in [('pipeline-overview',2),('pipeline-overview.zh-TW',2),('harness-architecture',2),('harness-architecture.zh-TW',2),('hitl-state-machine',2),('hitl-state-machine.zh-TW',2),('social-preview',1)]:
+    for name, scale in [('harness-architecture',2),('harness-architecture.zh-TW',2),('hitl-state-machine',2),('hitl-state-machine.zh-TW',2)]:
         page = b.new_page(viewport={'width':1440,'height':1800}, device_scale_factor=scale)
         page.goto((masters / f'{name}.html').resolve().as_uri(), wait_until='load')
         page.evaluate('document.fonts.ready')
