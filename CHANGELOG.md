@@ -15,15 +15,50 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.8.0] - 2026-12-15
+
+### Added
+
+- Cross-platform 1-click deployment scripts (`scripts/deploy.sh` and
+  `scripts/deploy.ps1`) supporting `--platform auto|claude-code|codex|gemini|antigravity|cursor|all`,
+  `--scope user|project|local`, `--dry-run`, `--source-root`, `--with-workstation`,
+  atomic `.staging-*` validation with `.backups/` preservation, `zotero-skills`
+  repo-root helper bundling, and offline Bash/PowerShell contract tests
+  (`tests/test_deploy_script.py`, #139).
+- Five-language catalog landing pages adding Simplified Chinese
+  (`README.zh-CN.md`), Japanese (`README.ja.md`), and Korean (`README.ko.md`)
+  alongside English (`README.md`) and Traditional Chinese (`README.zh-TW.md`),
+  plus 9 local full-color HD vector SVG badges under `docs/img/logos/` (#139).
+
 ### Changed
 
-- Regenerate all bilingual README and builder diagrams (`pipeline-overview*.png`,
-  `harness-architecture*.{svg,png}`, `hitl-state-machine*.{svg,png}`, and
-  `social-preview.png`) deterministically with `diagram-design` (`v2.6.259`) on
-  opaque navy/teal canvases, fixing earlier HITL arrow routing drift and
-  updating `docs/img/image-2-assets.sha256` and `docs/img/image-2-generation.md`.
+- Streamlined all five flagship `README`s around an uncluttered `Quick Start`,
+  `Research Workflow`, unified 10-row `Skills by Task` catalog (covering all 17
+  catalogued skills and standalone `research-talk-coach` /
+  `technical-visual-explainer` companions), and structured `Documentation`
+  governance table, moving detailed CLI deployment options into
+  `docs/install.md` and `docs/install.zh-TW.md`.
+- Upgraded multilingual workflow overview diagrams
+  (`docs/img/pipeline-overview{,.zh-TW,.zh-CN,.ja,.ko}.png`) to `@2x` QHD
+  (`2560×1440`) alongside localized Version-A hero banners
+  (`docs/img/readme-hero.{en,zh-TW,zh-CN,ja,ko}.png`), refreshed
+  `docs/img/social-preview.png` (`1280×640`), and deterministic `diagram-design`
+  (`v2.6.259`) builder diagrams (`harness-architecture*`, `hitl-state-machine*`,
+  #138, #139).
 
 ### Fixed
+
+- Use `-LiteralPath` across concrete filesystem checks, copies, moves, and
+  cleanup in `scripts/deploy.ps1` so project or user paths containing square
+  brackets (`[` / `]`) deploy and back up reliably.
+- Isolate `XDG_*` and `DOTNET_CLI_HOME` directories in
+  `tests/test_deploy_script.py` for deterministic Ubuntu `pwsh` CI runs,
+  update `docs/pipeline*.md` README table anchors, and repair `CHANGELOG.md`
+  comparison links for untagged intermediate catalog versions `1.7.19`–`1.7.41`.
+
+### Historical notes carried forward from pre-v1.7.18 Unreleased
+
+#### Fixed
 
 - Qualify the historical May 22 topic dossier and its bilingual Word/YAML
   companions: bounded search evidence and neutral scores are not a current
@@ -42,7 +77,7 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   immediate native-failure propagation; PowerShell Core Linux checks are
   executable, while native Windows behavior remains separately unverified.
 
-### Added
+#### Added
 
 - Preserve optional harness 0.4.0/v1 and its normal registry install, adding an
   official checksum-bound release-wheel fallback for environment-specific
@@ -2478,30 +2513,31 @@ Pinning `marketplace.json` plugin `ref` to `v0.1.0` is deferred — see
   matching, default-branch ↔ marketplace `ref` matching.
 - `LICENSE` — MIT.
 
-[Unreleased]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.41...HEAD
-[1.7.41]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.40...v1.7.41
-[1.7.40]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.39...v1.7.40
-[1.7.39]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.38...v1.7.39
-[1.7.38]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.37...v1.7.38
-[1.7.37]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.36...v1.7.37
-[1.7.36]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.35...v1.7.36
-[1.7.35]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.34...v1.7.35
-[1.7.34]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.33...v1.7.34
-[1.7.33]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.32...v1.7.33
-[1.7.32]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.31...v1.7.32
-[1.7.31]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.30...v1.7.31
-[1.7.30]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.29...v1.7.30
-[1.7.29]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.28...v1.7.29
-[1.7.28]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.27...v1.7.28
-[1.7.27]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.26...v1.7.27
-[1.7.26]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.25...v1.7.26
-[1.7.25]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.24...v1.7.25
-[1.7.24]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.23...v1.7.24
-[1.7.23]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.22...v1.7.23
-[1.7.22]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.21...v1.7.22
-[1.7.21]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.20...v1.7.21
-[1.7.20]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.19...v1.7.20
-[1.7.19]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.18...v1.7.19
+[Unreleased]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.8.0...HEAD
+[1.8.0]: https://github.com/WenyuChiou/ai-research-skills/compare/aa2e33f49c0117187dda9f81ec1e7906c3ad1aa5...v1.8.0
+[1.7.41]: https://github.com/WenyuChiou/ai-research-skills/compare/5256c911dd65833faed23f1e0ac7109701e937b4...aa2e33f49c0117187dda9f81ec1e7906c3ad1aa5
+[1.7.40]: https://github.com/WenyuChiou/ai-research-skills/compare/aee64816ef263d040a9f67d44fc46242ced6803d...5256c911dd65833faed23f1e0ac7109701e937b4
+[1.7.39]: https://github.com/WenyuChiou/ai-research-skills/compare/c5edf70787625d518f72507ac69dffa65ac7ee4c...aee64816ef263d040a9f67d44fc46242ced6803d
+[1.7.38]: https://github.com/WenyuChiou/ai-research-skills/compare/5468115fc39f9ee7765f4179ba67bfbbab3056b1...c5edf70787625d518f72507ac69dffa65ac7ee4c
+[1.7.37]: https://github.com/WenyuChiou/ai-research-skills/compare/0f68e888acf82efe0d5547c4247b070abcc24d21...5468115fc39f9ee7765f4179ba67bfbbab3056b1
+[1.7.36]: https://github.com/WenyuChiou/ai-research-skills/compare/5e82d59247de665b322a4b5b9c9fc8e8d90c2c51...0f68e888acf82efe0d5547c4247b070abcc24d21
+[1.7.35]: https://github.com/WenyuChiou/ai-research-skills/compare/3fe4499e2a5b076b11eb342d7e14544f3e722e07...5e82d59247de665b322a4b5b9c9fc8e8d90c2c51
+[1.7.34]: https://github.com/WenyuChiou/ai-research-skills/compare/f08a922db0de53dce37bef0406c1d48d50dc864e...3fe4499e2a5b076b11eb342d7e14544f3e722e07
+[1.7.33]: https://github.com/WenyuChiou/ai-research-skills/compare/4ed4b743065d5e469a80995aa83fa91d7dc4ae21...f08a922db0de53dce37bef0406c1d48d50dc864e
+[1.7.32]: https://github.com/WenyuChiou/ai-research-skills/compare/33364def0ed8ba9a2b2e7d120b2a780a84b92ab5...4ed4b743065d5e469a80995aa83fa91d7dc4ae21
+[1.7.31]: https://github.com/WenyuChiou/ai-research-skills/compare/82d2af39418e880e77ded4730ba71a307fa0ba04...33364def0ed8ba9a2b2e7d120b2a780a84b92ab5
+[1.7.30]: https://github.com/WenyuChiou/ai-research-skills/compare/a1df7accfd5a958473a32d932aa596b0e01f9d16...82d2af39418e880e77ded4730ba71a307fa0ba04
+[1.7.29]: https://github.com/WenyuChiou/ai-research-skills/compare/5c4deb2a691ca77d1ff925a08a62c3e597936e3f...a1df7accfd5a958473a32d932aa596b0e01f9d16
+[1.7.28]: https://github.com/WenyuChiou/ai-research-skills/compare/c4078965f6aabe3fe84da5fa006d9b1df63d731e...5c4deb2a691ca77d1ff925a08a62c3e597936e3f
+[1.7.27]: https://github.com/WenyuChiou/ai-research-skills/compare/94801766cb24d16f7d87311ba1e5fcf0532111c5...c4078965f6aabe3fe84da5fa006d9b1df63d731e
+[1.7.26]: https://github.com/WenyuChiou/ai-research-skills/compare/d85483b065ab8da923426a258e741077da6d4631...94801766cb24d16f7d87311ba1e5fcf0532111c5
+[1.7.25]: https://github.com/WenyuChiou/ai-research-skills/compare/12095be33843e6a840971e6a1665ec628163c335...d85483b065ab8da923426a258e741077da6d4631
+[1.7.24]: https://github.com/WenyuChiou/ai-research-skills/compare/79393565f838599fa5d20ba0edce329f274c055d...12095be33843e6a840971e6a1665ec628163c335
+[1.7.23]: https://github.com/WenyuChiou/ai-research-skills/compare/35b8989ef56afd4d9a6311c1acb597987125151f...79393565f838599fa5d20ba0edce329f274c055d
+[1.7.22]: https://github.com/WenyuChiou/ai-research-skills/compare/8547d889612ca624d523f39d20d35a97dbd87802...35b8989ef56afd4d9a6311c1acb597987125151f
+[1.7.21]: https://github.com/WenyuChiou/ai-research-skills/compare/bbf159423fdea1a9be446e3152d043aac9e04dc2...8547d889612ca624d523f39d20d35a97dbd87802
+[1.7.20]: https://github.com/WenyuChiou/ai-research-skills/compare/99397bfd232739a090e642e99b5c55063eb751bb...bbf159423fdea1a9be446e3152d043aac9e04dc2
+[1.7.19]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.18...99397bfd232739a090e642e99b5c55063eb751bb
 [1.7.18]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.17...v1.7.18
 [1.7.17]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.16...v1.7.17
 [1.7.16]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.7.14...v1.7.16

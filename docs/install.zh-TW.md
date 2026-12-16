@@ -72,6 +72,28 @@ PowerShell：`pwsh scripts/install-all.ps1 -DryRun -Scope project`。
 Plan 不需要 Claude binary、不寫檔，重跑輸出一致；不代表 actual host 安裝
 idempotence 已驗證。實際安裝在第一個 CLI failure 停止；scope 可為 user/project/local。
 
+### 跨平台一鍵部署（`deploy.sh` / `deploy.ps1`）
+
+若需同時在 **Claude Code**、**Codex**、**Gemini CLI**、**Antigravity** 與 **Cursor** 之間部署全數 17 顆技能，`deploy.sh`／`deploy.ps1` 會先檢查本機環境（`git`、`python`、已安裝 AI 平台、可選 `:23119` Zotero 埠），再連同 `zotero-skills` 輔助腳本與 `config.example.json` 一併安全複製就位：
+
+```bash
+# 先以 --dry-run 預覽環境與目標路徑，不寫入任何檔案
+bash scripts/deploy.sh --platform auto --scope user --dry-run
+
+# 指定部署至目前專案目錄（project scope），或加上選配工作台檢查
+bash scripts/deploy.sh --platform codex --scope project
+bash scripts/deploy.sh --platform auto --with-workstation
+```
+
+```powershell
+# Windows PowerShell 對應指令
+powershell -ExecutionPolicy Bypass -File .\scripts\deploy.ps1 -Platform auto -DryRun
+powershell -ExecutionPolicy Bypass -File .\scripts\deploy.ps1 -Platform codex -Scope project
+```
+
+- **支援參數：** `--platform auto|claude-code|codex|gemini|antigravity|cursor|all`、`--scope user|project|local`、`--source-root <dir>`（離線本地來源）、`--with-workstation`（安裝 `research-hub-pipeline` 並執行 `research-hub doctor`，互動式 `research-hub setup` 保留為手動下一步），以及 `--dry-run`。
+- **安全備份置換：** 複製前先在 `.staging-*` 暫存區驗證所有 `SKILL.md` 與 `zotero_client.py`；若目標已存在舊版技能，會先搬移保存至 `<dest>/.backups/<timestamp>-<pid>/` 再置換，失敗時不破壞原安裝。
+
 ## 路徑 B — research-hub Python CLI（要 literature pipeline 自動化時加）
 
 使用 Zotero、Obsidian、NotebookLM 或這 3 個任一兩個的組合時用：

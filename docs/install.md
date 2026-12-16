@@ -105,6 +105,28 @@ The plan needs no Claude binary and writes nothing; repeated output is stable.
 This does not prove real-host install idempotence. Actual installation stops on
 the first CLI failure; scope can be user, project, or local.
 
+### Cross-platform 1-click deployment (`deploy.sh` / `deploy.ps1`)
+
+For teams working across **Claude Code**, **Codex**, **Gemini CLI**, **Antigravity**, and **Cursor**, the deploy wrappers check prerequisites (`git`, `python`, AI hosts, optional `:23119` Zotero port) and copy all 17 leaf skills (plus `zotero-skills` helper scripts and `config.example.json`):
+
+```bash
+# Inspect environment readiness & preview exact destinations without modifying files
+bash scripts/deploy.sh --platform auto --scope user --dry-run
+
+# Deploy to project scope (current directory) or add optional research-hub workstation setup
+bash scripts/deploy.sh --platform codex --scope project
+bash scripts/deploy.sh --platform auto --with-workstation
+```
+
+```powershell
+# Windows PowerShell equivalents
+powershell -ExecutionPolicy Bypass -File .\scripts\deploy.ps1 -Platform auto -DryRun
+powershell -ExecutionPolicy Bypass -File .\scripts\deploy.ps1 -Platform codex -Scope project
+```
+
+- **Supported flags:** `--platform auto|claude-code|codex|gemini|antigravity|cursor|all`, `--scope user|project|local`, `--source-root <dir>` (offline local clone directory), `--with-workstation` (installs `research-hub-pipeline` and runs `research-hub doctor`, leaving interactive `research-hub setup` as a manual next step), and `--dry-run`.
+- **Safe updates:** Copy-based targets stage all 17 skills into a temporary `.staging-*` directory, verify `SKILL.md` and `zotero_client.py` before touching existing directories, and move any pre-existing skill folder into `<dest>/.backups/<timestamp>-<pid>/` before swapping.
+
 ## 1. research-hub
 
 Use this if your workflow includes Zotero, Obsidian, NotebookLM, or any useful
