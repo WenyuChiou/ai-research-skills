@@ -6,7 +6,7 @@
 
 # AI Research Skills
 
-**大学院生・ポスドク・研究支援スタッフのために設計された、AI アシスタントを根拠に基づく研究パートナーへ変える 17 のオープン `SKILL.md` モジュール。**
+**大学院生・ポスドク・研究支援スタッフのために設計された、AI アシスタントを根拠に基づく研究パートナーへ変える 18 のオープン `SKILL.md` モジュール。**
 
 [![Claude Code](docs/img/logos/claude-code.svg)](docs/install.md)
 [![OpenAI Codex](docs/img/logos/codex.svg)](docs/install.md)
@@ -23,7 +23,7 @@
 
 ## クイックスタート
 
-1 コマンドでローカルの AI 基盤（**Claude Code**、**Codex**、**Gemini**、**Antigravity**、**Cursor**）を自動検出し、全 17 スキルを配置します：
+1 コマンドでローカルの AI 基盤（**Claude Code**、**Codex**、**Gemini**、**Antigravity**、**Cursor**）を自動検出し、全 18 スキルを配置します（`--check` / `-Check` で状態確認、`--with-companions` / `-WithCompanions` で発表・図解スキルも同梱）：
 
 ```bash
 # macOS / Linux / Git Bash
@@ -55,9 +55,10 @@ powershell -ExecutionPolicy Bypass -File .\ai-research-skills\scripts\deploy.ps1
 |---|---|---|
 | **文献探索・選別** | `research-hub` · `paper-summarize` · `literature-triage-matrix` | マルチ検索（[Stage 1 原生手順](docs/pipeline.md#1-discover-literature)）、7/5 部構造要約ノート＆[比較表](docs/example-literature-review-deliverable.md) |
 | **AI ブリーフの照合検証** | `notebooklm-brief-verifier` | NotebookLM 要約と原論文束を照合し、見落とし出典や根拠不足を検出 |
-| **Zotero 監査と管理** | `zotero-library-curator` · `zotero-skills` | 読取専用の重複 DOI・タグ診断プラン提示後、承認済み CRUD と PDF 添付（書込前に RDF バックアップ推奨） |
+| **Zotero 監査と管理** | `zotero-library-curator` · `zotero-skills` | 読取専用の重複 DOI・タグ診断プラン提示後、承認済み CRUD と PDF 添付（書込前に `zotero.sqlite` + `storage/` をバックアップ推奨） |
 | **研究ギャップの妥当性査定** | `gap-to-topic` | 未解決性・貢献・実行可能性の 3 関門審査 → [トピック評価書 (.docx)](docs/example-topic-dossier.docx) |
 | **研究・実験設計対話** | `research-design-helper` | 実装前に RQ → 機構 → 検証基準 → リスクを整理 → [設計書 (.md)](docs/example-design-brief.md) |
+| **データ・統計・図表の検証** | `research-analysis-verifier` | 執筆前に Stage 4–6 の決定的ゲートで分割リーク・統計値範囲・実行履歴・図表数値の整合性を検査 |
 | **主張と図表根拠の固定** | `paper-memory-builder` | 本文主張と数値を [`claims.yml`](docs/example-paper-memory-claims.yml)・[`figures.yml`](docs/example-paper-memory-figures.yml) へ固定（未検証は `status: gap`） |
 | **執筆・推敲・査読返答** | `academic-writing-skills` · `paper-review` | 構成案展開、用語一貫性・AI 臭除去、査読反論書＆分野別模擬査読メモ |
 | **セッション記憶維持と再開** | `research-context-compressor` · `research-project-orienter` | `.research/` マニフェスト生成で新セッションでも再走査なしに即時把握 |
@@ -71,4 +72,4 @@ powershell -ExecutionPolicy Bypass -File .\ai-research-skills\scripts\deploy.ps1
 | **ワークフローと実例** | 8 段階の入出力仕様・実例・チェックリスト — [Pipeline](docs/pipeline.md) · [Examples](docs/examples.md) · [Checklist](docs/researcher-workflow-checklist.md) |
 | **スキル一覧と導入手順** | 全スキル詳細・CLI オプション・Zotero/Obsidian/NotebookLM 設定 — [Skill Directory](docs/skill-directory.md) · [Install Guide](docs/install.md) · [Setup Guide](docs/setup-guide.md) |
 | **設計思想と安全ゲート** | Zotero 書込・主張確定・投稿前は研究者が承認 — [Builders Guide](docs/for-agent-harness-builders.md) · [Runtime Contract](docs/runtime-contract.md) · [Changelog](CHANGELOG.md) · [MIT License](LICENSE) |
-| **検証範囲と限界** | 全 5 プラグイン・17 スキルを収録。静的検査はライブホスト動作を保証せず、月次の読み取り専用チェックで人手検証日は更新されません。未解決事項は人手確認が必要です — [Verification Report](docs/verification.md) |
+| **検証範囲と限界** | 全 5 プラグイン・18 スキルを収録。静的検査はライブホスト動作を保証せず、月次の読み取り専用チェックで人手検証日は更新されません。未解決事項は人手確認が必要です — [Verification Report](docs/verification.md) |

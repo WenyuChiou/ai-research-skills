@@ -46,7 +46,7 @@ coverage and verification limits.
 
 - [research-hub](https://github.com/WenyuChiou/research-hub) owns discovery,
   ingestion/audit receipts, source fetching, strict ResearchEvidencePacket,
-  workflow state, human gates, and the 12 workspace skills
+  workflow state, human gates, and the 13 workspace skills
 - [academic-writing-skills](https://github.com/WenyuChiou/academic-writing-skills)
   owns manuscript authority/lifecycle, design-aware integrity, exact-candidate
   audits, scientific review, revision, and release-readiness checks

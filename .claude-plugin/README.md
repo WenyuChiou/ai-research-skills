@@ -43,7 +43,7 @@ repository's `skills/<name>/SKILL.md` layout.
 
 | Plugin | Source repo | Skills it ships |
 |---|---|---|
-| `research-workspace` | `WenyuChiou/research-hub` | 12 skills auto-discovered from `skills/<name>/SKILL.md`: research-hub, literature-triage-matrix, notebooklm-brief-verifier, zotero-library-curator, research-design-helper, research-context-compressor, research-project-orienter, research-hub-multi-ai, paper-memory-builder, paper-summarize, gap-to-topic, research-workflow-orchestrator |
+| `research-workspace` | `WenyuChiou/research-hub` | 13 skills auto-discovered from `skills/<name>/SKILL.md`: research-hub, literature-triage-matrix, notebooklm-brief-verifier, zotero-library-curator, research-design-helper, research-context-compressor, research-project-orienter, research-hub-multi-ai, paper-memory-builder, paper-summarize, gap-to-topic, research-workflow-orchestrator, research-analysis-verifier |
 | `academic-writing-skills` | `WenyuChiou/academic-writing-skills` | 2 skills: lifecycle-aware writing core and general `paper-review` orchestrator with progressive display-provenance, method, domain, round, and optional reviewer modules |
 | `zotero-skills` | `WenyuChiou/zotero-skills` | Single skill: full Zotero CRUD (local + Web API) |
 | `codex-delegate` | `WenyuChiou/codex-delegate` | Single skill: hand token-heavy mechanical work to Codex CLI |
@@ -51,7 +51,7 @@ repository's `skills/<name>/SKILL.md` layout.
 
 ### What each plugin gets you out of the box
 
-- **`research-workspace`** — 5 of its 12 skills work fully without any
+- **`research-workspace`** — 5 of its 13 skills work fully without any
   extra setup (`literature-triage-matrix`, `research-design-helper`,
   `research-context-compressor`, `research-project-orienter`,
   `paper-memory-builder`). 1 works in fallback mode
@@ -75,7 +75,7 @@ repository's `skills/<name>/SKILL.md` layout.
 | Just the SKILL.md instructions (skills auto-trigger inside Claude Code) | `claude plugin marketplace add` above — lighter, no Python env |
 | The full research-hub workflow with CLI commands (`research-hub auto`, `research-hub search`, NotebookLM upload automation, etc.) | `pip install research-hub-pipeline` then `research-hub setup` (interactive onboarding) |
 
-The research-workspace plugin and CLI installer expose the same 12 workspace
+The research-workspace plugin and CLI installer expose the same 13 workspace
 skills, but their locations differ: marketplace content lives in the plugin
 cache; the CLI installer writes to the selected host skills directory.
 Neither path proves that another host loaded the instructions.

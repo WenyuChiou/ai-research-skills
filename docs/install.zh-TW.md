@@ -74,25 +74,26 @@ idempotence 已驗證。實際安裝在第一個 CLI failure 停止；scope 可�
 
 ### 跨平台一鍵部署（`deploy.sh` / `deploy.ps1`）
 
-若需同時在 **Claude Code**、**Codex**、**Gemini CLI**、**Antigravity** 與 **Cursor** 之間部署全數 17 顆技能，`deploy.sh`／`deploy.ps1` 會先檢查本機環境（`git`、`python`、已安裝 AI 平台、可選 `:23119` Zotero 埠），再連同 `zotero-skills` 輔助腳本與 `config.example.json` 一併安全複製就位：
+若需同時在 **Claude Code**、**Codex**、**Gemini CLI**、**Antigravity** 與 **Cursor** 之間部署全數 18 顆技能，`deploy.sh`／`deploy.ps1` 會先檢查本機環境（`git`、`python`、已安裝 AI 平台、可選 `:23119` Zotero 埠），再連同 `zotero-skills` 輔助腳本與 `config.example.json` 一併安全複製就位：
 
 ```bash
-# 先以 --dry-run 預覽環境與目標路徑，不寫入任何檔案
+# 先以 --check / --dry-run 預覽環境、保護狀態與目標路徑，不寫入任何檔案
+bash scripts/deploy.sh --platform auto --scope user --check
 bash scripts/deploy.sh --platform auto --scope user --dry-run
 
-# 指定部署至目前專案目錄（project scope），或加上選配工作台檢查
+# 指定部署至目前專案目錄（project scope），或加上延伸套件／工作台檢查
 bash scripts/deploy.sh --platform codex --scope project
-bash scripts/deploy.sh --platform auto --with-workstation
+bash scripts/deploy.sh --platform auto --with-companions --with-workstation
 ```
 
 ```powershell
 # Windows PowerShell 對應指令
-powershell -ExecutionPolicy Bypass -File .\scripts\deploy.ps1 -Platform auto -DryRun
-powershell -ExecutionPolicy Bypass -File .\scripts\deploy.ps1 -Platform codex -Scope project
+powershell -ExecutionPolicy Bypass -File .\scripts\deploy.ps1 -Platform auto -Check
+powershell -ExecutionPolicy Bypass -File .\scripts\deploy.ps1 -Platform codex -Scope project -WithCompanions
 ```
 
-- **支援參數：** `--platform auto|claude-code|codex|gemini|antigravity|cursor|all`、`--scope user|project|local`、`--source-root <dir>`（離線本地來源）、`--with-workstation`（安裝 `research-hub-pipeline` 並執行 `research-hub doctor`，互動式 `research-hub setup` 保留為手動下一步），以及 `--dry-run`。
-- **安全備份置換：** 複製前先在 `.staging-*` 暫存區驗證所有 `SKILL.md` 與 `zotero_client.py`；若目標已存在舊版技能，會先搬移保存至 `<dest>/.backups/<timestamp>-<pid>/` 再置換，失敗時不破壞原安裝。
+- **支援參數：** `--platform auto|claude-code|codex|gemini|antigravity|cursor|all`、`--scope user|project|local`、`--source-root <dir>`（離線本地來源）、`--check`（唯讀狀態表）、`--with-companions`（含 `research-talk-coach` 與 `technical-visual-explainer`）、`--with-workstation`（安裝 `research-hub-pipeline` 並執行 `research-hub doctor`）、`--force`，以及 `--dry-run`。
+- **安全保護與備份置換：** 除非明確指定 `--force`，否則遇到 `.git` clone、`.personal-override` 標記、額外 `references/` 檔案或被修改過的已追蹤檔案會自動略過保護。其餘目標會先在 `.staging-*` 暫存區驗證並寫入 `.ai-research-skills-receipt.json`，舊版資料夾先保存至 `<dest>/.backups/<timestamp>-<pid>/` 再安全置換。
 
 ## 路徑 B — research-hub Python CLI（要 literature pipeline 自動化時加）
 
@@ -155,12 +156,13 @@ OpenClaw 與 generic API client 目前請使用
 [在 Claude Code 之外用這些 skills](#在-claude-code-之外用這些-skills)
 的 raw `SKILL.md` 路徑；本 repo 尚未加入 release-grade OpenClaw 驗證。
 
-在 Claude Code 預設路徑下，裝完之後 12 個 skill 出現在
+在 Claude Code 預設路徑下，裝完之後 13 個 skill 出現在
 `~/.claude/skills/` 底下：`research-hub`、`research-design-helper`、
 `research-context-compressor`、`research-project-orienter`、
 `research-hub-multi-ai`、`literature-triage-matrix`、
 `paper-memory-builder`、`paper-summarize`、`notebooklm-brief-verifier`、
-`zotero-library-curator`、`gap-to-topic`、`research-workflow-orchestrator`。
+`zotero-library-curator`、`gap-to-topic`、`research-workflow-orchestrator`、
+`research-analysis-verifier`。
 
 *註*: 這條 Python-CLI 路徑(`research-hub setup`)**會**把 skill 展到
 `~/.claude/skills/` 底下。Claude Code marketplace 路徑(`claude plugin
@@ -215,11 +217,11 @@ rm -rf ~/.claude/skills/knowledge-base
 
 ```bash
 claude plugin marketplace add WenyuChiou/ai-research-skills
-claude plugin install research-workspace@ai-research-skills        # 12/17
-claude plugin install academic-writing-skills@ai-research-skills   # 14/17
-claude plugin install zotero-skills@ai-research-skills             # 15/17
-claude plugin install codex-delegate@ai-research-skills            # 16/17
-claude plugin install antigravity-delegate@ai-research-skills      # 17/17
+claude plugin install research-workspace@ai-research-skills        # 13/18
+claude plugin install academic-writing-skills@ai-research-skills   # 15/18
+claude plugin install zotero-skills@ai-research-skills             # 16/18
+claude plugin install codex-delegate@ai-research-skills            # 17/18
+claude plugin install antigravity-delegate@ai-research-skills      # 18/18
 ```
 
 ## 建議最小組合
@@ -254,7 +256,7 @@ git clone https://github.com/WenyuChiou/antigravity-delegate
 ```
 
 每個 repo 的 `SKILL.md` 都在 `skills/<skill-name>/` 底下。`research-hub`
-有 12 份 skill；`academic-writing-skills` 有 2 份；`zotero-skills`、
+有 13 份 skill；`academic-writing-skills` 有 2 份；`zotero-skills`、
 `codex-delegate`、`antigravity-delegate` 各 1 份。
 
 ### 2. 各 host 載入方式

@@ -61,6 +61,7 @@ research-hub notebooklm login --auto-detect
 | `zotero-library-curator` | 想 audit Zotero library——找重複 DOI、orphan item、提整理計畫。Read-only；寫操作丟給 `zotero-skills`。 | [SKILL.md](https://github.com/WenyuChiou/research-hub/blob/master/skills/zotero-library-curator/SKILL.md) |
 | `gap-to-topic` | 在選論文或 proposal 題目,需要 go/no-go 判斷——產出決策卷宗,讓候選題目過三閘:缺口開著嗎、算貢獻嗎、做得到嗎。 | [SKILL.md](https://github.com/WenyuChiou/research-hub/blob/master/skills/gap-to-topic/SKILL.md) |
 | `research-workflow-orchestrator` | 需要可恢復的 controller，協調 orient、scope、discover、synthesize、design、execute、write、release；read-only / 可逆步驟自動前進，human gates 暫停。 | [SKILL.md](https://github.com/WenyuChiou/research-hub/blob/master/skills/research-workflow-orchestrator/SKILL.md) |
+| `research-analysis-verifier` | 寫稿前想執行 Stage 4–6 決定性檢查：資料與切分洩漏、不合理統計值、實驗紀錄溯源，以及圖表數值一致性。 | [SKILL.md](https://github.com/WenyuChiou/research-hub/blob/master/skills/research-analysis-verifier/SKILL.md) |
 
 ### academic-writing-skills
 

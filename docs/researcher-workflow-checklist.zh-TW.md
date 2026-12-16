@@ -176,7 +176,7 @@ claude plugin install antigravity-delegate@ai-research-skills
 
 ## 最小建議
 
-- [ ] 大部分研究者：裝 `research-workspace`（含 12 個）+ `academic-writing-skills`。
+- [ ] 大部分研究者：裝 `research-workspace`（含 13 個）+ `academic-writing-skills`。
 - [ ] Zotero 重度使用者：再加 `zotero-skills`。
 - [ ] Coding 重度使用者：再加 `codex-delegate`。
 - [ ] 有邊界的機械性 Antigravity 使用者：再加 `antigravity-delegate`。

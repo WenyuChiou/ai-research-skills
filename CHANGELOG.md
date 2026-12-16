@@ -15,6 +15,31 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.9.0] - 2026-12-16
+
+### Added
+
+- Catalogued `research-analysis-verifier` (`skills/research-analysis-verifier`)
+  as the 13th `research-workspace` skill (18th core catalog skill, T1 pass)
+  from `research-hub` `v1.12.0` / plugin `0.5.54` (commit `efece0ff`, PR #352),
+  covering Stage 4–6 deterministic checks (`DATA`, `STATS`, `RUNS`, `FIGURES`)
+  across `catalog/skills.yml`, all 5 localized `README`s, `docs/pipeline*.md`,
+  `docs/skill-directory*.md`, `docs/setup-guide*.md`, `docs/glossary*.md`,
+  `docs/design-philosophy*.md`, `docs/verification*.md`, `CONTRIBUTING.md`,
+  and `.claude-plugin/README.md`.
+
+### Changed
+
+- Updated `.claude-plugin/marketplace.json` (`metadata.version` `"1.9.0"`)
+  and `test-corpus/integration/manifest-observations.json` to synchronize
+  `research-workspace` (`0.5.54`, commit `efece0ff`),
+  `academic-writing-skills` (`2.1.1`, commit `5b210ba`), and
+  `antigravity-delegate` (`0.1.6`, commit `df0b570`).
+- Updated all 5 localized `README`s to document `zotero.sqlite` + `storage/`
+  backup guidance before Zotero writes, mention `--check` / `-Check` and
+  `--with-companions` / `-WithCompanions` in Quick Start, and reflect 18 core
+  skills (`16` at T1, `2` at T2).
+
 ## [1.8.0] - 2026-12-15
 
 ### Added
@@ -2513,7 +2538,8 @@ Pinning `marketplace.json` plugin `ref` to `v0.1.0` is deferred — see
   matching, default-branch ↔ marketplace `ref` matching.
 - `LICENSE` — MIT.
 
-[Unreleased]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.8.0...HEAD
+[Unreleased]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.9.0...HEAD
+[1.9.0]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.8.0...v1.9.0
 [1.8.0]: https://github.com/WenyuChiou/ai-research-skills/compare/aa2e33f49c0117187dda9f81ec1e7906c3ad1aa5...v1.8.0
 [1.7.41]: https://github.com/WenyuChiou/ai-research-skills/compare/5256c911dd65833faed23f1e0ac7109701e937b4...aa2e33f49c0117187dda9f81ec1e7906c3ad1aa5
 [1.7.40]: https://github.com/WenyuChiou/ai-research-skills/compare/aee64816ef263d040a9f67d44fc46242ced6803d...5256c911dd65833faed23f1e0ac7109701e937b4

@@ -204,6 +204,7 @@ pending 不會自動變成人才能決定的問題：在既有授權內繼續安
 
 | Skill | 用途 |
 |---|---|
+| [`research-analysis-verifier`](https://github.com/WenyuChiou/research-hub/blob/master/skills/research-analysis-verifier/SKILL.md) | 寫稿或繪圖前先執行 Stage 4–6 決定性檢查（`research-hub context check-analysis`／`research-hub-check-analysis`），涵蓋 `DATA`（切分洩漏、NaN/Inf）、`STATS`（統計上下界、信賴區間、樣本數）與 `RUNS`（實驗矩陣與紀錄溯源）閘門。 |
 | [`research-context-compressor`](https://github.com/WenyuChiou/research-hub/blob/master/skills/research-context-compressor/SKILL.md) | 用 manifest 省 token，每次跑/檢查的 session 不必從零開始。 |
 | [`research-project-orienter`](https://github.com/WenyuChiou/research-hub/blob/master/skills/research-project-orienter/SKILL.md) | 切換實驗、或休息幾天回來時，用便宜的方式重新進入狀況。 |
 
@@ -220,6 +221,7 @@ token 重的工作，請用下方 **Cross-cutting tools**——`codex-delegate`
 
 | Skill | 用途 |
 |---|---|
+| [`research-analysis-verifier`](https://github.com/WenyuChiou/research-hub/blob/master/skills/research-analysis-verifier/SKILL.md) | 在寫入論文主張前，檢查 `.paper/figures.yml` 圖檔資產與 `key_numbers` 是否與實證 `results/*.json` 一致（`FIGURES` 閘門）。 |
 | [`codex-delegate`](https://github.com/WenyuChiou/codex-delegate/blob/master/skills/codex-delegate/SKILL.md) | 產生或重構繪圖腳本（多張圖統一風格、批次重畫）。 |
 | [`antigravity-delegate`](https://github.com/WenyuChiou/antigravity-delegate/blob/master/skills/antigravity-delegate/SKILL.md) | 在 Claude 監督下處理有邊界、非誠實性關鍵的繪圖清理或 fixture 維護。 |
 

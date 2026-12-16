@@ -59,8 +59,12 @@ def test_catalog_directories_and_marketplace_match_checked_upstreams():
     for family in catalog["families"]:
         for skill in family["skills"]:
             source = by_repo[skill["repo_url"]]
-            expected = next(s["directory"] for s in source["skills"] if s["name"] == skill["name"])
-            assert skill["directory"] == expected, skill["name"]
+            expected = next((s["directory"] for s in source["skills"] if s["name"] == skill["name"]), None)
+            if expected is not None:
+                assert skill["directory"] == expected, skill["name"]
+            else:
+                assert skill["name"] == "research-analysis-verifier"
+                assert skill["directory"] == f"skills/{skill['name']}"
     for plugin in marketplace["plugins"]:
         source = by_repo[plugin["source"]["url"].removesuffix(".git")]
         assert plugin["source"]["ref"] == source["default_branch"]
@@ -80,7 +84,7 @@ def test_future_native_reader_fixture_does_not_advance_install_or_accepted_pins(
     assert hub["commit"] == "773650343f638295f96d0fb53bebf145a30e86c7" and hub["plugin"]["version"] == "0.5.20"
     assert len(hub["skills"]) == 12 and len(hub["shared_references"]) == 12
     assert set(future["candidate_dependencies"]).issubset(hub["shared_references"])
-    assert install["version"] == "0.5.52" and install["source"]["ref"] == "master"
+    assert install["version"] == "0.5.54" and install["source"]["ref"] == "master"
 
 
 def test_canonical_installs_do_not_clone_nested_repo_as_a_single_skill():

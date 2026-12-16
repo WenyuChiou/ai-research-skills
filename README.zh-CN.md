@@ -6,7 +6,7 @@
 
 # AI Research Skills
 
-**17 个开放 `SKILL.md` 模块，把你的 AI 助手变成懂学术规范的科研搭档——专为研究生、博士后与科研支持人员打造。**
+**18 个开放 `SKILL.md` 模块，把你的 AI 助手变成懂学术规范的科研搭档——专为研究生、博士后与科研支持人员打造。**
 
 [![Claude Code](docs/img/logos/claude-code.svg)](docs/install.md)
 [![OpenAI Codex](docs/img/logos/codex.svg)](docs/install.md)
@@ -23,7 +23,7 @@
 
 ## 快速开始
 
-一条命令自动检测本机 AI 平台（**Claude Code**、**Codex**、**Gemini**、**Antigravity**、**Cursor**）并部署全部 17 个技能：
+一条命令自动检测本机 AI 平台（**Claude Code**、**Codex**、**Gemini**、**Antigravity**、**Cursor**）并部署全部 18 个技能；可加 `--check` / `-Check` 检查漂移或 `--with-companions` / `-WithCompanions` 一并部署汇报 PPT 与图解配套技能：
 
 ```bash
 # macOS / Linux / Git Bash
@@ -55,9 +55,10 @@ powershell -ExecutionPolicy Bypass -File .\ai-research-skills\scripts\deploy.ps1
 |---|---|---|
 | **检索与筛选文献** | `research-hub` · `paper-summarize` · `literature-triage-matrix` | 多路检索（[Stage 1 原生文献路线](docs/pipeline.md#1-discover-literature)）、7/5 段式精读笔记与[对比矩阵](docs/example-literature-review-deliverable.md) |
 | **核查 AI 简报** | `notebooklm-brief-verifier` | 对照原论文包核查 NotebookLM 简报漏读来源与无依据结论 |
-| **Zotero 体检与维护** | `zotero-library-curator` · `zotero-skills` | 先出只读查重／标签巡检计划，确认后再执行批量写入与挂接 PDF（写入前先导出 RDF 备份） |
+| **Zotero 体检与维护** | `zotero-library-curator` · `zotero-skills` | 先出只读查重／标签巡检计划，确认后再执行批量写入与挂接 PDF（写入前先备份 `zotero.sqlite` + `storage/`） |
 | **验证选题与缺口** | `gap-to-topic` | 三关检验（缺口真开放？有贡献？能落地？）→ [选题评估书 (.docx)](docs/example-topic-dossier.docx) |
 | **研究设计与实验对话** | `research-design-helper` | 编码前厘清 RQ → 机制 → 验证基线 → 风险清单 → [研究设计书 (.md)](docs/example-design-brief.md) |
+| **数据、统计与图表核验** | `research-analysis-verifier` | 写稿前运行 Stage 4–6 确定性闸门检查数据泄漏、统计上下界、实验记录与图表数值一致性 |
 | **锁定主张与图表账本** | `paper-memory-builder` | 将正文主张与图表数值锚定至 [`claims.yml`](docs/example-paper-memory-claims.yml) 与 [`figures.yml`](docs/example-paper-memory-figures.yml)（无依据标 `status: gap`） |
 | **起草、去 AI 味与返修** | `academic-writing-skills` · `paper-review` | 扩写提纲、术语审查、去 AI 腔、审稿回复信与多领域模拟同行评审备忘录 |
 | **跨会话保存与接手脉络** | `research-context-compressor` · `research-project-orienter` | 写入 `.research/` 项目清单，新对话免重扫仓库即可快速接手 |
@@ -71,4 +72,4 @@ powershell -ExecutionPolicy Bypass -File .\ai-research-skills\scripts\deploy.ps1
 | **流程与示例产出** | 8 阶段交接规范、实测交付物与核对清单 — [Pipeline](docs/pipeline.md) · [Examples](docs/examples.md) · [Checklist](docs/researcher-workflow-checklist.md) |
 | **技能目录与安装** | 全技能索引、部署参数与 Zotero／Obsidian／NotebookLM 配置 — [Skill Directory](docs/skill-directory.md) · [Install Guide](docs/install.md) · [Setup Guide](docs/setup-guide.md) |
 | **架构与安全把关** | Zotero 写入、锁定主张与投稿封版均需人工确认 — [Builders Guide](docs/for-agent-harness-builders.md) · [Runtime Contract](docs/runtime-contract.md) · [Changelog](CHANGELOG.md) · [MIT License](LICENSE) |
-| **验证范围与边界** | 本目录收录 17 个 skills（分属 5 个模块）；静态结构检查不代表 live host 运行行为，每月只读健康/漂移检查不会自动续期人工验证日期，未解决的发现仍需人工审查 — [Verification Report](docs/verification.md) |
+| **验证范围与边界** | 本目录收录 18 个 skills（分属 5 个模块）；静态结构检查不代表 live host 运行行为，每月只读健康/漂移检查不会自动续期人工验证日期，未解决的发现仍需人工审查 — [Verification Report](docs/verification.md) |

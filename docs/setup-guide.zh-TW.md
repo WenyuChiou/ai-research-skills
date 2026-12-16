@@ -20,8 +20,8 @@ Claude Code/plugin 或 Research Hub CLI 安裝。
 
 **可選安裝路線的時間預算：**
 
-- Phase A + B 單獨跑（~20 分鐘）→ 裝好 17 支裡的 12 支；research-workspace plugin 裡的 prompt-only 與 workspace-file skills 立刻能用，不需要 Zotero。
-- Phase A + B + C（~40 分鐘）→ 15 支 wired with Zotero 連接（B-extra 加 academic-writing-skills，Phase C 加 zotero-skills）。
+- Phase A + B 單獨跑（~20 分鐘）→ 裝好 18 支裡的 13 支；research-workspace plugin 裡的 prompt-only 與 workspace-file skills 立刻能用，不需要 Zotero。
+- Phase A + B + C（~40 分鐘）→ 16 支 wired with Zotero 連接（B-extra 加 academic-writing-skills，Phase C 加 zotero-skills）。
 - Phase A + B + C + D（~60 分鐘）→ research-workspace skills 接上 research-hub Python pipeline；codex / antigravity delegate 等 Phase E3。
 
 任何一個 phase 收手都可以、用裝好的就行。
@@ -120,12 +120,12 @@ claude plugin list
 # 預期：research-workspace@ai-research-skills 出現、標 ✔ enabled。
 # （marketplace plugin 不會展到 ~/.claude/skills/;它們住在
 #  ~/.claude/plugins/cache/ai-research-skills/research-workspace/
-#  <version>/skills/<name>/ 底下。這個 plugin 帶 12 個 skill:
+#  <version>/skills/<name>/ 底下。這個 plugin 帶 13 個 skill:
 #  literature-triage-matrix、research-hub、research-design-helper、
 #  paper-memory-builder、paper-summarize、notebooklm-brief-verifier、
 #  research-context-compressor、research-project-orienter、
 #  research-hub-multi-ai、zotero-library-curator、gap-to-topic、
-#  research-workflow-orchestrator。)
+#  research-workflow-orchestrator、research-analysis-verifier。)
 ```
 
 ### B3. Smoke test：3 篇 paper 出表
@@ -154,7 +154,7 @@ Claude 回「我沒有這個 skill」或沒生表 → 看 [F2](#f2-claude-沒-tr
 
 ### Phase B checkpoint
 
-17 支裡的 12 支裝好（research-workspace plugin），有 working literature matrix，
+18 支裡的 13 支裝好（research-workspace plugin），有 working literature matrix，
 不需要 Zotero 或其他外部整合。
 原生 Stage 1 發現文獻不需要 Phase C / D / E；依照
 [原生文獻發現路線](pipeline.zh-TW.md#1-找文獻)，交接符合需求就可停下。
@@ -178,7 +178,7 @@ claude plugin list
 # (marketplace plugin 不展到 ~/.claude/skills/ —— 看 README 它們實際住哪。)
 ```
 
-裝完後進到 14/17 — banned-word audit、claim-evidence check、journal format、reviewer response，並包含 `paper-review`。
+裝完後進到 15/18 — banned-word audit、claim-evidence check、journal format、reviewer response，並包含 `paper-review`。
 只要做 lit triage / lit review 就跳過。
 
 ---
@@ -244,7 +244,7 @@ Claude 應該呼叫 Zotero local API、回真的 title。
 
 ### Phase C checkpoint
 
-17 支裡 15 支 wired up（research-workspace 12 支 + Phase B-extra 的 2 支 academic-writing-skills + zotero-skills），
+18 支裡 16 支 wired up（research-workspace 13 支 + Phase B-extra 的 2 支 academic-writing-skills + zotero-skills），
 zotero-library-curator 從 preview-only 升級成 apply-capable。剩下 2 支（`codex-delegate`、`antigravity-delegate`）
 等 Phase E3 裝完對應的 CLI binary 後加進來。Phase D 為所選 pipeline 動作加入可選的 Hub CLI 路線。
 原生文獻發現與 paper search 不需要 Zotero 或 Hub CLI；不用完成 Phase C 也可選擇 Phase D。
@@ -326,7 +326,7 @@ NotebookLM 只在另外選擇且授權後加入。
 
 ### Phase D checkpoint
 
-完成 Phase B-extra 與 Phase C 時，共 15/17 支 skill wired up。
+完成 Phase B-extra 與 Phase C 時，共 16/18 支 skill wired up。
 不使用 Zotero 時，只執行選定的 Hub 動作；未選用的整合不是原生研究的必要前提。
 Phase E3 再加兩個選用 delegation skills。
 
@@ -502,4 +502,4 @@ pip install research-hub-pipeline
 
 - Skill-by-skill 安裝參考：[install.zh-TW.md](install.zh-TW.md)
 - Workflow-by-workflow 指南：[researcher-workflow-checklist.zh-TW.md](researcher-workflow-checklist.zh-TW.md)
-- 17 支 skill 完整 catalog：[skill-directory.zh-TW.md](skill-directory.zh-TW.md)
+- 18 支 skill 完整 catalog：[skill-directory.zh-TW.md](skill-directory.zh-TW.md)

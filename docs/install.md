@@ -107,25 +107,26 @@ the first CLI failure; scope can be user, project, or local.
 
 ### Cross-platform 1-click deployment (`deploy.sh` / `deploy.ps1`)
 
-For teams working across **Claude Code**, **Codex**, **Gemini CLI**, **Antigravity**, and **Cursor**, the deploy wrappers check prerequisites (`git`, `python`, AI hosts, optional `:23119` Zotero port) and copy all 17 leaf skills (plus `zotero-skills` helper scripts and `config.example.json`):
+For teams working across **Claude Code**, **Codex**, **Gemini CLI**, **Antigravity**, and **Cursor**, the deploy wrappers check prerequisites (`git`, `python`, AI hosts, optional `:23119` Zotero port) and copy all 18 leaf skills (plus `zotero-skills` helper scripts and `config.example.json`):
 
 ```bash
-# Inspect environment readiness & preview exact destinations without modifying files
+# Inspect environment readiness & preview destinations without modifying files
+bash scripts/deploy.sh --platform auto --scope user --check
 bash scripts/deploy.sh --platform auto --scope user --dry-run
 
-# Deploy to project scope (current directory) or add optional research-hub workstation setup
+# Deploy to project scope, add companion skills, or run workstation setup
 bash scripts/deploy.sh --platform codex --scope project
-bash scripts/deploy.sh --platform auto --with-workstation
+bash scripts/deploy.sh --platform auto --with-companions --with-workstation
 ```
 
 ```powershell
 # Windows PowerShell equivalents
-powershell -ExecutionPolicy Bypass -File .\scripts\deploy.ps1 -Platform auto -DryRun
-powershell -ExecutionPolicy Bypass -File .\scripts\deploy.ps1 -Platform codex -Scope project
+powershell -ExecutionPolicy Bypass -File .\scripts\deploy.ps1 -Platform auto -Check
+powershell -ExecutionPolicy Bypass -File .\scripts\deploy.ps1 -Platform codex -Scope project -WithCompanions
 ```
 
-- **Supported flags:** `--platform auto|claude-code|codex|gemini|antigravity|cursor|all`, `--scope user|project|local`, `--source-root <dir>` (offline local clone directory), `--with-workstation` (installs `research-hub-pipeline` and runs `research-hub doctor`, leaving interactive `research-hub setup` as a manual next step), and `--dry-run`.
-- **Safe updates:** Copy-based targets stage all 17 skills into a temporary `.staging-*` directory, verify `SKILL.md` and `zotero_client.py` before touching existing directories, and move any pre-existing skill folder into `<dest>/.backups/<timestamp>-<pid>/` before swapping.
+- **Supported flags:** `--platform auto|claude-code|codex|gemini|antigravity|cursor|all`, `--scope user|project|local`, `--source-root <dir>` (offline local clone directory), `--check` (read-only status table), `--with-companions` (`research-talk-coach` + `technical-visual-explainer`), `--with-workstation` (installs `research-hub-pipeline` and runs `research-hub doctor`), `--force`, and `--dry-run`.
+- **Safe updates & overwrite protection:** Automatically skips targets backed by `.git` clones or marked with `.personal-override` / customized `references/` or edited receipt hashes unless `--force` is passed. Copy-based updates stage into `.staging-*`, write `.ai-research-skills-receipt.json`, verify `SKILL.md` and `zotero_client.py`, and move existing folders into `<dest>/.backups/<timestamp>-<pid>/` before swapping.
 
 ## 1. research-hub
 
@@ -192,12 +193,13 @@ OpenClaw and generic API clients should use the raw `SKILL.md` loading
 path in [Using these skills outside Claude Code](#using-these-skills-outside-claude-code)
 until this repo adds release-grade OpenClaw verification.
 
-On the Claude Code default path, a fresh setup writes 12 skills under
+On the Claude Code default path, a fresh setup writes 13 skills under
 `~/.claude/skills/`: `research-hub`, `research-design-helper`,
 `research-context-compressor`, `research-project-orienter`,
 `research-hub-multi-ai`, `literature-triage-matrix`,
 `paper-memory-builder`, `paper-summarize`, `notebooklm-brief-verifier`,
-`zotero-library-curator`, `gap-to-topic`, `research-workflow-orchestrator`.
+`zotero-library-curator`, `gap-to-topic`, `research-workflow-orchestrator`,
+`research-analysis-verifier`.
 
 *Note*: this Python-CLI path (`research-hub setup`) DOES extract skills
 into `~/.claude/skills/`. The Claude Code marketplace path
@@ -285,7 +287,7 @@ claude plugin install zotero-skills@ai-research-skills
 ```
 
 Use this only if you need deep Zotero operations beyond research-hub's
-pipeline integration. The current research-workspace source contains 12
+pipeline integration. The current research-workspace source contains 13
 skills and does not include `zotero-skills`; the standalone plugin is
 canonical. The collision documented in [verification.md](verification.md)
 §2026-05-20 is historical. An old installed cache may still contain that copy;
@@ -389,7 +391,7 @@ git clone https://github.com/WenyuChiou/antigravity-delegate
 ```
 
 Each repo's `SKILL.md` files live under `skills/<skill-name>/`. For
-`research-hub`, that includes 12 skills. `academic-writing-skills` has two
+`research-hub`, that includes 13 skills. `academic-writing-skills` has two
 skills; `zotero-skills`, `codex-delegate`, and `antigravity-delegate` have one
 skill each.
 

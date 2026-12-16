@@ -40,7 +40,7 @@ English: [scientific-lifecycle.md](scientific-lifecycle.md)
 
 - [research-hub](https://github.com/WenyuChiou/research-hub) 負責 discovery、ingest/audit
   receipts、source fetch、strict ResearchEvidencePacket、workflow state、human gates 與
-  12 個 workspace skills
+  13 個 workspace skills
 - [academic-writing-skills](https://github.com/WenyuChiou/academic-writing-skills) 負責
   manuscript authority/lifecycle、設計相依 integrity、exact-candidate audits、科學 review、
   revision 與 release readiness
