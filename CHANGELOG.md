@@ -15,6 +15,14 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.9.1] - 2026-12-16
+
+### Changed
+
+- Updated all 5 localized QHD (`2560×1440`) workflow roadmaps (`docs/img/pipeline-overview*.png`), `docs/img/pipeline-overview-prompt.md`, `docs/img/image-2-assets.sha256`, and `docs/img/image-2-generation.md` from `17` to `18` Core Skills with `research-analysis-verifier` added in Stage 6.
+- Updated `scripts/deploy.sh` & `scripts/deploy.ps1` offline `--check` / `-Check` detection so targets carrying `.flat_shim_origin.json` report `installed` instead of false-positive `update-available`.
+- Synchronized `.claude-plugin/marketplace.json` (`1.9.1`), `catalog/skills.yml` (`research-hub-pipeline>=1.12.1` on PyPI), `test-corpus/integration/manifest-observations.json`, and tests for `research-workspace` `0.5.55` (commit `b494d187`, PR #353), `academic-writing-skills` `2.1.2` (commit `95f3295a`, PR #67), and `antigravity-delegate` `0.1.7` (commit `26d53802`, PR #8).
+
 ## [1.9.0] - 2026-12-16
 
 ### Added
@@ -2538,7 +2546,8 @@ Pinning `marketplace.json` plugin `ref` to `v0.1.0` is deferred — see
   matching, default-branch ↔ marketplace `ref` matching.
 - `LICENSE` — MIT.
 
-[Unreleased]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.9.0...HEAD
+[Unreleased]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.9.1...HEAD
+[1.9.1]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.9.0...v1.9.1
 [1.9.0]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.8.0...v1.9.0
 [1.8.0]: https://github.com/WenyuChiou/ai-research-skills/compare/aa2e33f49c0117187dda9f81ec1e7906c3ad1aa5...v1.8.0
 [1.7.41]: https://github.com/WenyuChiou/ai-research-skills/compare/5256c911dd65833faed23f1e0ac7109701e937b4...aa2e33f49c0117187dda9f81ec1e7906c3ad1aa5

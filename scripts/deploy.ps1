@@ -157,7 +157,7 @@ function Get-TargetStatus([string]$TargetPath, [string]$SrcDir) {
     }
     return "update-available"
   }
-  if (Test-Path -LiteralPath (Join-Path $TargetPath ".ai-research-skills-receipt.json") -PathType Leaf) {
+  if ((Test-Path -LiteralPath (Join-Path $TargetPath ".ai-research-skills-receipt.json") -PathType Leaf) -or (Test-Path -LiteralPath (Join-Path $TargetPath ".flat_shim_origin.json") -PathType Leaf)) {
     return "installed"
   }
   return "update-available"

@@ -18,26 +18,26 @@
       "repo_url": "https://github.com/WenyuChiou/research-hub",
       "plugin": {
         "name": "research-workspace",
-        "version": "0.5.54"
+        "version": "0.5.55"
       },
       "ref": "master",
-      "commit": "efece0ff1218c267ed2bdadfa22226b6e520ef60",
-      "tree": "92687ca5ff5e5240f557551d816a5889ca70e9cd",
-      "manifest_blob": "48c294ab8c15453b622d1409185e73da89d626ea",
-      "manifest_text": "{\n  \"name\": \"research-workspace\",\n  \"description\": \"13 research-hub skills, including empirical data/model/figure verification, a resumable human-in-the-loop workflow orchestrator, literature triage, context compression, project orientation, research design, verified multi-agent routing, NotebookLM brief verification, paper memory and summaries, Zotero curation, gap-to-topic decisions, and the research-hub CLI operator. Auto-discovered from skills/<name>/SKILL.md.\",\n  \"version\": \"0.5.54\",\n  \"author\": {\n    \"name\": \"Wenyu Chiou\"\n  },\n  \"homepage\": \"https://github.com/WenyuChiou/research-hub\",\n  \"repository\": \"https://github.com/WenyuChiou/research-hub\",\n  \"license\": \"MIT\",\n  \"keywords\": [\"research\", \"zotero\", \"obsidian\", \"notebooklm\", \"literature-review\", \"academic\"]\n}\n",
+      "commit": "b494d18774dd17a4a23a71117b3b89d8639f3a36",
+      "tree": "cd3bdf4c5e00631bafd10de95dc34a6689277acf",
+      "manifest_blob": "d859717c5d5df415ce266e481fc46a2c1f071277",
+      "manifest_text": "{\n  \"name\": \"research-workspace\",\n  \"description\": \"13 research-hub skills, including empirical data/model/figure verification, a resumable human-in-the-loop workflow orchestrator, literature triage, context compression, project orientation, research design, verified multi-agent routing, NotebookLM brief verification, paper memory and summaries, Zotero curation, gap-to-topic decisions, and the research-hub CLI operator. Auto-discovered from skills/<name>/SKILL.md.\",\n  \"version\": \"0.5.55\",\n  \"author\": {\n    \"name\": \"Wenyu Chiou\"\n  },\n  \"homepage\": \"https://github.com/WenyuChiou/research-hub\",\n  \"repository\": \"https://github.com/WenyuChiou/research-hub\",\n  \"license\": \"MIT\",\n  \"keywords\": [\"research\", \"zotero\", \"obsidian\", \"notebooklm\", \"literature-review\", \"academic\"]\n}\n",
       "scope": "manifest-only; not accepted-source or published-release verification"
     },
     {
       "repo_url": "https://github.com/WenyuChiou/academic-writing-skills",
       "plugin": {
         "name": "academic-writing-skills",
-        "version": "2.1.1"
+        "version": "2.1.2"
       },
       "ref": "main",
-      "commit": "5b210bab7d43796fddb5b0fcdd5de172bd5a4b39",
-      "tree": "1b6d216a1a97f281c9b539f8d6630daa9474b34e",
-      "manifest_blob": "4181ce769280150d6ca271e0b7aafd2f0633232d",
-      "manifest_text": "{\n  \"name\": \"academic-writing-skills\",\n  \"description\": \"Frame research arguments, plan and revise connected paragraphs, and review academic evidence. Progressive section and domain guides cover abstracts, supplements, references and reviewer responses, with checks scoped to a passage, section or revision package.\",\n  \"version\": \"2.1.1\",\n  \"author\": {\n    \"name\": \"Wenyu Chiou\"\n  },\n  \"homepage\": \"https://github.com/WenyuChiou/academic-writing-skills\",\n  \"repository\": \"https://github.com/WenyuChiou/academic-writing-skills\",\n  \"license\": \"MIT\",\n  \"keywords\": [\n    \"academic-writing\",\n    \"manuscript\",\n    \"psychometrics\",\n    \"research\",\n    \"sem\",\n    \"llm\",\n    \"water-resources\",\n    \"writing\",\n    \"peer-review\"\n  ]\n}\n",
+      "commit": "95f3295a206d5cff797005ba5fcd1efba056a0d3",
+      "tree": "1d9af8ea2b8117c6d4b3f167035eba6ca9667355",
+      "manifest_blob": "c42c0c88ac88558a8467e53e702a9f032f2f1d83",
+      "manifest_text": "{\n  \"name\": \"academic-writing-skills\",\n  \"description\": \"Frame research arguments, plan and revise connected paragraphs, and review academic evidence. Progressive section and domain guides cover abstracts, supplements, references and reviewer responses, with checks scoped to a passage, section or revision package.\",\n  \"version\": \"2.1.2\",\n  \"author\": {\n    \"name\": \"Wenyu Chiou\"\n  },\n  \"homepage\": \"https://github.com/WenyuChiou/academic-writing-skills\",\n  \"repository\": \"https://github.com/WenyuChiou/academic-writing-skills\",\n  \"license\": \"MIT\",\n  \"keywords\": [\n    \"academic-writing\",\n    \"manuscript\",\n    \"psychometrics\",\n    \"research\",\n    \"sem\",\n    \"llm\",\n    \"water-resources\",\n    \"writing\",\n    \"peer-review\"\n  ]\n}\n",
       "scope": "manifest-only; not accepted-source or published-release verification"
     },
     {
@@ -57,13 +57,13 @@
       "repo_url": "https://github.com/WenyuChiou/antigravity-delegate",
       "plugin": {
         "name": "antigravity-delegate",
-        "version": "0.1.6"
+        "version": "0.1.7"
       },
       "ref": "master",
-      "commit": "df0b5703d7ab09ff30665e0c772ce5742627d8d8",
-      "tree": "5706491a76d9a1e6c7eab73f0c0d1a1fc8558c72",
-      "manifest_blob": "d0b614d633b474193a9cca4ce96003a6c38c03e9",
-      "manifest_text": "{\n  \"name\": \"antigravity-delegate\",\n  \"version\": \"0.1.6\",\n  \"description\": \"Bounded delegation to Google Antigravity CLI for mechanical, non-governance work.\",\n  \"author\": {\n    \"name\": \"Wenyu Chiou\"\n  },\n  \"homepage\": \"https://github.com/WenyuChiou/antigravity-delegate\",\n  \"repository\": \"https://github.com/WenyuChiou/antigravity-delegate\",\n  \"license\": \"MIT\",\n  \"keywords\": [\n    \"antigravity\",\n    \"delegation\",\n    \"multi-ai\",\n    \"mechanical-work\"\n  ]\n}\n",
+      "commit": "26d5380221dcb2a108132e4c33c0265a356fe6b5",
+      "tree": "5d3a211db79e9e74be5c64202434c14f94fcfa4f",
+      "manifest_blob": "6381e00bd9865076aef7e3ae5ebc673b91c5a407",
+      "manifest_text": "{\n  \"name\": \"antigravity-delegate\",\n  \"version\": \"0.1.7\",\n  \"description\": \"Bounded delegation to Google Antigravity CLI for mechanical, non-governance work.\",\n  \"author\": {\n    \"name\": \"Wenyu Chiou\"\n  },\n  \"homepage\": \"https://github.com/WenyuChiou/antigravity-delegate\",\n  \"repository\": \"https://github.com/WenyuChiou/antigravity-delegate\",\n  \"license\": \"MIT\",\n  \"keywords\": [\n    \"antigravity\",\n    \"delegation\",\n    \"multi-ai\",\n    \"mechanical-work\"\n  ]\n}\n",
       "scope": "manifest-only; not accepted-source or published-release verification"
     }
   ]

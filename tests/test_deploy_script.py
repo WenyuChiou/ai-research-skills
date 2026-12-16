@@ -622,3 +622,46 @@ def test_deploy_check_mode_and_protects_git_clones_and_personal_overrides(tmp_pa
         assert (aws_git / "SKILL.md").read_text(encoding="utf-8") == "LOCAL GIT CLONE"
         assert (rtc / "SKILL.md").read_text(encoding="utf-8") == "PERSONAL RTC"
         assert (skills_dir / "gap-to-topic" / "SKILL.md").read_text(encoding="utf-8") == "LOCAL HAND EDIT"
+
+    # 5. Offline --check (no --source-root) reports installed for receipt-tracked or .flat_shim_origin.json skills
+    (skills_dir / "paper-review" / ".ai-research-skills-receipt.json").unlink(missing_ok=True)
+    (skills_dir / "paper-review" / ".flat_shim_origin.json").write_text(
+        '{"source_repo": "/tmp/aws", "source_skill": "skills/paper-review"}\n',
+        encoding="utf-8",
+    )
+    offline_bash = subprocess.run(
+        [
+            _BASH,
+            _bash_script_arg(ROOT / "scripts/deploy.sh"),
+            "--platform",
+            "codex",
+            "--check",
+        ],
+        env=env,
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+    )
+    assert offline_bash.returncode == 0, offline_bash.stderr
+    paper_row = next(ln for ln in offline_bash.stdout.splitlines() if "paper-review" in ln)
+    assert paper_row.endswith("installed"), paper_row
+    if _POWERSHELL is not None:
+        offline_ps = subprocess.run(
+            [
+                _POWERSHELL,
+                "-NoLogo",
+                "-NoProfile",
+                "-File",
+                str(ROOT / "scripts/deploy.ps1"),
+                "-Platform",
+                "codex",
+                "-Check",
+            ],
+            env=env,
+            cwd=tmp_path,
+            capture_output=True,
+            text=True,
+        )
+        assert offline_ps.returncode == 0, offline_ps.stderr
+        ps_row = next(ln for ln in offline_ps.stdout.splitlines() if "paper-review" in ln)
+        assert ps_row.endswith("installed"), ps_row

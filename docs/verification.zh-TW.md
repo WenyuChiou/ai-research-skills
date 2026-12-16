@@ -4,12 +4,12 @@
 > catalog、marketplace、install 或 routing surface。下方 Gemini 指令只保留為歷史
 > 證據。目前 machine-readable 狀態是 catalog v4 與選配 `agent-collab-harness`。
 
-**目前 catalog 同步：** 2026-12-16，對應 catalog 1.9.0 文件。
+**目前 catalog 同步：** 2026-12-16，對應 catalog 1.9.1 文件。
 機器可讀狀態以 [`catalog/skills.yml`](../catalog/skills.yml) 為準：
 5 個 plugin、18 個 active skills；`research-workspace` 有 13 個 skills，
 包含 `research-workflow-orchestrator` 與 `research-analysis-verifier`；16 個 skill 是 T1，
 `research-workflow-orchestrator` 與 `antigravity-delegate` 是 T2。這次 2026-12-16 文件同步納入
-`research-analysis-verifier`（`v1.12.0` / `0.5.54`）上游驗證紀錄，未重跑無關的 live external-service tests。
+`research-analysis-verifier`（`v1.12.1` / `0.5.55`）上游驗證紀錄，未重跑無關的 live external-service tests。
 
 下方保留 point-in-time 歷史稽核證據，包含 2026-05-09 archived
 `gemini-delegate` checks。
@@ -22,10 +22,10 @@
 
 [`catalog/skills.yml`](../catalog/skills.yml) 的 `verified_on` 欄位是機器可讀的真實來源。
 
-## 2026-12-16 — v1.9.0 Catalog 同步與 `research-analysis-verifier` 驗證（T1）
+## 2026-12-16 — v1.9.1 Catalog 同步與強化版 `research-analysis-verifier` 驗證（T1）
 
-- **`research-analysis-verifier`（`research-hub` `v1.12.0` / plugin `0.5.54`，commit `efece0ff`，PR #352）：** 新增為第 13 個 `research-workspace` skill（catalog 第 18 個 skill，T1 pass）。上游通過 `pytest tests/test_analysis_verifier.py` 與使用者 E2E `PASS`，驗證 `DATA`、`STATS`、`RUNS`、`FIGURES` 四道決定性閘門（`research-hub context check-analysis`／`research-hub-check-analysis`）。
-- **Manifest observation 同步：** 在 `test-corpus/integration/manifest-observations.json` 與 `.claude-plugin/marketplace.json` 同步 `research-hub`（`0.5.54`）、`academic-writing-skills`（`2.1.1`，commit `5b210ba`，PR #66）與 `antigravity-delegate`（`0.1.6`，commit `df0b570`，PR #7）。
+- **`research-analysis-verifier`（`research-hub` `v1.12.1` / plugin `0.5.55`，commit `b494d187`，PR #353，PyPI `research-hub-pipeline==1.12.1`；承接 `v1.12.0` / PR #352）：** 強化 `--write-report` 證據保護、嚴格 `RUNS` 溯源驗證、分案別 `FIGURES` claim 檢查與 `--project` 唯讀零寫入派送；上游通過 `pytest tests/test_analysis_verifier.py`（27/27）與負向情境使用者 E2E `PASS`。
+- **Manifest observation 同步：** 在 `test-corpus/integration/manifest-observations.json` 與 `.claude-plugin/marketplace.json` 同步 `research-hub`（`0.5.55`）、`academic-writing-skills`（`2.1.2`，commit `95f3295a`，PR #67）與 `antigravity-delegate`（`0.1.7`，commit `26d53802`，PR #8）。
 
 本次 pass 涵蓋 2026-05-09 當時 catalog 內的 14 支 skill。
 `gap-to-topic`（2026-05-21 在 catalog v1.5.6 新增）已於 2026-05-21 單獨做過

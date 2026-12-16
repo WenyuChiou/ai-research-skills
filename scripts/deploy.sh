@@ -254,7 +254,7 @@ classify_target_status() {
     fi
     return
   fi
-  if [[ -z "$src_dir" && -f "$target/.ai-research-skills-receipt.json" ]]; then
+  if [[ -z "$src_dir" && ( -f "$target/.ai-research-skills-receipt.json" || -f "$target/.flat_shim_origin.json" ) ]]; then
     echo "installed"
     return
   fi

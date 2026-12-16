@@ -14,19 +14,20 @@ short-circuits all that.
 
 ## Pre-conditions before regenerating
 
-1. Confirm canonical 17-skill list against
+1. Confirm canonical 18-skill list against
    [`docs/skill-directory.md`](../skill-directory.md) and
    [`docs/pipeline.md`](../pipeline.md). If the count has changed,
    update the prompt below before sending.
 2. Confirm the badge counts:
-   - Total skills = sum across all 5 plugins (currently 17).
+   - Total skills = sum across all 5 plugins (currently 18).
    - "from research-hub" = `research-hub` plugin count
-     (currently 12: research-hub, research-hub-multi-ai,
+     (currently 13: research-hub, research-hub-multi-ai,
      research-design-helper, research-context-compressor,
      research-project-orienter, literature-triage-matrix,
      paper-memory-builder, paper-summarize,
      notebooklm-brief-verifier, zotero-library-curator,
-     gap-to-topic, research-workflow-orchestrator).
+     gap-to-topic, research-workflow-orchestrator,
+     research-analysis-verifier).
    - "standalone repos" = the other 4 plugins
      (academic-writing-skills, zotero-skills, codex-delegate,
      antigravity-delegate).
@@ -36,7 +37,7 @@ short-circuits all that.
 ```
 Create a vertical infographic, 1024×1500 px, titled
 "AI Research Skills" with subtitle
-"17 AI skills catalog organized by research workflow stage".
+"18 AI skills catalog organized by research workflow stage".
 
 Style: soft blue / white background, single teal accent #2DA89C,
 no orange, no warning colors, every stage same color treatment.
@@ -77,7 +78,7 @@ Stages and their exact chip sets (must be present, no omissions):
 
 6. Visualise & interpret results
    Quote: "What does the figure actually show?"
-   Chips: codex-delegate, antigravity-delegate
+   Chips: research-analysis-verifier, codex-delegate, antigravity-delegate
 
 7. Draft & revise the manuscript
    Quote: "Does the prose match the figure? Sound human?"
@@ -99,8 +100,8 @@ Dotted teal lines from this band back up to the stages each tool
 supports (keep it readable, not all stages need a line).
 
 Bottom legend (left to right):
-- "17 skills total"
-- "12 from research-hub"
+- "18 skills total"
+- "13 from research-hub"
 - "4 standalone repos (academic-writing-skills, zotero-skills,
    codex-delegate, antigravity-delegate)"
 - "Repo: github.com/WenyuChiou/ai-research-skills"
@@ -111,7 +112,7 @@ Bottom legend (left to right):
 Same as English, except:
 
 - Title: "AI Research Skills"
-- Subtitle: "17 個 AI skills 的目錄，依研究 workflow 階段組織"
+- Subtitle: "18 個 AI skills 的目錄，依研究 workflow 階段組織"
 - Stage names + quotes in 繁中:
   1. 找文獻 — "別人做過什麼？我該讀什麼？"
   2. 整理比較、找 gap — "gap 在哪？哪 5 篇真的關鍵？"
@@ -138,7 +139,7 @@ Same as English, except:
   (literature-triage-matrix, gap-to-topic, research-hub,
   notebooklm-brief-verifier, zotero-library-curator).
 - ChatGPT will sometimes write the "from research-hub" badge as 8
-  or 9. It must be **12**, and the total must be **17**. Re-emphasize
+  or 9. It must be **13**, and the total must be **18**. Re-emphasize
   in follow-up if needed.
 - ChatGPT may add a "(you do this)" annotation to a stage title.
   Strip in follow-up.
