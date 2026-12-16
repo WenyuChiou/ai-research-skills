@@ -15,6 +15,13 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.9.2] - 2026-12-16
+
+### Changed
+
+- Synchronized `.claude-plugin/marketplace.json` (`1.9.2`), `catalog/skills.yml` (`research-hub-pipeline>=1.12.2` on PyPI), `test-corpus/integration/manifest-observations.json`, docs, and contract tests for `research-workspace` `0.5.56` (commit `c12212ba`, PR #354), which protects the complete workspace evidence inventory on `--write-report`.
+- Expanded `docs/img/image-2-assets.sha256` and `tests/test_harness_contract.py` to verify SHA-256 digests across all 15 reviewed PNGs (`pipeline-overview*`, `harness-architecture*`, `hitl-state-machine*`, `social-preview.png`, and `readme-hero.*`), and aligned `docs/img/image-2-generation.md` with the 5-locale `@2x` QHD horizontal roadmap layout.
+
 ## [1.9.1] - 2026-12-16
 
 ### Changed
@@ -2546,7 +2553,8 @@ Pinning `marketplace.json` plugin `ref` to `v0.1.0` is deferred — see
   matching, default-branch ↔ marketplace `ref` matching.
 - `LICENSE` — MIT.
 
-[Unreleased]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.9.1...HEAD
+[Unreleased]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.9.2...HEAD
+[1.9.2]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.9.1...v1.9.2
 [1.9.1]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.9.0...v1.9.1
 [1.9.0]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.8.0...v1.9.0
 [1.8.0]: https://github.com/WenyuChiou/ai-research-skills/compare/aa2e33f49c0117187dda9f81ec1e7906c3ad1aa5...v1.8.0

@@ -161,17 +161,26 @@ def test_mermaid_sources_match_reviewed_export_hash_manifest():
 def test_image2_assets_match_reviewed_hash_manifest():
     manifest = ROOT / "docs/img/image-2-assets.sha256"
     entries = manifest.read_text(encoding="utf-8").splitlines()
-    assert len(entries) == 6
+    assert len(entries) == 15
     expected_paths = {
         "docs/img/pipeline-overview.png",
         "docs/img/pipeline-overview.zh-TW.png",
+        "docs/img/pipeline-overview.zh-CN.png",
+        "docs/img/pipeline-overview.ja.png",
+        "docs/img/pipeline-overview.ko.png",
         "docs/img/harness-architecture.png",
         "docs/img/harness-architecture.zh-TW.png",
         "docs/img/hitl-state-machine.png",
         "docs/img/hitl-state-machine.zh-TW.png",
+        "docs/img/social-preview.png",
+        "docs/img/readme-hero.en.png",
+        "docs/img/readme-hero.zh-TW.png",
+        "docs/img/readme-hero.zh-CN.png",
+        "docs/img/readme-hero.ja.png",
+        "docs/img/readme-hero.ko.png",
     }
     manifest_paths = [line.split(maxsplit=1)[1] for line in entries]
-    assert len(set(manifest_paths)) == 6
+    assert len(set(manifest_paths)) == 15
     assert set(manifest_paths) == expected_paths
     for line in entries:
         expected, relative = line.split(maxsplit=1)

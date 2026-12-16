@@ -1,6 +1,6 @@
 # Diagram generation record (`image-generator` / Nano Banana + `diagram-design` v2.6.259)
 
-Checked on: **2026-12-15**
+Checked on: **2026-12-16**
 
 This record covers:
 - **11 README & Social Preview PNGs** (`readme-hero.{en,zh-TW,zh-CN,ja,ko}.png` @ `1672×941`, `pipeline-overview{,.zh-TW,.zh-CN,.ja,.ko}.png` @ `@2x` QHD `2560×1440`, `social-preview.png` @ `1280×640`) in the authentic warm off-white (`#FAFBF9`), Deep Navy (`#0B2742`), Signature Teal (`#0F766E`) 2D monoline style with `github.com/WenyuChiou/ai-research-skills` stamps and audited via GPT-6.3-Astra multimodal verification. `pipeline-overview*` and the classic 2-column `social-preview.png` are rendered via Playwright Chromium combining `4×` SDF-smoothed authentic Teal monoline illustrations with DirectWrite vector typography (zero stage-card grid or deploy banner clutter on `social-preview.png`).
@@ -21,11 +21,19 @@ This record covers:
 
 ### Pipeline overview
 
-The previous reviewed pipeline image and
-[`pipeline-overview-prompt.md`](pipeline-overview-prompt.md) were supplied as the
-content contract. The generated output had to preserve all eight stages, every
-skill chip, the four cross-cutting tools, the `18 / 13 / 4` counts, and the repo
-URL. Stage 2 retained five chips, Stage 6 added `research-analysis-verifier`, and Stage 7 retained `paper-review`.
+The rendered 5-locale `@2x` QHD (`2560×1440`) workflow roadmaps (`pipeline-overview{,.zh-TW,.zh-CN,.ja,.ko}.png`) display all eight stages in a clean 4×2 horizontal card layout (`18 Core Skills`), with crisp monoline icons and DirectWrite typography:
+
+- **Stage 1:** `research-hub`, `paper-summarize`
+- **Stage 2:** 2 core chips (`literature-triage-matrix`, `gap-to-topic`)
+- **Stage 3:** `research-design-helper`
+- **Stage 4:** companion badge `technical-visual-explainer`
+- **Stage 5:** `codex-delegate`, `antigravity-delegate`
+- **Stage 6:** `research-analysis-verifier`, `research-hub open`
+- **Stage 7:** `paper-memory-builder`, `academic-writing-skills`
+- **Stage 8:** `paper-review`, companion badge `research-talk-coach`
+- **Bottom bands:** full-width **All-Stage Backbone (Stages 1–8): Memory, Routing & Automation** (`research-context-compressor`, `research-project-orienter`, `research-workflow-orchestrator`, `research-hub-multi-ai`) and **MCP Protocol Bridge** (`research-hub-mcp`, `zotero-skills`, `zotero-library-curator`, Obsidian, `notebooklm-brief-verifier`, WebMCP) with the repo stamp `github.com/WenyuChiou/ai-research-skills`.
+
+[`pipeline-overview-prompt.md`](pipeline-overview-prompt.md) is preserved alongside as the historical vertical Image 2.0 prompt reference.
 
 ### Harness architecture
 
@@ -98,7 +106,7 @@ is not acceptance evidence.
 | `pipeline-overview.ja.png` | 2560×1440 | `5b4ccd019310a104a1ab2d7dc73ad449087ed8b2375b9c31b17967c581c3fbb5` |
 | `pipeline-overview.ko.png` | 2560×1440 | `4313a556eefba75ae78e9f88adef6ababa0e0a459959b1ce2283071a25bac9ec` |
 
-The machine-readable CI copy for the six tracked core PNGs is [`image-2-assets.sha256`](image-2-assets.sha256).
+The machine-readable CI copy for all 15 reviewed PNGs (5 localized QHD roadmaps, 4 builder diagrams, `social-preview.png`, and 5 localized README hero posters) is [`image-2-assets.sha256`](image-2-assets.sha256).
 
 ## Source HTML masters and reproduction commands
 

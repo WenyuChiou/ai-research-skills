@@ -4,12 +4,12 @@
 > catalog、marketplace、install 或 routing surface。下方 Gemini 指令只保留為歷史
 > 證據。目前 machine-readable 狀態是 catalog v4 與選配 `agent-collab-harness`。
 
-**目前 catalog 同步：** 2026-12-16，對應 catalog 1.9.1 文件。
+**目前 catalog 同步：** 2026-12-16，對應 catalog 1.9.2 文件。
 機器可讀狀態以 [`catalog/skills.yml`](../catalog/skills.yml) 為準：
 5 個 plugin、18 個 active skills；`research-workspace` 有 13 個 skills，
 包含 `research-workflow-orchestrator` 與 `research-analysis-verifier`；16 個 skill 是 T1，
 `research-workflow-orchestrator` 與 `antigravity-delegate` 是 T2。這次 2026-12-16 文件同步納入
-`research-analysis-verifier`（`v1.12.1` / `0.5.55`）上游驗證紀錄，未重跑無關的 live external-service tests。
+`research-analysis-verifier`（`v1.12.2` / `0.5.56`）上游驗證紀錄，未重跑無關的 live external-service tests。
 
 下方保留 point-in-time 歷史稽核證據，包含 2026-05-09 archived
 `gemini-delegate` checks。
@@ -21,6 +21,11 @@
 完整逐項命令、預期、實際輸出與證據路徑見英文版 [verification.md](verification.md)。本檔提供中文使用者的快速摘要與本次 pass 變更紀錄。
 
 [`catalog/skills.yml`](../catalog/skills.yml) 的 `verified_on` 欄位是機器可讀的真實來源。
+
+## 2026-12-16 — v1.9.2 Catalog 同步與完整證據清單 `--write-report` 防護驗證（T1）
+
+- **`research-analysis-verifier`（`research-hub` `v1.12.2` / plugin `0.5.56`，commit `c12212ba`，PR #354，PyPI `research-hub-pipeline==1.12.2`；承接 `v1.12.1` / PR #353 與 `v1.12.0` / PR #352）：** 將 `--write-report` 防護擴大至整個工作區宣告與執行證據清單，不因 `--data` / `--results` 篩選或狀態而略過（涵蓋 `data/`、`results/`、`data_dictionary.yml`、`experiment_matrix.yml`、`project_manifest.yml`、run receipt `inputs`/`outputs`/`execution`、`.research/workflow_state.yml`、萬用字元與未建立結尾斜線目錄）；上游通過 `pytest tests/test_analysis_verifier.py` 與負向情境使用者 E2E `PASS`。
+- **Manifest observation 與圖片校驗同步：** 更新 `research-hub`（`0.5.56`）於 `test-corpus/integration/manifest-observations.json` 與 `.claude-plugin/marketplace.json`，將 `docs/img/image-2-assets.sha256` 擴展為 15 張已審查 PNG 完整清單並對齊 `docs/img/image-2-generation.md`。
 
 ## 2026-12-16 — v1.9.1 Catalog 同步與強化版 `research-analysis-verifier` 驗證（T1）
 
