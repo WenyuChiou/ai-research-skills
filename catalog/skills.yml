@@ -30,7 +30,7 @@ families:
     install:
       summary: Install all packaged research-hub skills through the research-hub CLI; `setup` is the recommended onboarding (init + install + persona + optional NotebookLM login in one command), and `open` (in `research-hub-pipeline>=1.3.0` or source install; check `research-hub open --help` first) launches the local SQLite visual workstation.
       commands:
-        - pip install -U "research-hub-pipeline>=1.12.2"
+        - pip install -U "research-hub-pipeline>=1.12.3"
         - research-hub setup --persona researcher  # or: analyst | humanities | internal
       optional_commands:
         - pip install "research-hub-pipeline[playwright]"
@@ -114,13 +114,13 @@ families:
           `research-hub-mcp --root <path>`, and fast-path CLI commands
           (`research-hub project bootstrap`, `research-hub source curate-batch`,
           `research-hub source screen-batch`).
-          Sync note (`research-hub` `v1.12.2` / `0.5.56`, 2026-12-16): PyPI
-          `research-hub-pipeline==1.12.2` at `master` commit `c12212ba`
-          protects the complete workspace evidence inventory on
-          `--write-report` independently of `--data` / `--results` CLI filters
-          and experiment/receipt/claim status (PR #354), building on `v1.12.1`
-          (`b494d187`, PR #353) Stage 4-6 empirical verifier hardening and
-          `v1.12.0` (`efece0ff`, PR #352) `research-analysis-verifier` release.
+          Sync note (`research-hub` `v1.12.3` / `0.5.57`, 2026-12-16): PyPI
+          `research-hub-pipeline==1.12.3` at `master` commit `d2e25e9e`
+          seals literal bracketed filenames, quoted space-containing script/config
+          commands, and normalized `./`/root-level future output globs on
+          `--write-report` (PR #355), completing the `v1.12.2` (`c12212ba`, PR #354)
+          complete evidence-inventory guard and `v1.12.1` (`b494d187`, PR #353)
+          / `v1.12.0` (`efece0ff`, PR #352) `research-analysis-verifier` hardening.
         lifecycle_status: active
         workflow_stages: [discover, synthesize, cross-cutting]
         runtime_mode: hybrid
@@ -684,7 +684,7 @@ families:
         verification_status: pass
         verification_tier: T1
         verification_notes: |
-          2026-12-16 Stage 4-6 pass: `research-hub` `v1.12.2` / plugin `0.5.56` (commit `c12212ba`, PR #354, PyPI `research-hub-pipeline==1.12.2`; complete `--write-report` evidence-inventory guard on top of `v1.12.1` / PR #353 and `v1.12.0` / PR #352) verified via `pytest tests/test_analysis_verifier.py` and negative-case User E2E `PASS` across `DATA`, `STATS`, `RUNS`, and `FIGURES` gates (`research-hub context check-analysis` / `research-hub-check-analysis`).
+          2026-12-16 Stage 4-6 pass: `research-hub` `v1.12.3` / plugin `0.5.57` (commit `d2e25e9e`, PR #355, PyPI `research-hub-pipeline==1.12.3`; sealing literal brackets, quoted space commands, and normalized future globs on top of `v1.12.2` / PR #354 and `v1.12.1` / PR #353) verified via `pytest tests/test_analysis_verifier.py` and negative-case User E2E `PASS` across `DATA`, `STATS`, `RUNS`, and `FIGURES` gates (`research-hub context check-analysis` / `research-hub-check-analysis`).
         lifecycle_status: active
         workflow_stages: [design, execute, synthesize]
         runtime_mode: hybrid
