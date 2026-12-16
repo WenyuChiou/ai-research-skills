@@ -13,7 +13,7 @@ Visual assets for the multilingual catalog READMEs, harness builder docs, and Gi
 | `harness-architecture*.mmd/.svg/.png`, `hitl-state-machine*.mmd/.svg/.png` | [`for-agent-harness-builders.md`](../for-agent-harness-builders.md) + `.zh-TW.md` | Authoritative `.mmd` topology + standalone `.svg` + `@2x` `.png` renders. |
 | `masters/*.html` | Builder diagram sources | Self-contained offline HTML + inline SVG masters (`diagram-design v2.6.259`) checked with `self_check.py --offline`. |
 | `diagram-sources.sha256` | Diagram CI | Source hashes for Mermaid architecture and HITL state machine sources. |
-| `image-2-assets.sha256` | Diagram CI | Hashes of the six core CI-tracked PNG diagram assets. |
+| `image-2-assets.sha256` | Diagram CI | Hashes of all 15 reviewed CI-tracked PNG diagram and hero assets. |
 | `image-2-generation.md` | Maintainers | Regeneration records, masters inventory, and SHA-256 verification ledger. |
 
 ## Style guide

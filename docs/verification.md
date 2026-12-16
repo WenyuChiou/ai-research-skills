@@ -5,13 +5,13 @@
 > Gemini commands below are preserved historical evidence only. Current machine
 > status is catalog v4 plus the optional `agent-collab-harness` extension.
 
-**Current catalog sync:** 2026-12-16 for catalog 1.9.1 docs.
+**Current catalog sync:** 2026-12-16 for catalog 1.9.2 docs.
 Current machine-readable status lives in
 [`catalog/skills.yml`](../catalog/skills.yml): 18 active skills across
 5 plugins; `research-workspace` contains 13 skills including
 `research-workflow-orchestrator` and `research-analysis-verifier`; 16 skills are T1 and
 `research-workflow-orchestrator` plus `antigravity-delegate` are T2. This 2026-12-16 doc sync
-incorporates upstream verification for `research-analysis-verifier` (`v1.12.1` / `0.5.55`) without re-running unrelated live external-service tests.
+incorporates upstream verification for `research-analysis-verifier` (`v1.12.2` / `0.5.56`) without re-running unrelated live external-service tests.
 
 Historical audit sections below preserve point-in-time evidence, including
 the 2026-05-09 archived `gemini-delegate` checks.
@@ -22,6 +22,11 @@ the 2026-05-09 archived `gemini-delegate` checks.
 **Tester:** Claude (Opus 4.7) against the user's real workspace (1100+
 papers in `knowledge-base`, active Zotero library, live NotebookLM
 session).
+
+## 2026-12-16 — v1.9.2 Catalog Sync & Complete Evidence-Inventory `--write-report` Verification (T1)
+
+- **`research-analysis-verifier` (`research-hub` `v1.12.2` / plugin `0.5.56`, commit `c12212ba`, PR #354, PyPI `research-hub-pipeline==1.12.2`; building on `v1.12.1` / PR #353 & `v1.12.0` / PR #352):** Sealed `--write-report` protection across the complete workspace evidence inventory independently of `--data` / `--results` CLI filters and status (`data/`, `results/`, `data_dictionary.yml`, `experiment_matrix.yml`, canonical `project_manifest.yml`, run receipt `inputs`/`outputs`/`execution`, `.research/workflow_state.yml`, globs, and uncreated trailing-slash directories). Verified upstream via `pytest tests/test_analysis_verifier.py` and negative-case User E2E `PASS`.
+- **Manifest observation & diagram checksum sync:** Updated `research-hub` (`0.5.56`) in `test-corpus/integration/manifest-observations.json` and `.claude-plugin/marketplace.json`, expanded `docs/img/image-2-assets.sha256` to cover all 15 reviewed PNGs, and aligned `docs/img/image-2-generation.md`.
 
 ## 2026-12-16 — v1.9.1 Catalog Sync & Hardened `research-analysis-verifier` Verification (T1)
 
