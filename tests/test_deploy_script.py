@@ -407,3 +407,50 @@ def test_deploy_stages_atomically_and_backs_up_existing_skill_customizations(tmp
             for p in (ps_home / ".codex" / "skills").iterdir()
             if p.is_dir() and not p.name.startswith(".") and (p / "SKILL.md").is_file()
         } == set(_catalog_skills())
+
+
+@pytest.mark.skipif(_POWERSHELL is None, reason="PowerShell runtime not available")
+def test_powershell_deploy_handles_square_brackets_in_paths(tmp_path):
+    src_root = _build_synthetic_sources(tmp_path / "sources [v1]")
+    fake_home = tmp_path / "home [user]"
+    fake_home.mkdir()
+    proj = tmp_path / "project [draft]"
+    proj.mkdir()
+    # Sibling decoy directory matching wildcard pattern `[draft]` -> `d` must stay untouched.
+    decoy = tmp_path / "project d"
+    decoy.mkdir()
+    env = _isolated_xdg_env(tmp_path, fake_home)
+
+    cmd = [
+        _POWERSHELL,
+        "-NoLogo",
+        "-NoProfile",
+        "-File",
+        str(ROOT / "scripts/deploy.ps1"),
+        "-Platform",
+        "codex",
+        "-Scope",
+        "project",
+        "-SourceRoot",
+        str(src_root),
+    ]
+    r1 = subprocess.run(cmd, env=env, cwd=proj, capture_output=True, text=True)
+    assert r1.returncode == 0, r1.stderr
+
+    skills_dir = proj / ".codex" / "skills"
+    assert {
+        p.name
+        for p in skills_dir.iterdir()
+        if p.is_dir() and not p.name.startswith(".") and (p / "SKILL.md").is_file()
+    } == set(_catalog_skills())
+    assert (skills_dir / "zotero-skills" / "scripts" / "zotero_client.py").is_file()
+
+    (skills_dir / "zotero-skills" / "config.json").write_text('{"bracket": true}', encoding="utf-8")
+    r2 = subprocess.run(cmd, env=env, cwd=proj, capture_output=True, text=True)
+    assert r2.returncode == 0, r2.stderr
+    assert "[Backup]" in r2.stdout
+    backups = list((skills_dir / ".backups").iterdir())
+    assert len(backups) == 1
+    assert (backups[0] / "zotero-skills" / "config.json").read_text(encoding="utf-8") == '{"bracket": true}'
+    assert not list(skills_dir.glob(".staging-*"))
+    assert not list(decoy.iterdir())

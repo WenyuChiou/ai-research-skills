@@ -15,7 +15,20 @@ $AllPlatforms = @("claude-code", "codex", "gemini", "antigravity", "cursor")
 
 function Get-ScopeBaseDir {
   if ($Scope -eq "user") { return $UserHome }
-  return (Get-Location).ProviderPath
+  $Loc = (Get-Location).ProviderPath
+  $OsCwd = [System.Environment]::CurrentDirectory
+  if (-not [string]::IsNullOrEmpty($OsCwd) -and $OsCwd -ne $Loc -and $OsCwd.IndexOfAny([char[]]@('[', ']')) -ge 0) {
+    $Wp = New-Object System.Management.Automation.WildcardPattern($OsCwd, [System.Management.Automation.WildcardOptions]::IgnoreCase)
+    if ($Loc -eq $PSHOME -or $Wp.IsMatch($Loc)) {
+      return $OsCwd
+    }
+  }
+  return $Loc
+}
+
+function Ensure-DirLiteral {
+  param([string]$Path)
+  [System.IO.Directory]::CreateDirectory($Path) | Out-Null
 }
 
 function Get-PlatformDir {
@@ -33,11 +46,11 @@ function Get-PlatformDir {
 function Test-PlatformPresent {
   param([string]$Target)
   switch ($Target) {
-    "claude-code" { return [bool](Get-Command claude -ErrorAction SilentlyContinue) -or (Test-Path (Join-Path $UserHome ".claude")) }
-    "codex"       { return [bool](Get-Command codex -ErrorAction SilentlyContinue) -or (Test-Path (Join-Path $UserHome ".codex")) }
-    "gemini"      { return [bool](Get-Command gemini -ErrorAction SilentlyContinue) -or (Test-Path (Join-Path $UserHome ".gemini")) }
-    "antigravity" { return [bool](Get-Command agy -ErrorAction SilentlyContinue) -or (Test-Path (Join-Path $UserHome ".agents")) }
-    "cursor"      { return [bool](Get-Command cursor -ErrorAction SilentlyContinue) -or (Test-Path (Join-Path $UserHome ".cursor")) }
+    "claude-code" { return [bool](Get-Command claude -ErrorAction SilentlyContinue) -or (Test-Path -LiteralPath (Join-Path $UserHome ".claude")) }
+    "codex"       { return [bool](Get-Command codex -ErrorAction SilentlyContinue) -or (Test-Path -LiteralPath (Join-Path $UserHome ".codex")) }
+    "gemini"      { return [bool](Get-Command gemini -ErrorAction SilentlyContinue) -or (Test-Path -LiteralPath (Join-Path $UserHome ".gemini")) }
+    "antigravity" { return [bool](Get-Command agy -ErrorAction SilentlyContinue) -or (Test-Path -LiteralPath (Join-Path $UserHome ".agents")) }
+    "cursor"      { return [bool](Get-Command cursor -ErrorAction SilentlyContinue) -or (Test-Path -LiteralPath (Join-Path $UserHome ".cursor")) }
   }
 }
 
@@ -195,7 +208,7 @@ try {
       } else {
         if (-not $GitCmd) { throw "'git' is required to fetch skills when -SourceRoot is omitted." }
         $TmpCloneRoot = Join-Path ([System.IO.Path]::GetTempPath()) ("ars-deploy-" + [guid]::NewGuid().ToString("N"))
-        New-Item -ItemType Directory -Force -Path $TmpCloneRoot | Out-Null
+        Ensure-DirLiteral $TmpCloneRoot
         $SrcBase = $TmpCloneRoot
         foreach ($spec in $RepoSpecs) {
           Write-Output ("[Fetching] " + $spec.Slug + " (" + $spec.Branch + ")...")
@@ -206,9 +219,9 @@ try {
 
       foreach ($t in $CopyTargets) {
         $DestRoot = Get-PlatformDir $t
-        New-Item -ItemType Directory -Force -Path $DestRoot | Out-Null
+        Ensure-DirLiteral $DestRoot
         $CurrentStageDir = Join-Path $DestRoot (".staging-" + [guid]::NewGuid().ToString("N"))
-        New-Item -ItemType Directory -Force -Path $CurrentStageDir | Out-Null
+        Ensure-DirLiteral $CurrentStageDir
 
         $Count = 0
         $StagedSkills = @()
@@ -216,26 +229,28 @@ try {
           foreach ($sk in $spec.Skills) {
             $SkillSrc = [System.IO.Path]::Combine($SrcBase, $spec.Slug, "skills", $sk)
             $SkillMd = Join-Path $SkillSrc "SKILL.md"
-            if (-not (Test-Path $SkillMd)) {
+            if (-not (Test-Path -LiteralPath $SkillMd)) {
               throw "missing SKILL.md at $SkillSrc"
             }
             $StageSkillDst = Join-Path $CurrentStageDir $sk
-            Copy-Item -Recurse -Force $SkillSrc $StageSkillDst
+            Copy-Item -LiteralPath $SkillSrc -Destination $StageSkillDst -Recurse -Force
             if ($spec.Slug -eq "zotero-skills" -and $sk -eq "zotero-skills") {
               $HelperSrc = [System.IO.Path]::Combine($SrcBase, "zotero-skills", "scripts")
               $ClientPy = Join-Path $HelperSrc "zotero_client.py"
-              if (-not (Test-Path $ClientPy)) {
+              if (-not (Test-Path -LiteralPath $ClientPy)) {
                 throw "missing zotero-skills helper at $ClientPy"
               }
               $HelperDst = Join-Path $StageSkillDst "scripts"
-              New-Item -ItemType Directory -Force -Path $HelperDst | Out-Null
-              Copy-Item -Recurse -Force (Join-Path $HelperSrc "*") $HelperDst
+              Ensure-DirLiteral $HelperDst
+              Get-ChildItem -LiteralPath $HelperSrc -Force | ForEach-Object {
+                Copy-Item -LiteralPath $_.FullName -Destination $HelperDst -Recurse -Force
+              }
               $ExampleCfg = [System.IO.Path]::Combine($SrcBase, "zotero-skills", "config.example.json")
-              if (Test-Path $ExampleCfg) {
-                Copy-Item -Force $ExampleCfg (Join-Path $StageSkillDst "config.example.json")
+              if (Test-Path -LiteralPath $ExampleCfg) {
+                Copy-Item -LiteralPath $ExampleCfg -Destination (Join-Path $StageSkillDst "config.example.json") -Force
               }
             }
-            if (-not (Test-Path (Join-Path $StageSkillDst "SKILL.md"))) {
+            if (-not (Test-Path -LiteralPath (Join-Path $StageSkillDst "SKILL.md"))) {
               throw "staged copy missing SKILL.md for $sk"
             }
             $StagedSkills += $sk
@@ -247,14 +262,14 @@ try {
         $BackedUp = 0
         foreach ($sk in $StagedSkills) {
           $SkillDst = Join-Path $DestRoot $sk
-          if (Test-Path $SkillDst) {
-            New-Item -ItemType Directory -Force -Path $BackupRoot | Out-Null
-            Move-Item -Path $SkillDst -Destination (Join-Path $BackupRoot $sk)
+          if (Test-Path -LiteralPath $SkillDst) {
+            Ensure-DirLiteral $BackupRoot
+            Move-Item -LiteralPath $SkillDst -Destination (Join-Path $BackupRoot $sk)
             $BackedUp += 1
           }
-          Move-Item -Path (Join-Path $CurrentStageDir $sk) -Destination $SkillDst
+          Move-Item -LiteralPath (Join-Path $CurrentStageDir $sk) -Destination $SkillDst
         }
-        Remove-Item -Recurse -Force $CurrentStageDir
+        Remove-Item -LiteralPath $CurrentStageDir -Recurse -Force
         $CurrentStageDir = ""
         if ($BackedUp -gt 0) {
           Write-Output ("[Backup] Preserved " + $BackedUp + " existing skill folder(s) -> " + $BackupRoot)
@@ -283,10 +298,10 @@ try {
     Write-Output ("Done. Deployment complete for: " + ($Targets -join " "))
   }
 } finally {
-  if (-not [string]::IsNullOrEmpty($CurrentStageDir) -and (Test-Path $CurrentStageDir)) {
-    Remove-Item -Recurse -Force $CurrentStageDir
+  if (-not [string]::IsNullOrEmpty($CurrentStageDir) -and (Test-Path -LiteralPath $CurrentStageDir)) {
+    Remove-Item -LiteralPath $CurrentStageDir -Recurse -Force
   }
-  if (-not [string]::IsNullOrEmpty($TmpCloneRoot) -and (Test-Path $TmpCloneRoot)) {
-    Remove-Item -Recurse -Force $TmpCloneRoot
+  if (-not [string]::IsNullOrEmpty($TmpCloneRoot) -and (Test-Path -LiteralPath $TmpCloneRoot)) {
+    Remove-Item -LiteralPath $TmpCloneRoot -Recurse -Force
   }
 }
