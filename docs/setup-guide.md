@@ -547,7 +547,7 @@ explicitly:
 
 If you're running these skills under Codex CLI, Gemini CLI, Cursor,
 Hermes, or another agentskills.io-compliant host, see
-[README → Compatibility](../README.md#7-compatibility)
+[Runtime Contract → Host Compatibility](runtime-contract.md#host-compatibility)
 and the
 [Hermes compatibility audit](../.research/hermes-compatibility-audit.md)
 for what's verified and what's host-specific.

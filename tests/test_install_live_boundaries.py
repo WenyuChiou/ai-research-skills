@@ -6,11 +6,17 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 ENTRYPOINTS = (
-    "README.md", "README.zh-TW.md",
     "docs/researcher-workflow-checklist.md",
     "docs/researcher-workflow-checklist.zh-TW.md",
 )
 AUTO = 'research-hub auto "agent-based modeling" --max-papers 3 --no-nlm'
+
+
+def test_main_readmes_keep_live_smoke_off_landing_page():
+    for rel in ("README.md", "README.zh-TW.md", "README.zh-CN.md", "README.ja.md", "README.ko.md"):
+        text = (ROOT / rel).read_text(encoding="utf-8")
+        assert "research-hub auto" not in text
+        assert "setup-guide" in text
 
 
 def _check_entrypoint(text, path):

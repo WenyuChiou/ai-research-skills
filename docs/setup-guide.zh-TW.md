@@ -493,7 +493,7 @@ pip install research-hub-pipeline
 ### F7. 非 Claude Code host 上的 skill 安裝
 
 要在 Codex CLI / Gemini CLI / Cursor / Hermes 等 agentskills.io 相容 host 上用這些 skill，
-看 [README → 相容性](../README.zh-TW.md#7-相容性-compatibility)
+看 [Runtime Contract → Host 相容性](runtime-contract.zh-TW.md#host-相容性)
 跟 [Hermes 相容性審計](../.research/hermes-compatibility-audit.md) 了解什麼經過驗證、什麼是 host-specific。
 
 ---

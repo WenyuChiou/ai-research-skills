@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="97" height="36" viewBox="0 0 97 36" role="img" aria-label="Zotero">
+  <rect x="0.75" y="0.75" width="95.5" height="34.5" rx="9" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <svg x="12" y="7.00" width="22" height="22" viewBox="0 0 24 24">
+    <rect x="0" y="0" width="24" height="24" rx="5.5" fill="#CC2936"/><g transform="translate(3.8,3.8) scale(0.683)" fill="#FFFFFF"><path d="M21.231 2.462 7.18 20.923h14.564V24H2.256v-2.462L16.308 3.076H2.975V0h18.256v2.462z"/></g>
+  </svg>
+  <text x="43" y="22.73" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">Zotero</text>
+</svg>
