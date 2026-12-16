@@ -2,9 +2,18 @@
 # Cross-platform environment readiness check & 1-click protected skill deployment for all 18 AI Research Skills.
 set -euo pipefail
 
-if [[ -d /usr/bin ]]; then
-  PATH="/usr/bin:$PATH"
+if [[ -d /usr/bin && ":$PATH:" != *":/usr/bin:"* ]]; then
+  PATH="$PATH:/usr/bin"
 fi
+
+FIND_BIN="find"
+SORT_BIN="sort"
+case "$(uname -s 2>/dev/null || true)" in
+  MINGW*|MSYS*|CYGWIN*)
+    [[ -x /usr/bin/find ]] && FIND_BIN="/usr/bin/find"
+    [[ -x /usr/bin/sort ]] && SORT_BIN="/usr/bin/sort"
+    ;;
+esac
 
 PLATFORM="auto"
 SCOPE="user"
@@ -209,7 +218,7 @@ has_extra_references() {
     if [[ ! -e "$src_dir/$rel" ]]; then
       return 0
     fi
-  done < <(find "$target/references" -type f 2>/dev/null | sort)
+  done < <("$FIND_BIN" "$target/references" -type f 2>/dev/null | "$SORT_BIN")
   return 1
 }
 
@@ -245,6 +254,10 @@ classify_target_status() {
     fi
     return
   fi
+  if [[ -z "$src_dir" && -f "$target/.ai-research-skills-receipt.json" ]]; then
+    echo "installed"
+    return
+  fi
   echo "update-available"
 }
 
@@ -258,7 +271,7 @@ write_receipt_file() {
   local f
   while IFS= read -r f; do
     files+=("$f")
-  done < <(cd "$stage_skill_dir" && find . -type f ! -name ".ai-research-skills-receipt.json" | sed 's|^\./||' | sort)
+  done < <(cd "$stage_skill_dir" && "$FIND_BIN" . -type f ! -name ".ai-research-skills-receipt.json" | sed 's|^\./||' | "$SORT_BIN")
   {
     printf '{\n'
     printf '  "skill": "%s",\n' "$sk"
@@ -286,7 +299,13 @@ platform_root_dir() {
   fi
   case "$host" in
     claude-code) echo "$base/.claude/skills" ;;
-    codex)       echo "${CODEX_HOME:-$base/.codex}/skills" ;;
+    codex)
+      if [[ "$SCOPE" == "user" && -n "${CODEX_HOME:-}" ]]; then
+        echo "$CODEX_HOME/skills"
+      else
+        echo "$base/.codex/skills"
+      fi
+      ;;
     gemini)      echo "$base/.gemini/skills" ;;
     antigravity) echo "$base/.agents/skills" ;;
     cursor)      echo "$base/.cursor/skills" ;;
@@ -299,8 +318,12 @@ detect_auto_platforms() {
   if [[ "$SCOPE" == "project" || "$SCOPE" == "local" ]]; then
     base="$PWD"
   fi
+  local codex_dir="$base/.codex"
+  if [[ "$SCOPE" == "user" && -n "${CODEX_HOME:-}" ]]; then
+    codex_dir="$CODEX_HOME"
+  fi
   if command -v claude >/dev/null 2>&1 || [[ -d "$base/.claude" ]]; then found+=("claude-code"); fi
-  if command -v codex >/dev/null 2>&1 || [[ -d "${CODEX_HOME:-$base/.codex}" ]]; then found+=("codex"); fi
+  if command -v codex >/dev/null 2>&1 || [[ -d "$codex_dir" ]]; then found+=("codex"); fi
   if command -v gemini >/dev/null 2>&1 || [[ -d "$base/.gemini" ]]; then found+=("gemini"); fi
   if command -v agy >/dev/null 2>&1 || [[ -d "$base/.agents" ]]; then found+=("antigravity"); fi
   if command -v cursor >/dev/null 2>&1 || [[ -d "$base/.cursor" ]]; then found+=("cursor"); fi
@@ -337,7 +360,7 @@ if ((CHECK_ONLY)); then
         st="$(classify_target_status "$dest_root/$sk" "$src_dir")"
         printf '%-12s %-30s %s\n' "$host" "$sk" "$st"
         case "$st" in
-          up-to-date) cnt_ok=$((cnt_ok + 1)) ;;
+          up-to-date|installed) cnt_ok=$((cnt_ok + 1)) ;;
           update-available) cnt_upd=$((cnt_upd + 1)) ;;
           missing) cnt_miss=$((cnt_miss + 1)) ;;
           skipped:*) cnt_skip=$((cnt_skip + 1)) ;;

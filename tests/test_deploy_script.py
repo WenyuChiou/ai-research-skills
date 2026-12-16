@@ -206,7 +206,8 @@ def test_deploy_scope_project_installs_into_cwd_not_home(tmp_path):
     fake_home.mkdir()
     project_dir = tmp_path / "proj"
     project_dir.mkdir()
-    env = _isolated_xdg_env(tmp_path, fake_home)
+    custom_codex = tmp_path / "custom_codex_home"
+    env = {**_isolated_xdg_env(tmp_path, fake_home), "CODEX_HOME": str(custom_codex)}
 
     bash_res = subprocess.run(
         [
@@ -233,6 +234,7 @@ def test_deploy_scope_project_installs_into_cwd_not_home(tmp_path):
     } == expected
     assert (project_dir / ".codex" / "skills" / "zotero-skills" / "scripts" / "zotero_client.py").is_file()
     assert not (fake_home / ".codex").exists()
+    assert not custom_codex.exists()
 
     if _POWERSHELL is not None:
         ps_proj = tmp_path / "ps_proj"
@@ -264,6 +266,7 @@ def test_deploy_scope_project_installs_into_cwd_not_home(tmp_path):
         } == expected
         assert (ps_proj / ".codex" / "skills" / "zotero-skills" / "scripts" / "zotero_client.py").is_file()
         assert not (fake_home / ".codex").exists()
+        assert not custom_codex.exists()
 
 
 def test_deploy_stages_atomically_and_backs_up_existing_skill_customizations(tmp_path):

@@ -155,6 +155,10 @@ function Get-TargetStatus([string]$TargetPath, [string]$SrcDir) {
         return "up-to-date"
       }
     }
+    return "update-available"
+  }
+  if (Test-Path -LiteralPath (Join-Path $TargetPath ".ai-research-skills-receipt.json") -PathType Leaf) {
+    return "installed"
   }
   return "update-available"
 }
@@ -183,7 +187,7 @@ function Get-PlatformRoot([string]$TargetHost) {
   switch ($TargetHost) {
     "claude-code" { return [System.IO.Path]::Combine($base, ".claude", "skills") }
     "codex"       {
-      $codexHome = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { [System.IO.Path]::Combine($base, ".codex") }
+      $codexHome = if ($Scope -eq "user" -and $env:CODEX_HOME) { $env:CODEX_HOME } else { [System.IO.Path]::Combine($base, ".codex") }
       return [System.IO.Path]::Combine($codexHome, "skills")
     }
     "gemini"      { return [System.IO.Path]::Combine($base, ".gemini", "skills") }
@@ -196,7 +200,7 @@ function Get-AutoPlatforms {
   $base = $UserHome
   if ($Scope -ne "user") { $base = Get-ScopeBaseDir }
   $found = @()
-  $codexBase = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { [System.IO.Path]::Combine($base, ".codex") }
+  $codexBase = if ($Scope -eq "user" -and $env:CODEX_HOME) { $env:CODEX_HOME } else { [System.IO.Path]::Combine($base, ".codex") }
   if ((Get-Command claude -ErrorAction SilentlyContinue) -or (Test-Path -LiteralPath ([System.IO.Path]::Combine($base, ".claude")))) { $found += "claude-code" }
   if ((Get-Command codex -ErrorAction SilentlyContinue) -or (Test-Path -LiteralPath $codexBase)) { $found += "codex" }
   if ((Get-Command gemini -ErrorAction SilentlyContinue) -or (Test-Path -LiteralPath ([System.IO.Path]::Combine($base, ".gemini")))) { $found += "gemini" }
@@ -228,7 +232,7 @@ if ($Check) {
         }
         $st = Get-TargetStatus (Join-Path $destRoot $sk) $srcDir
         Write-Output ("{0,-12} {1,-30} {2}" -f $h, $sk, $st)
-        if ($st -eq "up-to-date") { $cntOk++ }
+        if ($st -eq "up-to-date" -or $st -eq "installed") { $cntOk++ }
         elseif ($st -eq "update-available") { $cntUpd++ }
         elseif ($st -eq "missing") { $cntMiss++ }
         elseif ($st.StartsWith("skipped:")) { $cntSkip++ }
