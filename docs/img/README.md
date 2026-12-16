@@ -7,7 +7,7 @@ Visual assets for the multilingual catalog READMEs, harness builder docs, and Gi
 | Filename | Used by | Notes |
 |---|---|---|
 | `readme-hero.{en,zh-TW,zh-CN,ja,ko}.png` | Top of each localized `README` | 8-stage monoline workflow hero + GitHub Octocat stamp (`1672×941`). |
-| `pipeline-overview.png` (+ `.zh-TW`, `.zh-CN`, `.ja`, `.ko`) | Research Workflow section of each localized `README` | `@2x` QHD (`2560×1440`) unified Stages `1–8` + fused Cross-Stage Backbone + `MCP Bridge ⇄ Zotero \| Obsidian · NotebookLM` map covering all 17 core skills & 2 companion skills. |
+| `pipeline-overview.png` (+ `.zh-TW`, `.zh-CN`, `.ja`, `.ko`) | Research Workflow section of each localized `README` | `@2x` QHD (`2560×1440`) unified Stages `1–8` + fused Cross-Stage Backbone + `MCP Bridge ⇄ Zotero \| Obsidian · NotebookLM` map covering all 18 core skills & 2 companion skills. |
 | `logos/*.svg` | Header of all 5 localized `README` files | 9 official full-color HD vector SVG pill badges (`claude-code`, `codex`, `gemini`, `antigravity`, `cursor`, `zotero`, `obsidian`, `notebooklm`, `mit-license`). |
 | `social-preview.png` | GitHub repo Settings → Social preview | Horizontal `1280×640` flagship banner in Deep Navy + Teal monoline style. Upload manually via GitHub Settings → General → Social preview. |
 | `harness-architecture*.mmd/.svg/.png`, `hitl-state-machine*.mmd/.svg/.png` | [`for-agent-harness-builders.md`](../for-agent-harness-builders.md) + `.zh-TW.md` | Authoritative `.mmd` topology + standalone `.svg` + `@2x` `.png` renders. |

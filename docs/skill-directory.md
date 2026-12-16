@@ -67,6 +67,7 @@ research-hub notebooklm login --auto-detect
 | `zotero-library-curator` | You want to audit a Zotero library — find duplicate DOIs, orphan items, propose tag/collection cleanup. Read-only; defers writes to `zotero-skills`. | [SKILL.md](https://github.com/WenyuChiou/research-hub/blob/master/skills/zotero-library-curator/SKILL.md) |
 | `gap-to-topic` | You're choosing a thesis or proposal topic and need a go/no-go call — produces a decision dossier that runs a candidate through a 3-gate test: is the gap open, is it a contribution, is it feasible. | [SKILL.md](https://github.com/WenyuChiou/research-hub/blob/master/skills/gap-to-topic/SKILL.md) |
 | `research-workflow-orchestrator` | You need a resumable controller for orient, scope, discover, synthesize, design, execute, write, and release, with automatic read-only/reversible steps and pauses at human gates. | [SKILL.md](https://github.com/WenyuChiou/research-hub/blob/master/skills/research-workflow-orchestrator/SKILL.md) |
+| `research-analysis-verifier` | You want deterministic Stage 4–6 empirical checks for split leakage, impossible statistics, run provenance, and figure-to-result consistency before manuscript drafting. | [SKILL.md](https://github.com/WenyuChiou/research-hub/blob/master/skills/research-analysis-verifier/SKILL.md) |
 
 ### academic-writing-skills
 

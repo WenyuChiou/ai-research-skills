@@ -47,7 +47,7 @@ executable acceptance engine。這次 source 文件修改不更新已發布 whee
 也不遷移已驗證的 v1 seam。
 
 舊 v3 consumer 可執行 `python scripts/catalog_v3_view.py`；輸出會省略選配
-extension，17 個核心 skills 完全不變。
+extension，18 個核心 skills 完全不變。
 
 ## HITL 狀態機
 

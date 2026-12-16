@@ -21,7 +21,7 @@ skills.
 A single `SKILL.md` file with frontmatter (`name`, `description`) plus
 optional `references/` and `evals/` directories. Claude Code's
 auto-trigger reads the `description` and tries to match your phrasing to
-the right skill. 17 skills total across the 5 plugins in this catalog.
+the right skill. 18 skills total across the 5 plugins in this catalog.
 
 ### Bare name vs qualified name
 
@@ -110,7 +110,7 @@ For prompt-based skills, T3 is "not weaker" than T1 — they're
 qualitatively different checks rather than a strict hierarchy. See
 the verification doc for the full nuance.
 
-Current catalog 1.8.0 mix: 15 at T1, 2 at T2. The latest per-skill
+Current catalog 1.9.0 mix: 16 at T1, 2 at T2. The latest per-skill
 evidence is recorded in `catalog/skills.yml` `verification_notes`.
 Tier is independent of `verification_status`
 (pass/caveat/fail/not_yet) — the two axes describe different things.

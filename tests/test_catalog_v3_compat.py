@@ -19,7 +19,7 @@ def test_v3_view_preserves_core_and_omits_extensions():
     assert legacy["version"] == 3
     assert "extensions" not in legacy
     assert legacy["families"] == current["families"]
-    assert sum(len(family["skills"]) for family in legacy["families"]) == 17
+    assert sum(len(family["skills"]) for family in legacy["families"]) == 18
 
 
 @pytest.mark.parametrize(

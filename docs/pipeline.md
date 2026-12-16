@@ -253,6 +253,7 @@ their per-task brief.
 
 | Skill | What it does |
 |---|---|
+| [`research-analysis-verifier`](https://github.com/WenyuChiou/research-hub/blob/master/skills/research-analysis-verifier/SKILL.md) | Deterministic Stage 4–6 empirical checks (`research-hub context check-analysis` / `research-hub-check-analysis`) across `DATA` (split leakage, NaN/Inf), `STATS` (bounds, CI, sample size), and `RUNS` (matrix & receipts) gates before plotting or drafting. |
 | [`research-context-compressor`](https://github.com/WenyuChiou/research-hub/blob/master/skills/research-context-compressor/SKILL.md) | Token-saving manifests so each run-and-check session doesn't start from zero. |
 | [`research-project-orienter`](https://github.com/WenyuChiou/research-hub/blob/master/skills/research-project-orienter/SKILL.md) | Cheap re-onboarding when you switch experiments or come back days later. |
 
@@ -271,6 +272,7 @@ Tools: **matplotlib / plotly / your plotting stack of choice.**
 
 | Skill | What it does |
 |---|---|
+| [`research-analysis-verifier`](https://github.com/WenyuChiou/research-hub/blob/master/skills/research-analysis-verifier/SKILL.md) | Verify `.paper/figures.yml` assets and `key_numbers` against empirical `results/*.json` outputs (`FIGURES` gate) before drafting claims. |
 | [`codex-delegate`](https://github.com/WenyuChiou/codex-delegate/blob/master/skills/codex-delegate/SKILL.md) | Generate or refactor plotting scripts (consistent style across N figures, batch re-renders). |
 | [`antigravity-delegate`](https://github.com/WenyuChiou/antigravity-delegate/blob/master/skills/antigravity-delegate/SKILL.md) | Handle bounded non-honesty-critical mechanical plotting cleanups or fixture maintenance under Claude supervision. |
 

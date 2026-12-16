@@ -6,7 +6,7 @@
 
 # AI Research Skills
 
-**대학원생, 박사후연구원 및 연구 지원 인력을 위해 AI 어시스턴트를 근거 기반 연구 파트너로 전환하는 17개의 오픈 `SKILL.md` 모듈.**
+**대학원생, 박사후연구원 및 연구 지원 인력을 위해 AI 어시스턴트를 근거 기반 연구 파트너로 전환하는 18개의 오픈 `SKILL.md` 모듈.**
 
 [![Claude Code](docs/img/logos/claude-code.svg)](docs/install.md)
 [![OpenAI Codex](docs/img/logos/codex.svg)](docs/install.md)
@@ -23,7 +23,7 @@
 
 ## 빠른 시작
 
-명령 한 줄로 로컬 AI 호스트(**Claude Code**, **Codex**, **Gemini**, **Antigravity**, **Cursor**)를 자동 감지하여 전체 17개 스킬을 배포합니다:
+명령 한 줄로 로컬 AI 호스트(**Claude Code**, **Codex**, **Gemini**, **Antigravity**, **Cursor**)를 자동 감지하여 전체 18개 스킬을 배포합니다(`--check` / `-Check`로 드리프트 점검, `--with-companions` / `-WithCompanions`로 발표·도식화 스킬 포함):
 
 ```bash
 # macOS / Linux / Git Bash
@@ -55,9 +55,10 @@ powershell -ExecutionPolicy Bypass -File .\ai-research-skills\scripts\deploy.ps1
 |---|---|---|
 | **문헌 탐색 및 선별** | `research-hub` · `paper-summarize` · `literature-triage-matrix` | 다중 트랙 검색([Stage 1 기본 경로](docs/pipeline.md#1-discover-literature)), 7/5부 구조화 요약 및 [비교 매트릭스](docs/example-literature-review-deliverable.md) |
 | **AI 브리핑 팩트체크** | `notebooklm-brief-verifier` | NotebookLM 브리핑과 원본 PDF 번들을 대조해 누락 출처·근거 없는 주장 탐지 |
-| **Zotero 감사 및 관리** | `zotero-library-curator` · `zotero-skills` | 읽기 전용 중복 DOI·태그 진단 계획 수립 후 승인 기반 CRUD 및 PDF 첨부 (쓰기 전 RDF 백업 필수) |
+| **Zotero 감사 및 관리** | `zotero-library-curator` · `zotero-skills` | 읽기 전용 중복 DOI·태그 진단 계획 수립 후 승인 기반 CRUD 및 PDF 첨부 (쓰기 전 `zotero.sqlite` + `storage/` 백업 필수) |
 | **논문·주제 갭 타당성 평가** | `gap-to-topic` | 미개척 여부·기여도·실현 가능성 3관문 검증 → [주제 평가서 (.docx)](docs/example-topic-dossier.docx) |
 | **연구·실험 설계 대화** | `research-design-helper` | 구현 전 RQ → 메커니즘 → 검증 기준 → 리스크 점검 → [연구 설계서 (.md)](docs/example-design-brief.md) |
+| **데이터·통계·그림 검증** | `research-analysis-verifier` | 집필 전 Stage 4–6 결정론적 게이트로 분할 누수·통계 범위·실행 이력·그림 수치 정합성 검사 |
 | **주장 및 그림·수치 고정** | `paper-memory-builder` | 원고 주장과 수치를 [`claims.yml`](docs/example-paper-memory-claims.yml)·[`figures.yml`](docs/example-paper-memory-figures.yml)에 연결 (미검증은 `status: gap`) |
 | **집필·윤문·리뷰 답변** | `academic-writing-skills` · `paper-review` | 확장 개요, 용어 일관성·AI 투 제거, 리뷰어 답변서 및 분야별 모의 심사 메모 |
 | **세션 맥락 보존 및 재개** | `research-context-compressor` · `research-project-orienter` | `.research/` 매니페스트 작성으로 새 대화에서도 재스캔 없이 즉시 맥락 복원 |
@@ -71,4 +72,4 @@ powershell -ExecutionPolicy Bypass -File .\ai-research-skills\scripts\deploy.ps1
 | **워크플로우 및 예시** | 8단계 산출물 규격, 실전 예시 및 체크리스트 — [Pipeline](docs/pipeline.md) · [Examples](docs/examples.md) · [Checklist](docs/researcher-workflow-checklist.md) |
 | **스킬 목록 및 설치** | 전체 스킬 디렉터리, CLI 옵션 및 Zotero/Obsidian/NotebookLM 설정 — [Skill Directory](docs/skill-directory.md) · [Install Guide](docs/install.md) · [Setup Guide](docs/setup-guide.md) |
 | **아키텍처 및 안전 게이트** | Zotero 쓰기, 주장 확정 및 투고 전 인간 승인 필수 — [Builders Guide](docs/for-agent-harness-builders.md) · [Runtime Contract](docs/runtime-contract.md) · [Changelog](CHANGELOG.md) · [MIT License](LICENSE) |
-| **검증 범위 및 한계** | 5개 플러그인·17개 스킬 수록. 정적 스키마 검사는 라이브 호스트 동작을 증명하지 않으며, 월간 읽기 전용 점검은 인적 검증 날짜를 자동 갱신하지 않습니다. 미해결 항목은 사람 검토가 필요합니다 — [Verification Report](docs/verification.md) |
+| **검증 범위 및 한계** | 5개 플러그인·18개 스킬 수록. 정적 스키마 검사는 라이브 호스트 동작을 증명하지 않으며, 월간 읽기 전용 점검은 인적 검증 날짜를 자동 갱신하지 않습니다. 미해결 항목은 사람 검토가 필요합니다 — [Verification Report](docs/verification.md) |

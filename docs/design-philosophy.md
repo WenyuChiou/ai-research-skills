@@ -13,13 +13,13 @@ Languages: [English](design-philosophy.md) | [繁中](design-philosophy.zh-TW.md
 
 ## What the catalog is
 
-Five plugins that map to 17 SKILL.md files in the Claude marketplace cache
+Five plugins that map to 18 SKILL.md files in the Claude marketplace cache
 after plugin installation; the separate research-hub CLI installer writes to
 the selected host skills directory:
 
 | Plugin | Source repo | What's in it |
 |---|---|---|
-| `research-workspace` | [`WenyuChiou/research-hub`](https://github.com/WenyuChiou/research-hub) | 12 research-hub skills, including `research-workflow-orchestrator`, literature triage, project memory, NotebookLM brief verification, paper summarisation, … |
+| `research-workspace` | [`WenyuChiou/research-hub`](https://github.com/WenyuChiou/research-hub) | 13 research-hub skills, including `research-workflow-orchestrator`, `research-analysis-verifier`, literature triage, project memory, NotebookLM brief verification, paper summarisation, … |
 | `academic-writing-skills` | [`WenyuChiou/academic-writing-skills`](https://github.com/WenyuChiou/academic-writing-skills) | Manuscript revision, banned-word audit, claim-evidence check, journal format, reviewer response |
 | `zotero-skills` | [`WenyuChiou/zotero-skills`](https://github.com/WenyuChiou/zotero-skills) | Full Zotero CRUD (local + Web API) |
 | `codex-delegate` | [`WenyuChiou/codex-delegate`](https://github.com/WenyuChiou/codex-delegate) | Claude → Codex CLI handoff for code-heavy work |
@@ -38,7 +38,7 @@ the selected host skills directory:
    It advances read-only or reversible work automatically and pauses at
    scope commitment, external write, experiment authorization, semantic
    revision, and release authorization.
-3. **Opinionated subset, not exhaustive coverage.** Five plugins, 17
+3. **Opinionated subset, not exhaustive coverage.** Five plugins, 18
    skills — chosen because they close gaps the maintainer hit in real
    research, not because they cover everything an academic might want.
 4. **Bilingual entry points.** README, install, verification, pipeline,
@@ -75,7 +75,7 @@ CI runs on every push and PR to `main`. It runs `python -m pytest tests/ -q`,
   Obsidian, NotebookLM mentioned by name); persona table present in
   both languages; canonical install command (`research-hub setup`)
   consistent across README + install docs + catalog YAML.
-- Verification counts — 17 skills total with the documented status
+- Verification counts — 18 skills total with the documented status
   split (see [`docs/verification.md`](verification.md)).
 
 A red CI run blocks merge. The full check list is in

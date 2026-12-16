@@ -30,12 +30,12 @@ def test_academic_cache_observation_keeps_historical_acceptance():
     plugin = next(row for row in market['plugins'] if row['name'] == 'academic-writing-skills')
     assert snapshot['checked_on'] == '2026-10-19'
     assert source['plugin']['version'] == '1.3.24'
-    assert plugin['version'] == record['plugin']['version'] == '2.1.0'
+    assert plugin['version'] == record['plugin']['version'] == '2.1.1'
     assert plugin['source']['ref'] == source['default_branch'] == record['ref'] == 'main'
-    assert record['commit'] == 'dda89236d43e40dbc47fb255a94cccee0b033e72'
-    assert record['tree'] == '1585189832b12123473f9b8d867e5e5b25d99455'
+    assert record['commit'] == '5b210bab7d43796fddb5b0fcdd5de172bd5a4b39'
+    assert record['tree'] == '1b6d216a1a97f281c9b539f8d6630daa9474b34e'
     raw = record['manifest_text'].encode('utf-8')
-    assert hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest() == record['manifest_blob'] == '66ca09f4bd7f46d763f517bd31bbc5e2d28dbe69'
+    assert hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest() == record['manifest_blob'] == '4181ce769280150d6ca271e0b7aafd2f0633232d'
     assert len(source['skills']) == 2
     assert guard.validate(market, snapshot, observed) == []
 
@@ -61,7 +61,7 @@ def test_academic_cache_observation_fails_closed(fault):
     assert guard.validate(market, snapshot, observed)
 
 
-@pytest.mark.parametrize('version,drifts', [('1.4.3', True), ('2.1.0', False)])
+@pytest.mark.parametrize('version,drifts', [('1.4.3', True), ('2.1.1', False)])
 def test_academic_version_health_detects_old_cache(version, drifts, monkeypatch, tmp_path):
     """Actual recorded manifest, synthetic metadata/SKILL responses for isolation."""
     market, _, observed = inputs()

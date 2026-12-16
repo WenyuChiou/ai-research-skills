@@ -5,13 +5,13 @@
 > Gemini commands below are preserved historical evidence only. Current machine
 > status is catalog v4 plus the optional `agent-collab-harness` extension.
 
-**Current catalog sync:** 2026-08-31 for catalog 1.7.0 docs.
+**Current catalog sync:** 2026-12-16 for catalog 1.9.0 docs.
 Current machine-readable status lives in
-[`catalog/skills.yml`](../catalog/skills.yml): 17 active skills across
-5 plugins; `research-workspace` contains 12 skills including
-`research-workflow-orchestrator`; 15 skills are T1 and
-`research-workflow-orchestrator` plus `antigravity-delegate` are T2. This 2026-08-30 doc sync did
-not re-run live external-service tests.
+[`catalog/skills.yml`](../catalog/skills.yml): 18 active skills across
+5 plugins; `research-workspace` contains 13 skills including
+`research-workflow-orchestrator` and `research-analysis-verifier`; 16 skills are T1 and
+`research-workflow-orchestrator` plus `antigravity-delegate` are T2. This 2026-12-16 doc sync
+incorporates upstream verification for `research-analysis-verifier` (`v1.12.0` / `0.5.54`) without re-running unrelated live external-service tests.
 
 Historical audit sections below preserve point-in-time evidence, including
 the 2026-05-09 archived `gemini-delegate` checks.
@@ -22,6 +22,11 @@ the 2026-05-09 archived `gemini-delegate` checks.
 **Tester:** Claude (Opus 4.7) against the user's real workspace (1100+
 papers in `knowledge-base`, active Zotero library, live NotebookLM
 session).
+
+## 2026-12-16 — v1.9.0 Catalog Sync & `research-analysis-verifier` Verification (T1)
+
+- **`research-analysis-verifier` (`research-hub` `v1.12.0` / plugin `0.5.54`, commit `efece0ff`, PR #352):** Added as the 13th `research-workspace` skill (18th catalog skill, T1 pass). Verified upstream via `pytest tests/test_analysis_verifier.py` and User E2E `PASS` across `DATA`, `STATS`, `RUNS`, and `FIGURES` deterministic gates (`research-hub context check-analysis` / `research-hub-check-analysis`).
+- **Manifest observation refreshes:** Synchronized `research-hub` (`0.5.54`), `academic-writing-skills` (`2.1.1`, commit `5b210ba`, PR #66), and `antigravity-delegate` (`0.1.6`, commit `df0b570`, PR #7) in `test-corpus/integration/manifest-observations.json` and `.claude-plugin/marketplace.json`.
 
 ## 2026-12-02 — Phase 2 Isolated Sandbox Live Stage 1→8 Verification (14/14 Stale Skills Verified)
 

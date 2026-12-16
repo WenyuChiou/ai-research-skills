@@ -50,7 +50,7 @@ not an executable acceptance engine in the Python package. This source-doc
 change does not update the released wheels or migrate the exercised v1 seam.
 
 Catalog v3 consumers can run `python scripts/catalog_v3_view.py`; the generated
-view omits optional extensions while preserving the same 17 core skills.
+view omits optional extensions while preserving the same 18 core skills.
 
 ## HITL state machine
 

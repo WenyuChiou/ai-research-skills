@@ -21,8 +21,8 @@ covers the plugin install only.
 
 **Optional installation path time budget**:
 
-- Phase A + B alone (~20 min) → 12 of 17 skills installed; the prompt-only and workspace-file skills inside the research-workspace plugin work immediately, no Zotero needed.
-- Phase A + B + C (~40 min) → 15 of 17 skills wired with Zotero connectivity (add academic-writing-skills in B-extra, then zotero-skills in Phase C).
+- Phase A + B alone (~20 min) → 13 of 18 skills installed; the prompt-only and workspace-file skills inside the research-workspace plugin work immediately, no Zotero needed.
+- Phase A + B + C (~40 min) → 16 of 18 skills wired with Zotero connectivity (add academic-writing-skills in B-extra, then zotero-skills in Phase C).
 - Phase A + B + C + D (~60 min) → research-workspace skills connect to the research-hub Python pipeline; codex/antigravity delegates wait for Phase E3.
 
 Stop after any phase and use what you've installed.
@@ -130,12 +130,12 @@ claude plugin list
 # expected: research-workspace@ai-research-skills shows up with ✔ enabled.
 # (Marketplace plugins do NOT extract into ~/.claude/skills/; they live
 #  under ~/.claude/plugins/cache/ai-research-skills/research-workspace/
-#  <version>/skills/<name>/. The plugin ships 12 skills:
+#  <version>/skills/<name>/. The plugin ships 13 skills:
 #  literature-triage-matrix, research-hub, research-design-helper,
 #  paper-memory-builder, paper-summarize, notebooklm-brief-verifier,
 #  research-context-compressor, research-project-orienter,
 #  research-hub-multi-ai, zotero-library-curator, gap-to-topic,
-#  research-workflow-orchestrator.)
+#  research-workflow-orchestrator, research-analysis-verifier.)
 ```
 
 ### B3. Smoke test: literature matrix from 3 papers
@@ -165,7 +165,7 @@ output, see [F2](#f2-claude-doesnt-trigger-the-skill).
 
 ### Phase B checkpoint
 
-You have 12 of 17 skills installed (the research-workspace plugin) and
+You have 13 of 18 skills installed (the research-workspace plugin) and
 a working literature matrix without Zotero or other external integrations.
 Native Stage 1 discovery does not require Phase C / D / E; use the
 [native discovery route](pipeline.md#1-discover-literature) and stop when the
@@ -191,7 +191,7 @@ claude plugin list
 #  for where they actually land.)
 ```
 
-This brings the setup to 14 of 17 skills — banned-word audit,
+This brings the setup to 15 of 18 skills — banned-word audit,
 claim-evidence check, journal format, reviewer response, and
 `paper-review`. Skip if you only need literature triage / lit review.
 
@@ -265,7 +265,7 @@ see [F4](#f4-zotero-skill-cant-find-items).
 
 ### Phase C checkpoint
 
-You have 15 of 17 skills wired up (12 from research-workspace +
+You have 16 of 18 skills wired up (13 from research-workspace +
 2 from academic-writing-skills in Phase B-extra + zotero-skills), and the
 zotero-library-curator skill is upgraded from preview-only to
 apply-capable. The remaining 2 (`codex-delegate`, `antigravity-delegate`)
@@ -361,7 +361,7 @@ separately selected and authorized.
 
 ### Phase D checkpoint
 
-With Phase B-extra and Phase C completed, 15 of 17 skills are wired up.
+With Phase B-extra and Phase C completed, 16 of 18 skills are wired up.
 Without Zotero, use only the Hub operations you selected; an unselected
 integration is not a prerequisite for native research. Phase E3 adds the two
 optional delegation skills.
@@ -558,4 +558,4 @@ for what's verified and what's host-specific.
 
 - Skill-by-skill install reference: [install.md](install.md)
 - Workflow-by-workflow guide: [researcher-workflow-checklist.md](researcher-workflow-checklist.md)
-- Catalog of all 17 skills: [skill-directory.md](skill-directory.md)
+- Catalog of all 18 skills: [skill-directory.md](skill-directory.md)

@@ -100,7 +100,7 @@ def test_readme_first_screen_routes_why_what_and_how_in_both_locales():
         ("README.zh-TW.md", "docs/for-agent-harness-builders.zh-TW.md"),
     )
     required = (
-        "readme-hero", "17", "Claude Code", "Codex", "Zotero", "Obsidian", "NotebookLM",
+        "readme-hero", "18", "Claude Code", "Codex", "Zotero", "Obsidian", "NotebookLM",
         "research-hub setup",
         "claude plugin install research-workspace@ai-research-skills",
     )
@@ -129,7 +129,7 @@ def test_optional_harness_does_not_change_core_skill_count():
     assert data["version"] == 4
     assert len(data["extensions"]) == 1
     assert data["extensions"][0]["required"] is False
-    assert sum(len(family["skills"]) for family in data["families"]) == 17
+    assert sum(len(family["skills"]) for family in data["families"]) == 18
 
 
 def test_release_version_matches_bilingual_glossaries():

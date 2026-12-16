@@ -32,6 +32,7 @@ def _build_synthetic_sources(base: Path) -> Path:
             "research-project-orienter",
             "research-workflow-orchestrator",
             "research-hub-multi-ai",
+            "research-analysis-verifier",
         ],
         "academic-writing-skills": ["academic-writing-skills", "paper-review"],
         "zotero-skills": ["zotero-skills"],
@@ -103,7 +104,7 @@ def test_bash_deploy_rejects_invalid_arguments(args, tmp_path):
     assert "error:" in result.stderr
 
 
-def test_bash_deploy_copies_all_17_leaf_skills_from_source_root(tmp_path):
+def test_bash_deploy_copies_all_18_leaf_skills_from_source_root(tmp_path):
     src_root = _build_synthetic_sources(tmp_path / "sources")
     fake_home = tmp_path / "home"
     fake_home.mkdir()
@@ -119,7 +120,7 @@ def test_bash_deploy_copies_all_17_leaf_skills_from_source_root(tmp_path):
     result = subprocess.run(cmd, env=env, cwd=tmp_path, capture_output=True, text=True)
     assert result.returncode == 0, result.stderr
     expected = set(_catalog_skills())
-    assert len(expected) == 17
+    assert len(expected) == 18
     installed = {
         p.name
         for p in (fake_home / ".codex" / "skills").iterdir()
@@ -454,3 +455,167 @@ def test_powershell_deploy_handles_square_brackets_in_paths(tmp_path):
     assert (backups[0] / "zotero-skills" / "config.json").read_text(encoding="utf-8") == '{"bracket": true}'
     assert not list(skills_dir.glob(".staging-*"))
     assert not list(decoy.iterdir())
+
+
+def _add_companion_sources(src_root: Path) -> None:
+    for slug in ("research-talk-coach", "technical-visual-explainer"):
+        sdir = src_root / slug / "skills" / slug
+        (sdir / "references").mkdir(parents=True, exist_ok=True)
+        (sdir / "SKILL.md").write_text(f"---\nname: {slug}\n---\n# {slug}\n", encoding="utf-8", newline="\n")
+        (sdir / "references" / "guide.md").write_text("# guide\n", encoding="utf-8", newline="\n")
+
+
+def test_deploy_check_mode_and_protects_git_clones_and_personal_overrides(tmp_path):
+    src_root = _build_synthetic_sources(tmp_path / "sources")
+    _add_companion_sources(src_root)
+    fake_home = tmp_path / "home"
+    fake_home.mkdir()
+    env = _isolated_xdg_env(tmp_path, fake_home)
+    skills_dir = fake_home / ".codex" / "skills"
+    skills_dir.mkdir(parents=True)
+
+    # 1. Pre-existing git clone + .personal-override folder
+    aws_git = skills_dir / "academic-writing-skills"
+    aws_git.mkdir()
+    (aws_git / ".git").mkdir()
+    (aws_git / "SKILL.md").write_text("LOCAL GIT CLONE", encoding="utf-8")
+
+    rtc = skills_dir / "research-talk-coach"
+    (rtc / "references").mkdir(parents=True)
+    (rtc / ".personal-override").write_text("personal profile overlay\n", encoding="utf-8")
+    (rtc / "SKILL.md").write_text("PERSONAL RTC", encoding="utf-8")
+    (rtc / "references" / "wenyu-profile.md").write_text("private notes", encoding="utf-8")
+
+    # 2. --check is strictly read-only and flags missing / skipped:git-clone / skipped:personal-override
+    chk = subprocess.run(
+        [
+            _BASH,
+            _bash_script_arg(ROOT / "scripts/deploy.sh"),
+            "--platform",
+            "codex",
+            "--with-companions",
+            "--check",
+            "--source-root",
+            _bash_script_arg(src_root),
+        ],
+        env=env,
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+    )
+    assert chk.returncode == 0, chk.stderr
+    assert "skipped:git-clone" in chk.stdout
+    assert "skipped:personal-override" in chk.stdout
+    assert "missing" in chk.stdout
+    assert not (skills_dir / "research-analysis-verifier").exists()
+
+    # 3. Deploy with companions: installs 18 new skills (18 core minus 1 protected core + 1 companion) and preserves protected dirs untouched
+    dep = subprocess.run(
+        [
+            _BASH,
+            _bash_script_arg(ROOT / "scripts/deploy.sh"),
+            "--platform",
+            "codex",
+            "--with-companions",
+            "--source-root",
+            _bash_script_arg(src_root),
+        ],
+        env=env,
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+    )
+    assert dep.returncode == 0, dep.stderr
+    assert "[Protected]" in dep.stdout
+    assert (aws_git / "SKILL.md").read_text(encoding="utf-8") == "LOCAL GIT CLONE"
+    assert (rtc / "SKILL.md").read_text(encoding="utf-8") == "PERSONAL RTC"
+    assert (rtc / "references" / "wenyu-profile.md").is_file()
+    assert (skills_dir / "research-analysis-verifier" / "SKILL.md").is_file()
+    assert (skills_dir / "technical-visual-explainer" / "SKILL.md").is_file()
+    assert (skills_dir / "research-analysis-verifier" / ".ai-research-skills-receipt.json").is_file()
+
+    # 4. Second --check reports up-to-date on clean installs; editing a receipt-tracked file switches it to skipped:personal-override
+    (skills_dir / "gap-to-topic" / "SKILL.md").write_text("LOCAL HAND EDIT", encoding="utf-8")
+    chk2 = subprocess.run(
+        [
+            _BASH,
+            _bash_script_arg(ROOT / "scripts/deploy.sh"),
+            "--platform",
+            "codex",
+            "--with-companions",
+            "--check",
+            "--source-root",
+            _bash_script_arg(src_root),
+        ],
+        env=env,
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+    )
+    assert chk2.returncode == 0
+    assert "up-to-date" in chk2.stdout
+
+    dep2 = subprocess.run(
+        [
+            _BASH,
+            _bash_script_arg(ROOT / "scripts/deploy.sh"),
+            "--platform",
+            "codex",
+            "--with-companions",
+            "--source-root",
+            _bash_script_arg(src_root),
+        ],
+        env=env,
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+    )
+    assert dep2.returncode == 0
+    assert (skills_dir / "gap-to-topic" / "SKILL.md").read_text(encoding="utf-8") == "LOCAL HAND EDIT"
+
+    if _POWERSHELL is not None:
+        ps_chk = subprocess.run(
+            [
+                _POWERSHELL,
+                "-NoLogo",
+                "-NoProfile",
+                "-File",
+                str(ROOT / "scripts/deploy.ps1"),
+                "-Platform",
+                "codex",
+                "-WithCompanions",
+                "-Check",
+                "-SourceRoot",
+                str(src_root),
+            ],
+            env=env,
+            cwd=tmp_path,
+            capture_output=True,
+            text=True,
+        )
+        assert ps_chk.returncode == 0, ps_chk.stderr
+        assert "skipped:git-clone" in ps_chk.stdout
+        assert "skipped:personal-override" in ps_chk.stdout
+
+        ps_dep = subprocess.run(
+            [
+                _POWERSHELL,
+                "-NoLogo",
+                "-NoProfile",
+                "-File",
+                str(ROOT / "scripts/deploy.ps1"),
+                "-Platform",
+                "codex",
+                "-WithCompanions",
+                "-SourceRoot",
+                str(src_root),
+            ],
+            env=env,
+            cwd=tmp_path,
+            capture_output=True,
+            text=True,
+        )
+        assert ps_dep.returncode == 0, ps_dep.stderr
+        assert (aws_git / "SKILL.md").read_text(encoding="utf-8") == "LOCAL GIT CLONE"
+        assert (rtc / "SKILL.md").read_text(encoding="utf-8") == "PERSONAL RTC"
+        assert (skills_dir / "gap-to-topic" / "SKILL.md").read_text(encoding="utf-8") == "LOCAL HAND EDIT"

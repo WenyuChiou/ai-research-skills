@@ -4,12 +4,12 @@
 > catalog、marketplace、install 或 routing surface。下方 Gemini 指令只保留為歷史
 > 證據。目前 machine-readable 狀態是 catalog v4 與選配 `agent-collab-harness`。
 
-**目前 catalog 同步：** 2026-08-31，對應 catalog 1.7.0 文件。
+**目前 catalog 同步：** 2026-12-16，對應 catalog 1.9.0 文件。
 機器可讀狀態以 [`catalog/skills.yml`](../catalog/skills.yml) 為準：
-5 個 plugin、17 個 active skills；`research-workspace` 有 12 個 skills，
-包含 `research-workflow-orchestrator`；15 個 skill 是 T1，
-`research-workflow-orchestrator` 與 `antigravity-delegate` 是 T2。這次 2026-08-30 文件同步沒有重跑
-live external-service tests。
+5 個 plugin、18 個 active skills；`research-workspace` 有 13 個 skills，
+包含 `research-workflow-orchestrator` 與 `research-analysis-verifier`；16 個 skill 是 T1，
+`research-workflow-orchestrator` 與 `antigravity-delegate` 是 T2。這次 2026-12-16 文件同步納入
+`research-analysis-verifier`（`v1.12.0` / `0.5.54`）上游驗證紀錄，未重跑無關的 live external-service tests。
 
 下方保留 point-in-time 歷史稽核證據，包含 2026-05-09 archived
 `gemini-delegate` checks。
@@ -21,6 +21,11 @@ live external-service tests。
 完整逐項命令、預期、實際輸出與證據路徑見英文版 [verification.md](verification.md)。本檔提供中文使用者的快速摘要與本次 pass 變更紀錄。
 
 [`catalog/skills.yml`](../catalog/skills.yml) 的 `verified_on` 欄位是機器可讀的真實來源。
+
+## 2026-12-16 — v1.9.0 Catalog 同步與 `research-analysis-verifier` 驗證（T1）
+
+- **`research-analysis-verifier`（`research-hub` `v1.12.0` / plugin `0.5.54`，commit `efece0ff`，PR #352）：** 新增為第 13 個 `research-workspace` skill（catalog 第 18 個 skill，T1 pass）。上游通過 `pytest tests/test_analysis_verifier.py` 與使用者 E2E `PASS`，驗證 `DATA`、`STATS`、`RUNS`、`FIGURES` 四道決定性閘門（`research-hub context check-analysis`／`research-hub-check-analysis`）。
+- **Manifest observation 同步：** 在 `test-corpus/integration/manifest-observations.json` 與 `.claude-plugin/marketplace.json` 同步 `research-hub`（`0.5.54`）、`academic-writing-skills`（`2.1.1`，commit `5b210ba`，PR #66）與 `antigravity-delegate`（`0.1.6`，commit `df0b570`，PR #7）。
 
 本次 pass 涵蓋 2026-05-09 當時 catalog 內的 14 支 skill。
 `gap-to-topic`（2026-05-21 在 catalog v1.5.6 新增）已於 2026-05-21 單獨做過
