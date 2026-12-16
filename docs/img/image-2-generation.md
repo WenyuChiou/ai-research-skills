@@ -3,7 +3,7 @@
 Checked on: **2026-12-15**
 
 This record covers:
-- **11 README & Social Preview PNGs** (`readme-hero.{en,zh-TW,zh-CN,ja,ko}.png` @ `1672×941`, `pipeline-overview{,.zh-TW,.zh-CN,.ja,.ko}.png` @ `@2x` QHD `2560×1440`, `social-preview.png` @ `1280×640`) in the authentic warm off-white (`#FAFBF9`), Deep Navy (`#0B2742`), Signature Teal (`#0F766E`) 2D monoline style with `github.com/WenyuChiou/ai-research-skills` stamps and audited via GPT-6.3-Astra multimodal verification. `pipeline-overview*` is rendered via Playwright Chromium at `device_scale_factor=2` (`2560×1440`) combining `4×` SDF-smoothed authentic Teal monoline illustrations with `@2x` vector typography, a unified Stages `1–8` + fused Cross-Stage Backbone frame, single central `↑↓` connector, and `MCP Protocol Bridge ⇄ Zotero | Obsidian · NotebookLM` layer.
+- **11 README & Social Preview PNGs** (`readme-hero.{en,zh-TW,zh-CN,ja,ko}.png` @ `1672×941`, `pipeline-overview{,.zh-TW,.zh-CN,.ja,.ko}.png` @ `@2x` QHD `2560×1440`, `social-preview.png` @ `1280×640`) in the authentic warm off-white (`#FAFBF9`), Deep Navy (`#0B2742`), Signature Teal (`#0F766E`) 2D monoline style with `github.com/WenyuChiou/ai-research-skills` stamps and audited via GPT-6.3-Astra multimodal verification. `pipeline-overview*` and the classic 2-column `social-preview.png` are rendered via Playwright Chromium combining `4×` SDF-smoothed authentic Teal monoline illustrations with DirectWrite vector typography (zero stage-card grid or deploy banner clutter on `social-preview.png`).
 - **9 Official Full-Color Vector SVG Logo Badges** under `docs/img/logos/` (`claude-code`, `codex`, `gemini`, `antigravity`, `cursor`, `zotero`, `obsidian`, `notebooklm`, `mit-license`).
 - **4 Builder Architecture & HITL PNGs + SVGs** (`harness-architecture*`, `hitl-state-machine*`) generated deterministically from HTML + inline SVG masters using `cathrynlavery/diagram-design` (`v2.6.259`, `scripts/self_check.py --offline`, `scripts/export_svg.py --system-fonts`).
 
@@ -88,7 +88,7 @@ is not acceptance evidence.
 | `harness-architecture.zh-TW.png` | 1840×2120 | `be448bcffcdc9bd72701d31aca0c0aaa7db9114183980fa054cb69d29c01cb85` |
 | `hitl-state-machine.png` | 2560×1720 | `1034bb4a670357808cac677378bcb0ebb27af2a9a3427b5c6ad75e5ec25d8f24` |
 | `hitl-state-machine.zh-TW.png` | 2560×1720 | `ee9075da7f5b39c79ab1531120603fc9ccc42ba10fa61c860e6b9a67316c5903` |
-| `social-preview.png` | 1280×640 | `97d8a7222ee68a697e3cce9f344f01ffbf4b92f473ea901203e270c63fb9bbd0` |
+| `social-preview.png` | 1280×640 | `55bb0fe19060a1e71f088cc30373249deb40449a73fcc1fa4f1e3d7a8a2ee4e5` |
 | `readme-hero.en.png` | 1672×941 | `4d6b0bc8c5dc4dfdf5bead260cc9652b7af90b1f055babcb1456c6118cc072f8` |
 | `readme-hero.zh-TW.png` | 1672×941 | `a4cc84d74133afa5443c71b28b0ccc4e014cabc802fb920f7f975f40ffd1a0eb` |
 | `readme-hero.zh-CN.png` | 1672×941 | `1136eb1b777917a04e8fd10a67f32f83805d98ca8d4098448083f1bc87cee590` |
@@ -102,7 +102,7 @@ The machine-readable CI copy for the six tracked core PNGs is [`image-2-assets.s
 
 ## Source HTML masters and reproduction commands
 
-All 4 builder HTML + inline SVG source masters live under [`masters/`](masters/) (`harness-architecture*`, `hitl-state-machine*`). The 6 Nano Banana Hero & Social assets and 5 Playwright `@2x` QHD `pipeline-overview*` assets were validated directly via `read_file` and GPT-6.3-Astra multimodal critique.
+All 4 builder HTML + inline SVG source masters live under [`masters/`](masters/) (`harness-architecture*`, `hitl-state-machine*`). The 5 Nano Banana Hero assets (`readme-hero.*.png`), 5 Playwright `@2x` QHD `pipeline-overview*` assets, and classic 2-column `social-preview.png` were validated directly via `read_file` and GPT-6.3-Astra multimodal critique.
 
 To validate, export standalone SVGs, and rasterize PNGs from these committed masters:
 
