@@ -1,15 +1,11 @@
-# Diagram generation record (`diagram-design` v2.6.259)
+# Diagram generation record (`image-generator` / Nano Banana + `diagram-design` v2.6.259)
 
-Checked on: **2026-12-14**
+Checked on: **2026-12-15**
 
-This record covers the six README flowcharts and four builder SVGs (plus
-`social-preview.png`) regenerated deterministically from HTML + inline SVG
-masters using `cathrynlavery/diagram-design` (`v2.6.259`,
-`scripts/self_check.py --offline`, `scripts/export_svg.py --system-fonts`,
-and `@2x` Playwright Chromium rasterization), superseding the historical
-2026-08-31 OpenAI Image 2.0 renders. It does not authorize unrelated API
-experiments, scholarly live dogfood, or writes to Zotero, Obsidian, or
-NotebookLM.
+This record covers:
+- **11 README & Social Preview PNGs** (`readme-hero.{en,zh-TW,zh-CN,ja,ko}.png` @ `1672×941`, `pipeline-overview{,.zh-TW,.zh-CN,.ja,.ko}.png` @ `@2x` QHD `2560×1440`, `social-preview.png` @ `1280×640`) in the authentic warm off-white (`#FAFBF9`), Deep Navy (`#0B2742`), Signature Teal (`#0F766E`) 2D monoline style with `github.com/WenyuChiou/ai-research-skills` stamps and audited via GPT-6.3-Astra multimodal verification. `pipeline-overview*` is rendered via Playwright Chromium at `device_scale_factor=2` (`2560×1440`) combining `4×` SDF-smoothed authentic Teal monoline illustrations with `@2x` vector typography, a unified Stages `1–8` + fused Cross-Stage Backbone frame, single central `↑↓` connector, and `MCP Protocol Bridge ⇄ Zotero | Obsidian · NotebookLM` layer.
+- **9 Official Full-Color Vector SVG Logo Badges** under `docs/img/logos/` (`claude-code`, `codex`, `gemini`, `antigravity`, `cursor`, `zotero`, `obsidian`, `notebooklm`, `mit-license`).
+- **4 Builder Architecture & HITL PNGs + SVGs** (`harness-architecture*`, `hitl-state-machine*`) generated deterministically from HTML + inline SVG masters using `cathrynlavery/diagram-design` (`v2.6.259`, `scripts/self_check.py --offline`, `scripts/export_svg.py --system-fonts`).
 
 ## Visual system
 
@@ -86,29 +82,32 @@ is not acceptance evidence.
 
 | Asset | Dimensions | SHA-256 |
 |---|---:|---|
-| `pipeline-overview.png` | 2160×2772 | `5e0be3951db99b614d0478aea274b05178dbf05accbca75f647606081c99f978` |
-| `pipeline-overview.zh-TW.png` | 2160×2772 | `812af9631f554311a58b90b4975617b382f0f93b41c1d5dd7c633388805fcd8e` |
+| `pipeline-overview.png` | 2560×1440 | `f7932aefe838bf0450081fdd7c0f19ef936ae92be9dc4fae928ef5917cd899f1` |
+| `pipeline-overview.zh-TW.png` | 2560×1440 | `bb4a7d7ff7598690493098c7c3821d5a0ada64e43801199381fa9c348611162c` |
 | `harness-architecture.png` | 1840×2120 | `8324c2cd48d86edb0acd0ca53c3bb78dcc22d0e638a315d131b10a21859e02d0` |
 | `harness-architecture.zh-TW.png` | 1840×2120 | `be448bcffcdc9bd72701d31aca0c0aaa7db9114183980fa054cb69d29c01cb85` |
 | `hitl-state-machine.png` | 2560×1720 | `1034bb4a670357808cac677378bcb0ebb27af2a9a3427b5c6ad75e5ec25d8f24` |
 | `hitl-state-machine.zh-TW.png` | 2560×1720 | `ee9075da7f5b39c79ab1531120603fc9ccc42ba10fa61c860e6b9a67316c5903` |
-| `social-preview.png` | 1280×640 | `b02f9b2f264f292215d2375073c47a35eefa6de93661b7205e4d7e03dffcbcb1` |
+| `social-preview.png` | 1280×640 | `97d8a7222ee68a697e3cce9f344f01ffbf4b92f473ea901203e270c63fb9bbd0` |
+| `readme-hero.en.png` | 1672×941 | `4d6b0bc8c5dc4dfdf5bead260cc9652b7af90b1f055babcb1456c6118cc072f8` |
+| `readme-hero.zh-TW.png` | 1672×941 | `a4cc84d74133afa5443c71b28b0ccc4e014cabc802fb920f7f975f40ffd1a0eb` |
+| `readme-hero.zh-CN.png` | 1672×941 | `1136eb1b777917a04e8fd10a67f32f83805d98ca8d4098448083f1bc87cee590` |
+| `readme-hero.ja.png` | 1672×941 | `884b9ec2ecedf53e997ccee4e325cbcb22009fff84fa711614645b216ab00ceb` |
+| `readme-hero.ko.png` | 1672×941 | `6a31b691a7cb5279bf8db43e2d92fbc5201c82c9e2fb3846dac4dd00884e8c8c` |
+| `pipeline-overview.zh-CN.png` | 2560×1440 | `02e9b16491c310790c845166c223cf962a82d21090edb25605d1cd49c5d6aae9` |
+| `pipeline-overview.ja.png` | 2560×1440 | `7253130899cee5f812767e9b60eabaf396e0f378edaaf61b8553e69cb23160c1` |
+| `pipeline-overview.ko.png` | 2560×1440 | `99a04e72932e7a983f767d4c21d4215e62b304b2b5425c03df6b4f2345a49a3e` |
 
-The machine-readable copy is [`image-2-assets.sha256`](image-2-assets.sha256).
+The machine-readable CI copy for the six tracked core PNGs is [`image-2-assets.sha256`](image-2-assets.sha256).
 
 ## Source HTML masters and reproduction commands
 
-All seven offline HTML + inline SVG source masters live under [`masters/`](masters/):
-
-- `docs/img/masters/pipeline-overview.html`, `docs/img/masters/pipeline-overview.zh-TW.html`
-- `docs/img/masters/harness-architecture.html`, `docs/img/masters/harness-architecture.zh-TW.html`
-- `docs/img/masters/hitl-state-machine.html`, `docs/img/masters/hitl-state-machine.zh-TW.html`
-- `docs/img/masters/social-preview.html`
+All 4 builder HTML + inline SVG source masters live under [`masters/`](masters/) (`harness-architecture*`, `hitl-state-machine*`). The 6 Nano Banana Hero & Social assets and 5 Playwright `@2x` QHD `pipeline-overview*` assets were validated directly via `read_file` and GPT-6.3-Astra multimodal critique.
 
 To validate, export standalone SVGs, and rasterize PNGs from these committed masters:
 
 ```bash
-# 1. Verify all 7 offline HTML + inline SVG masters (requires cathrynlavery/diagram-design v2.6.259)
+# 1. Verify all 4 builder HTML + inline SVG masters (requires cathrynlavery/diagram-design v2.6.259)
 python ~/.agents/skills/diagram-design/scripts/self_check.py --offline docs/img/masters/*.html
 
 # 2. Export standalone builder SVGs
@@ -117,15 +116,15 @@ for stem in harness-architecture harness-architecture.zh-TW hitl-state-machine h
     "docs/img/masters/${stem}.html" "docs/img/${stem}.svg" --system-fonts
 done
 
-# 3. Rasterize the root <svg> of each master with Playwright Chromium
-#    (@2x device_scale_factor for the 6 README PNGs; @1x for 1280x640 social-preview.png)
+# 3. Rasterize the root <svg> of each builder master with Playwright Chromium
+#    (@2x device_scale_factor for the 4 builder PNGs)
 python -c "
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 masters = Path('docs/img/masters')
 with sync_playwright() as p:
     b = p.chromium.launch()
-    for name, scale in [('pipeline-overview',2),('pipeline-overview.zh-TW',2),('harness-architecture',2),('harness-architecture.zh-TW',2),('hitl-state-machine',2),('hitl-state-machine.zh-TW',2),('social-preview',1)]:
+    for name, scale in [('harness-architecture',2),('harness-architecture.zh-TW',2),('hitl-state-machine',2),('hitl-state-machine.zh-TW',2)]:
         page = b.new_page(viewport={'width':1440,'height':1800}, device_scale_factor=scale)
         page.goto((masters / f'{name}.html').resolve().as_uri(), wait_until='load')
         page.evaluate('document.fonts.ready')

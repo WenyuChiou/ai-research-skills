@@ -96,20 +96,23 @@ def test_round2_report_preserves_failure_evidence_and_measured_counts():
 
 def test_readme_first_screen_routes_why_what_and_how_in_both_locales():
     pairs = (
-        ROOT / "README.md",
-        ROOT / "README.zh-TW.md",
+        ("README.md", "docs/for-agent-harness-builders.md"),
+        ("README.zh-TW.md", "docs/for-agent-harness-builders.zh-TW.md"),
     )
     required = (
-        "Why", "What", "How", "pipeline-overview", "harness-architecture",
-        "hitl-state-machine", "17", "8", "Zotero", "Obsidian", "NotebookLM",
+        "readme-hero", "17", "Claude Code", "Codex", "Zotero", "Obsidian", "NotebookLM",
+        "research-hub setup",
         "claude plugin install research-workspace@ai-research-skills",
     )
-    for path in pairs:
-        text = path.read_text(encoding="utf-8")
-        first_screen = text[:7000]
+    for readme_rel, builder_rel in pairs:
+        text = (ROOT / readme_rel).read_text(encoding="utf-8")
+        first_screen = text[:3500]
         for term in required:
-            assert term in first_screen, f"{path.name}: first-screen route missing {term}"
-        assert first_screen.index("pipeline-overview") < first_screen.index("## Contents") if path.name == "README.md" else first_screen.index("pipeline-overview") < first_screen.index("## 目錄")
+            assert term in first_screen, f"{readme_rel}: first-screen route missing {term}"
+        assert "pipeline-overview" in text and builder_rel in text
+        builder_text = (ROOT / builder_rel).read_text(encoding="utf-8")
+        assert "harness-architecture" in builder_text
+        assert "hitl-state-machine" in builder_text
 
 
 def test_builder_docs_resolve_relative_markdown_links():

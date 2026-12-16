@@ -1,7 +1,7 @@
 # 完整研究 pipeline
 
 研究專案的 8 個階段，配上每個階段適用的 skill。這是完整版 reference——
-大部分使用者用 [README 的「找到你的起點」](../README.zh-TW.md#找到你的起點)
+大部分使用者用 [README 的核心研究與寫作表格](../README.zh-TW.md#核心研究與寫作11-顆)
 就夠了，不必讀這段。
 
 English: [pipeline.md](pipeline.md)

@@ -99,8 +99,8 @@ def test_setup_guides_offer_native_route_before_optional_installation(
 
 
 @pytest.mark.parametrize("document,target,heading", [
-    ("setup-guide.md", "../README.md#7-compatibility", "## 7. Compatibility"),
-    ("setup-guide.zh-TW.md", "../README.zh-TW.md#7-相容性-compatibility", "## 7. 相容性 (Compatibility)"),
+    ("setup-guide.md", "runtime-contract.md#host-compatibility", "## Host Compatibility"),
+    ("setup-guide.zh-TW.md", "runtime-contract.zh-TW.md#host-相容性", "## Host 相容性"),
 ])
 def test_setup_cross_host_help_links_to_current_compatibility_section(document, target, heading):
     text = (ROOT / "docs" / document).read_text(encoding="utf-8")

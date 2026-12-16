@@ -59,33 +59,61 @@ def test_readme_mentions_core_tool_combinations():
 
 
 def test_readme_has_persona_starting_points():
-    """The persona table is the README's primary entry point. After the UX
-    trim it has 3 goal-based rows + a librarian/RA/advisor callout."""
+    """The core task table, 1-click deploy scripts, and companion ecosystem
+    serve as the primary user-first entry points across core AI platforms."""
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    for persona_phrase in [
-        "Find & compare literature",
-        "Write or revise a paper",
-        "Manage a research project",
-        "Helping others adopt AI for research",
+    for required_phrase in [
+        "Find & screen literature",
+        "Vet thesis / paper gaps",
+        "Design your study",
+        "Draft, polish & rebut",
+        "research-talk-coach",
+        "technical-visual-explainer",
+        "Cursor",
+        "deploy.sh",
+        "deploy.ps1",
     ]:
-        assert persona_phrase in readme, f"persona row missing: {persona_phrase}"
+        assert required_phrase in readme, f"README missing phrase: {required_phrase}"
 
 
 def test_zh_readme_mirrors_persona_table():
-    """The zh-TW README must mirror the 3 goal-based persona rows + librarian callout."""
+    """The zh-TW README must mirror the user-first task & companion skill tables."""
     zh = (ROOT / "README.zh-TW.md").read_text(encoding="utf-8")
     for phrase in [
-        "找到你的起點",
-        "找文獻、比較文獻",
-        "寫論文 / 改稿",
-        "管理研究專案",
-        "協助別人用 AI 做研究",
-        # Pipeline + cross-cutting tools moved to docs/pipeline.zh-TW.md
-        # to keep the README focused on install + how-to-use; the
-        # README must still link out to the moved doc.
+        "檢索與分流文獻",
+        "評估題目與研究缺口",
+        "實驗與方法設計對話",
+        "撰寫、去 AI 味與回覆審稿",
+        "research-talk-coach",
+        "technical-visual-explainer",
         "docs/pipeline.zh-TW.md",
+        "deploy.sh",
+        "deploy.ps1",
     ]:
         assert phrase in zh, f"zh-TW phrase missing: {phrase}"
+
+
+def test_multilingual_readmes_have_language_switcher_and_skill_tables():
+    """All 5 language READMEs (en, zh-TW, zh-CN, ja, ko) must cross-link,
+    avoid personal-agent prose clutter, cover all 5 core AI hosts, list all
+    17 core + companion skills, and resolve every local link/image."""
+    data = yaml.safe_load((ROOT / "catalog" / "skills.yml").read_text(encoding="utf-8"))
+    core_skills = [s["name"] for f in data["families"] for s in f["skills"]]
+    locales = ["README.md", "README.zh-TW.md", "README.zh-CN.md", "README.ja.md", "README.ko.md"]
+    for fname in locales:
+        text = (ROOT / fname).read_text(encoding="utf-8")
+        for target in locales:
+            assert f"({target})" in text, f"{fname} missing language link to {target}"
+        for host in ("Claude Code", "Codex", "Gemini", "Antigravity", "Cursor"):
+            assert host in text, f"{fname} missing core AI host {host}"
+        for removed in ("Muse", "OpenClaw"):
+            assert removed not in text, f"{fname} should not contain personal-agent prose {removed}"
+        for skill_name in [*core_skills, "research-talk-coach", "technical-visual-explainer"]:
+            assert skill_name in text, f"{fname} missing skill {skill_name}"
+        for rel_target in re.findall(r"\[[^]]*\]\(([^)#]+)(?:#[^)]*)?\)", text):
+            if rel_target.startswith(("https://", "http://", "mailto:")):
+                continue
+            assert (ROOT / rel_target).exists(), f"{fname} has broken local link {rel_target}"
 
 
 def test_researcher_workflow_checklist_lists_core_research_combinations():
