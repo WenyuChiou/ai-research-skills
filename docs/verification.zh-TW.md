@@ -4,12 +4,12 @@
 > catalog、marketplace、install 或 routing surface。下方 Gemini 指令只保留為歷史
 > 證據。目前 machine-readable 狀態是 catalog v4 與選配 `agent-collab-harness`。
 
-**目前 catalog 同步：** 2026-12-17，對應 catalog 1.9.6 文件。
+**目前 catalog 同步：** 2026-12-17，對應 catalog 1.9.7 文件。
 機器可讀狀態以 [`catalog/skills.yml`](../catalog/skills.yml) 為準：
 5 個 plugin、18 個 active skills；`research-workspace` 有 13 個 skills，
 包含 `research-workflow-orchestrator` 與 `research-analysis-verifier`；16 個 skill 是 T1，
 `research-workflow-orchestrator` 與 `antigravity-delegate` 是 T2。這次 2026-12-17 文件同步納入
-`research-analysis-verifier`（`v1.12.6` / `0.5.60`）上游驗證紀錄，未重跑無關的 live external-service tests。
+`academic-writing-skills`（`2.2.0`）與 `research-analysis-verifier`（`v1.12.6` / `0.5.60`）上游發佈紀錄，未重跑無關的 live external-service tests。
 
 下方保留 point-in-time 歷史稽核證據，包含 2026-05-09 archived
 `gemini-delegate` checks。
@@ -21,6 +21,11 @@
 完整逐項命令、預期、實際輸出與證據路徑見英文版 [verification.md](verification.md)。本檔提供中文使用者的快速摘要與本次 pass 變更紀錄。
 
 [`catalog/skills.yml`](../catalog/skills.yml) 的 `verified_on` 欄位是機器可讀的真實來源。
+
+## 2026-12-17 — v1.9.7 Catalog 同步（`academic-writing-skills` `2.2.0`）（T1）
+
+- **`academic-writing-skills`（`2.2.0`，commit `3a6e40af`，PR #68）：** 新增純淨 MIT 版 `publication_clean.mplstyle` 與 `publication_figure_template.py`（三語鏡像並納入 `adapter.json` 186 檔與全部 7 個 flat host shims）、於 `audit_figure_style.py` 增設 `FIG008`（`< 11 pt` 微小文字）與 `FIG009`（`.bar_label()` 雜訊）AST 檢查、新增確定性產生器 `scripts/generate_example_figures.py` 並重繪 18 張 Before/After 量化範例圖；上游通過 `42/42` 迴歸測試、`575` 項本地端 pytest 及 Ubuntu CI 中英實測渲染。
+- **Manifest observation 同步：** 在 `test-corpus/integration/manifest-observations.json`、`tests/test_academic_manifest_observation.py` 與 `.claude-plugin/marketplace.json` 同步 `academic-writing-skills`（`2.2.0`，commit `3a6e40af`）。
 
 ## 2026-12-17 — v1.9.6 Catalog 同步與腳本 `-c` 參數／Windows 混合分隔結尾反斜線 `--write-report` 防護驗證（T1）
 

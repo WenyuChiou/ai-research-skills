@@ -31,13 +31,13 @@
       "repo_url": "https://github.com/WenyuChiou/academic-writing-skills",
       "plugin": {
         "name": "academic-writing-skills",
-        "version": "2.1.2"
+        "version": "2.2.0"
       },
       "ref": "main",
-      "commit": "95f3295a206d5cff797005ba5fcd1efba056a0d3",
-      "tree": "1d9af8ea2b8117c6d4b3f167035eba6ca9667355",
-      "manifest_blob": "c42c0c88ac88558a8467e53e702a9f032f2f1d83",
-      "manifest_text": "{\n  \"name\": \"academic-writing-skills\",\n  \"description\": \"Frame research arguments, plan and revise connected paragraphs, and review academic evidence. Progressive section and domain guides cover abstracts, supplements, references and reviewer responses, with checks scoped to a passage, section or revision package.\",\n  \"version\": \"2.1.2\",\n  \"author\": {\n    \"name\": \"Wenyu Chiou\"\n  },\n  \"homepage\": \"https://github.com/WenyuChiou/academic-writing-skills\",\n  \"repository\": \"https://github.com/WenyuChiou/academic-writing-skills\",\n  \"license\": \"MIT\",\n  \"keywords\": [\n    \"academic-writing\",\n    \"manuscript\",\n    \"psychometrics\",\n    \"research\",\n    \"sem\",\n    \"llm\",\n    \"water-resources\",\n    \"writing\",\n    \"peer-review\"\n  ]\n}\n",
+      "commit": "3a6e40afc364b70cb28559c31036253b6ae856f1",
+      "tree": "a066bb5b8b2e4e05547daed0951406ce025923cb",
+      "manifest_blob": "5641806fa266ad2f12ffeb09cef87f40948e43e8",
+      "manifest_text": "{\n  \"name\": \"academic-writing-skills\",\n  \"description\": \"Frame research arguments, plan and revise connected paragraphs, and review academic evidence. Progressive section and domain guides cover abstracts, supplements, references and reviewer responses, with checks scoped to a passage, section or revision package.\",\n  \"version\": \"2.2.0\",\n  \"author\": {\n    \"name\": \"Wenyu Chiou\"\n  },\n  \"homepage\": \"https://github.com/WenyuChiou/academic-writing-skills\",\n  \"repository\": \"https://github.com/WenyuChiou/academic-writing-skills\",\n  \"license\": \"MIT\",\n  \"keywords\": [\n    \"academic-writing\",\n    \"manuscript\",\n    \"psychometrics\",\n    \"research\",\n    \"sem\",\n    \"llm\",\n    \"water-resources\",\n    \"writing\",\n    \"peer-review\"\n  ]\n}\n",
       "scope": "manifest-only; not accepted-source or published-release verification"
     },
     {

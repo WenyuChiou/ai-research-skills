@@ -752,6 +752,15 @@ families:
           single-token capture so supplement ranges no longer pull main figures, and keeps
           target `.paper/` priority ranking with reserved quotas and adaptive trim. Historical
           accepted baseline `1.3.24` and `verified_on` remain unchanged.
+          2026-12-17 sync note (`2.2.0`, commit `3a6e40af`, PR #68): adds clean-room MIT
+          `publication_clean.mplstyle` and `publication_figure_template.py` (mirrored across
+          EN/zh-TW/zh-CN) with Open L-axes, outward ticks, >= 13 pt typography, CI bands,
+          and white-haloed markers; adds AST `FIG008` (< 11 pt micro-text) and `FIG009`
+          (`.bar_label()` clutter) checks in `audit_figure_style.py`; and regenerates all
+          18 quantitative Before/After examples across EN/zh-TW/zh-CN (`42/42` regression
+          checks, `575` local tests, Ubuntu CI live CJK rendering, `adapter_version: 1.0.0`,
+          `verified_files: 186`). Historical accepted baseline `1.3.24` and `verified_on`
+          remain unchanged.
         lifecycle_status: active
         workflow_stages: [write, release]
         runtime_mode: instructions

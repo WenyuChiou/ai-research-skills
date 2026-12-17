@@ -5,13 +5,13 @@
 > Gemini commands below are preserved historical evidence only. Current machine
 > status is catalog v4 plus the optional `agent-collab-harness` extension.
 
-**Current catalog sync:** 2026-12-17 for catalog 1.9.6 docs.
+**Current catalog sync:** 2026-12-17 for catalog 1.9.7 docs.
 Current machine-readable status lives in
 [`catalog/skills.yml`](../catalog/skills.yml): 18 active skills across
 5 plugins; `research-workspace` contains 13 skills including
 `research-workflow-orchestrator` and `research-analysis-verifier`; 16 skills are T1 and
 `research-workflow-orchestrator` plus `antigravity-delegate` are T2. This 2026-12-17 doc sync
-incorporates upstream verification for `research-analysis-verifier` (`v1.12.6` / `0.5.60`) without re-running unrelated live external-service tests.
+incorporates upstream releases for `academic-writing-skills` (`2.2.0`) and `research-analysis-verifier` (`v1.12.6` / `0.5.60`) without re-running unrelated live external-service tests.
 
 Historical audit sections below preserve point-in-time evidence, including
 the 2026-05-09 archived `gemini-delegate` checks.
@@ -22,6 +22,11 @@ the 2026-05-09 archived `gemini-delegate` checks.
 **Tester:** Claude (Opus 4.7) against the user's real workspace (1100+
 papers in `knowledge-base`, active Zotero library, live NotebookLM
 session).
+
+## 2026-12-17 — v1.9.7 Catalog Sync (`academic-writing-skills` `2.2.0`) (T1)
+
+- **`academic-writing-skills` (`2.2.0`, commit `3a6e40af`, PR #68):** Added clean-room MIT `publication_clean.mplstyle` and `publication_figure_template.py` (mirrored across `en`, `zh-tw`, `zh-cn` and bundled in `adapter.json` `186` files plus all 7 flat host shims), AST checks `FIG008` (`< 11 pt` micro-text) and `FIG009` (`.bar_label()` clutter) in `audit_figure_style.py`, deterministic `scripts/generate_example_figures.py`, and re-rendered 18 quantitative Before/After examples. Verified upstream via `42/42` regression tests, `575` local pytest cases, and Ubuntu CI live CJK rendering.
+- **Manifest observation sync:** Synchronized `academic-writing-skills` (`2.2.0`, commit `3a6e40af`) in `test-corpus/integration/manifest-observations.json`, `tests/test_academic_manifest_observation.py`, and `.claude-plugin/marketplace.json`.
 
 ## 2026-12-17 — v1.9.6 Catalog Sync & Script `-c` Flag / Mixed-Separator Windows Trailing Backslash `--write-report` Verification (T1)
 
