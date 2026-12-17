@@ -15,6 +15,12 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.9.9] - 2026-12-17
+
+### Changed
+
+- Synchronized `.claude-plugin/marketplace.json` (`1.9.9`), `catalog/skills.yml` (`research-hub-pipeline>=1.12.8` on PyPI), `test-corpus/integration/manifest-observations.json`, docs, and contract tests for `research-workspace` `0.5.62` (commit `6da163f3`, PR #360), closing all five verifier boundary cases from `v1.12.7` (repeated `Rscript -e`, `format_spec` + bounded scalar/loop AST resolution with overflow/mutation guards, `-uc'...'`/`-lc'...'` attached combined short flags, wrapper `--` child-interpreter reset, and unquoted multi-token `cmd /c` / `powershell -Command` tails).
+
 ## [1.9.8] - 2026-12-17
 
 ### Changed
@@ -2589,7 +2595,8 @@ Pinning `marketplace.json` plugin `ref` to `v0.1.0` is deferred — see
   matching, default-branch ↔ marketplace `ref` matching.
 - `LICENSE` — MIT.
 
-[Unreleased]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.9.8...HEAD
+[Unreleased]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.9.9...HEAD
+[1.9.9]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.9.8...v1.9.9
 [1.9.8]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.9.7...v1.9.8
 [1.9.7]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.9.6...v1.9.7
 [1.9.6]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.9.5...v1.9.6

@@ -5,13 +5,13 @@
 > Gemini commands below are preserved historical evidence only. Current machine
 > status is catalog v4 plus the optional `agent-collab-harness` extension.
 
-**Current catalog sync:** 2026-12-17 for catalog 1.9.8 docs.
+**Current catalog sync:** 2026-12-17 for catalog 1.9.9 docs.
 Current machine-readable status lives in
 [`catalog/skills.yml`](../catalog/skills.yml): 18 active skills across
 5 plugins; `research-workspace` contains 13 skills including
 `research-workflow-orchestrator` and `research-analysis-verifier`; 16 skills are T1 and
 `research-workflow-orchestrator` plus `antigravity-delegate` are T2. This 2026-12-17 doc sync
-incorporates upstream releases for `academic-writing-skills` (`2.2.0`) and `research-analysis-verifier` (`v1.12.7` / `0.5.61`) without re-running unrelated live external-service tests.
+incorporates upstream releases for `academic-writing-skills` (`2.2.0`) and `research-analysis-verifier` (`v1.12.8` / `0.5.62`) without re-running unrelated live external-service tests.
 
 Historical audit sections below preserve point-in-time evidence, including
 the 2026-05-09 archived `gemini-delegate` checks.
@@ -22,6 +22,11 @@ the 2026-05-09 archived `gemini-delegate` checks.
 **Tester:** Claude (Opus 4.7) against the user's real workspace (1100+
 papers in `knowledge-base`, active Zotero library, live NotebookLM
 session).
+
+## 2026-12-17 — v1.9.9 Catalog Sync & Verifier Boundary P1-05..P1-09 Closure Verification (T1)
+
+- **`research-analysis-verifier` (`research-hub` `v1.12.8` / plugin `0.5.62`, commit `6da163f3`, PR #360, PyPI `research-hub-pipeline==1.12.8`; building on `v1.12.7` / PR #359..`v1.12.0` / PR #352):** Closed all five boundary cases from `v1.12.7`: kept `_SubcmdTracker` in `rscript` mode across repeated `-e`/`--expr` flags until `--args`/positional/`--`, added AST `format_spec` + scalar binding + bounded static `for` unrolling with `OverflowError`/`ValueError`/`ZeroDivisionError` and mutation purge guards (Python 3.10+ AST safe), generalized attached combined short flags (`-uc'...'`/`-lc'...'`), reset wrapper `--` (`uv run --`, `env --`, `timeout 5 --`) to `init` for child interpreters while preserving post-interpreter `--` as `user_args`, and handled unquoted multi-token `cmd /c` / `powershell -Command` tails recursively; passed full Python 3.10–3.14 CI (`159` targeted verifier cases) and isolated PyPI User E2E `PASS`.
+- **Manifest observation sync:** Synchronized `research-hub` (`0.5.62`, commit `6da163f3`) in `test-corpus/integration/manifest-observations.json` and `.claude-plugin/marketplace.json`.
 
 ## 2026-12-17 — v1.9.8 Catalog Sync & Static Python `-c` Inline Artifact / P2 Decoy `--write-report` Verification (T1)
 
