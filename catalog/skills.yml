@@ -30,7 +30,7 @@ families:
     install:
       summary: Install all packaged research-hub skills through the research-hub CLI; `setup` is the recommended onboarding (init + install + persona + optional NotebookLM login in one command), and `open` (in `research-hub-pipeline>=1.3.0` or source install; check `research-hub open --help` first) launches the local SQLite visual workstation.
       commands:
-        - pip install -U "research-hub-pipeline>=1.12.4"
+        - pip install -U "research-hub-pipeline>=1.12.5"
         - research-hub setup --persona researcher  # or: analyst | humanities | internal
       optional_commands:
         - pip install "research-hub-pipeline[playwright]"
@@ -114,14 +114,16 @@ families:
           `research-hub-mcp --root <path>`, and fast-path CLI commands
           (`research-hub project bootstrap`, `research-hub source curate-batch`,
           `research-hub source screen-batch`).
-          Sync note (`research-hub` `v1.12.4` / `0.5.58`, 2026-12-16): PyPI
-          `research-hub-pipeline==1.12.4` at `master` commit `8acb991d`
-          seals whole-argument Windows/POSIX quoting (`"--config=configs/my cfg.yml"`,
-          `'--config=configs/single quoted.yml'`, `subprocess.list2cmdline(...)`),
-          standalone `list[str]` `--flag=value` argv items, and `=` inside filenames
-          in `_extract_command_candidates()` (PR #356), building on `v1.12.3`
-          (`d2e25e9e`, PR #355), `v1.12.2` (`c12212ba`, PR #354), and
-          `v1.12.1` (`b494d187`, PR #353) `research-analysis-verifier` hardening.
+          Sync note (`research-hub` `v1.12.5` / `0.5.59`, 2026-12-16): PyPI
+          `research-hub-pipeline==1.12.5` at `master` commit `abc21ff3`
+          preserves structured `list[str]` / `argv` boundaries for flag values
+          with hyphens or semicolons (`--config=configs/run -v2.yml`,
+          `--config=configs/run;final.yml`) and adds dual Windows
+          `CommandLineToArgvW` + POSIX shell tokenization so unquoted Windows
+          filenames containing `&`, `;`, `'`, or trailing backslashes stay
+          protected on `--write-report` (PR #357), building on `v1.12.4`
+          (`8acb991d`, PR #356), `v1.12.3` (`d2e25e9e`, PR #355), `v1.12.2`
+          (`c12212ba`, PR #354), and `v1.12.1` (`b494d187`, PR #353).
         lifecycle_status: active
         workflow_stages: [discover, synthesize, cross-cutting]
         runtime_mode: hybrid
@@ -685,7 +687,7 @@ families:
         verification_status: pass
         verification_tier: T1
         verification_notes: |
-          2026-12-16 Stage 4-6 pass: `research-hub` `v1.12.4` / plugin `0.5.58` (commit `8acb991d`, PR #356, PyPI `research-hub-pipeline==1.12.4`; sealing whole-argument Windows/POSIX quoting, `subprocess.list2cmdline`, and `list[str]` `--flag=value` argv items on top of `v1.12.3` / PR #355, `v1.12.2` / PR #354, and `v1.12.1` / PR #353) verified via `pytest tests/test_analysis_verifier.py` and isolated PyPI User E2E `PASS` across `DATA`, `STATS`, `RUNS`, and `FIGURES` gates (`research-hub context check-analysis` / `research-hub-check-analysis`).
+          2026-12-16 Stage 4-6 pass: `research-hub` `v1.12.5` / plugin `0.5.59` (commit `abc21ff3`, PR #357, PyPI `research-hub-pipeline==1.12.5`; sealing structured `list[str]` argv boundaries and unquoted Windows metacharacter filenames on top of `v1.12.4` / PR #356, `v1.12.3` / PR #355, `v1.12.2` / PR #354, and `v1.12.1` / PR #353) verified via `pytest tests/test_analysis_verifier.py` and isolated PyPI User E2E `PASS` across `DATA`, `STATS`, `RUNS`, and `FIGURES` gates (`research-hub context check-analysis` / `research-hub-check-analysis`).
         lifecycle_status: active
         workflow_stages: [design, execute, synthesize]
         runtime_mode: hybrid

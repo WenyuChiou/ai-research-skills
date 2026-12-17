@@ -5,13 +5,13 @@
 > Gemini commands below are preserved historical evidence only. Current machine
 > status is catalog v4 plus the optional `agent-collab-harness` extension.
 
-**Current catalog sync:** 2026-12-16 for catalog 1.9.4 docs.
+**Current catalog sync:** 2026-12-16 for catalog 1.9.5 docs.
 Current machine-readable status lives in
 [`catalog/skills.yml`](../catalog/skills.yml): 18 active skills across
 5 plugins; `research-workspace` contains 13 skills including
 `research-workflow-orchestrator` and `research-analysis-verifier`; 16 skills are T1 and
 `research-workflow-orchestrator` plus `antigravity-delegate` are T2. This 2026-12-16 doc sync
-incorporates upstream verification for `research-analysis-verifier` (`v1.12.4` / `0.5.58`) without re-running unrelated live external-service tests.
+incorporates upstream verification for `research-analysis-verifier` (`v1.12.5` / `0.5.59`) without re-running unrelated live external-service tests.
 
 Historical audit sections below preserve point-in-time evidence, including
 the 2026-05-09 archived `gemini-delegate` checks.
@@ -22,6 +22,11 @@ the 2026-05-09 archived `gemini-delegate` checks.
 **Tester:** Claude (Opus 4.7) against the user's real workspace (1100+
 papers in `knowledge-base`, active Zotero library, live NotebookLM
 session).
+
+## 2026-12-16 — v1.9.5 Catalog Sync & Structured `list[str]` Argv / Windows Metacharacter Filename `--write-report` Verification (T1)
+
+- **`research-analysis-verifier` (`research-hub` `v1.12.5` / plugin `0.5.59`, commit `abc21ff3`, PR #357, PyPI `research-hub-pipeline==1.12.5`; building on `v1.12.4` / PR #356, `v1.12.3` / PR #355, `v1.12.2` / PR #354, `v1.12.1` / PR #353 & `v1.12.0` / PR #352):** Preserved structured `list[str]` / `argv` element boundaries in `_collect_protected_write_targets` (`_extract_structured_argv_candidates` and `_extract_single_argv_token`) for hyphenated/semicolon flag values (`--config=configs/run -v2.yml`, `--config=configs/run;final.yml`) and added dual Microsoft `CommandLineToArgvW` + POSIX shell passes (`_tokenize_windows_argv` + `_tokenize_posix_shell`) so unquoted Windows filenames with `&`, `;`, `'`, or trailing backslashes (`scripts/fit&eval.py`, `scripts/o'neill_fit.py`, `outputs\win_trail\`) stay protected on `--write-report` while leaving unrelated root decoys writable. Verified upstream via `pytest tests/test_analysis_verifier.py` and isolated PyPI User E2E `PASS`.
+- **Manifest observation sync:** Synchronized `research-hub` (`0.5.59`, commit `abc21ff3`) in `test-corpus/integration/manifest-observations.json` and `.claude-plugin/marketplace.json`.
 
 ## 2026-12-16 — v1.9.4 Catalog Sync & Whole-Argument Windows/POSIX Command Quoting `--write-report` Verification (T1)
 
