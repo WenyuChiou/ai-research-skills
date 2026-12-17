@@ -4,12 +4,12 @@
 > catalog、marketplace、install 或 routing surface。下方 Gemini 指令只保留為歷史
 > 證據。目前 machine-readable 狀態是 catalog v4 與選配 `agent-collab-harness`。
 
-**目前 catalog 同步：** 2026-12-16，對應 catalog 1.9.4 文件。
+**目前 catalog 同步：** 2026-12-16，對應 catalog 1.9.5 文件。
 機器可讀狀態以 [`catalog/skills.yml`](../catalog/skills.yml) 為準：
 5 個 plugin、18 個 active skills；`research-workspace` 有 13 個 skills，
 包含 `research-workflow-orchestrator` 與 `research-analysis-verifier`；16 個 skill 是 T1，
 `research-workflow-orchestrator` 與 `antigravity-delegate` 是 T2。這次 2026-12-16 文件同步納入
-`research-analysis-verifier`（`v1.12.4` / `0.5.58`）上游驗證紀錄，未重跑無關的 live external-service tests。
+`research-analysis-verifier`（`v1.12.5` / `0.5.59`）上游驗證紀錄，未重跑無關的 live external-service tests。
 
 下方保留 point-in-time 歷史稽核證據，包含 2026-05-09 archived
 `gemini-delegate` checks。
@@ -21,6 +21,11 @@
 完整逐項命令、預期、實際輸出與證據路徑見英文版 [verification.md](verification.md)。本檔提供中文使用者的快速摘要與本次 pass 變更紀錄。
 
 [`catalog/skills.yml`](../catalog/skills.yml) 的 `verified_on` 欄位是機器可讀的真實來源。
+
+## 2026-12-16 — v1.9.5 Catalog 同步與結構化 `list[str]` argv／Windows 特殊字元檔名 `--write-report` 防護驗證（T1）
+
+- **`research-analysis-verifier`（`research-hub` `v1.12.5` / plugin `0.5.59`，commit `abc21ff3`，PR #357，PyPI `research-hub-pipeline==1.12.5`；承接 `v1.12.4` / PR #356、`v1.12.3` / PR #355、`v1.12.2` / PR #354、`v1.12.1` / PR #353 與 `v1.12.0` / PR #352）：** 於 `_collect_protected_write_targets` 保留結構化 `list[str]` / `argv` 元素邊界（`_extract_structured_argv_candidates` 與 `_extract_single_argv_token`），完整保護含連字號或分號之旗標值（`--config=configs/run -v2.yml`、`--config=configs/run;final.yml`），並於 `_extract_command_candidates` 導入 Microsoft `CommandLineToArgvW` + POSIX shell 雙路解析（`_tokenize_windows_argv` + `_tokenize_posix_shell`），確保未加引號之 `&`、`;`、`'` 或結尾反斜線 Windows 路徑（`scripts/fit&eval.py`、`scripts/o'neill_fit.py`、`outputs\win_trail\`）受 `--write-report` 保護，且不誤擋根目錄無關誘餌檔案；上游通過 `pytest tests/test_analysis_verifier.py` 與 PyPI 隔離環境使用者 E2E `PASS`。
+- **Manifest observation 同步：** 更新 `research-hub`（`0.5.59`，commit `abc21ff3`）於 `test-corpus/integration/manifest-observations.json` 與 `.claude-plugin/marketplace.json`。
 
 ## 2026-12-16 — v1.9.4 Catalog 同步與整段 Windows/POSIX 命令引號 `--write-report` 防護驗證（T1）
 
