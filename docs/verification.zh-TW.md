@@ -4,12 +4,12 @@
 > catalog、marketplace、install 或 routing surface。下方 Gemini 指令只保留為歷史
 > 證據。目前 machine-readable 狀態是 catalog v4 與選配 `agent-collab-harness`。
 
-**目前 catalog 同步：** 2026-12-17，對應 catalog 1.9.8 文件。
+**目前 catalog 同步：** 2026-12-17，對應 catalog 1.9.9 文件。
 機器可讀狀態以 [`catalog/skills.yml`](../catalog/skills.yml) 為準：
 5 個 plugin、18 個 active skills；`research-workspace` 有 13 個 skills，
 包含 `research-workflow-orchestrator` 與 `research-analysis-verifier`；16 個 skill 是 T1，
 `research-workflow-orchestrator` 與 `antigravity-delegate` 是 T2。這次 2026-12-17 文件同步納入
-`academic-writing-skills`（`2.2.0`）與 `research-analysis-verifier`（`v1.12.7` / `0.5.61`）上游發佈紀錄，未重跑無關的 live external-service tests。
+`academic-writing-skills`（`2.2.0`）與 `research-analysis-verifier`（`v1.12.8` / `0.5.62`）上游發佈紀錄，未重跑無關的 live external-service tests。
 
 下方保留 point-in-time 歷史稽核證據，包含 2026-05-09 archived
 `gemini-delegate` checks。
@@ -21,6 +21,11 @@
 完整逐項命令、預期、實際輸出與證據路徑見英文版 [verification.md](verification.md)。本檔提供中文使用者的快速摘要與本次 pass 變更紀錄。
 
 [`catalog/skills.yml`](../catalog/skills.yml) 的 `verified_on` 欄位是機器可讀的真實來源。
+
+## 2026-12-17 — v1.9.9 Catalog 同步與邊界案例 P1-05..P1-09 結案驗證（T1）
+
+- **`research-analysis-verifier`（`research-hub` `v1.12.8` / plugin `0.5.62`，commit `6da163f3`，PR #360，PyPI `research-hub-pipeline==1.12.8`；承接 `v1.12.7` / PR #359..`v1.12.0` / PR #352）：** 關閉 `v1.12.7` 所列 5 項邊界缺口：於多個 `Rscript -e`/`--expr` 間保留 `rscript` 模式至 `--args`/腳本/`--` 為止；於 AST 靜態解析支援 f-string `format_spec`、純量指派與有限小迴圈展開，並補齊 `OverflowError`/`ValueError`/`ZeroDivisionError` 與突變清除防護（相容 Python 3.10+ AST）；支援組合短旗標單引號（`-uc'...'`/`-lc'...'`）；將 wrapper `--`（`uv run --`、`env --`、`timeout 5 --`）重設為 `init` 以續析子直譯器，同時保留腳本後 `--` 為 `user_args`；遞迴解析未加引號之 `cmd /c` / `powershell -Command` 多 token 指令尾。通過 Python 3.10–3.14 完整 CI 與 PyPI 隔離環境使用者 E2E `PASS`。
+- **Manifest observation 同步：** 更新 `research-hub`（`0.5.62`，commit `6da163f3`）於 `test-corpus/integration/manifest-observations.json` 與 `.claude-plugin/marketplace.json`。
 
 ## 2026-12-17 — v1.9.8 Catalog 同步與靜態 Python `-c` 內嵌產物／P2 誘餌 `--write-report` 防護驗證（T1）
 
