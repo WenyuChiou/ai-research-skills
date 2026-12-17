@@ -4,12 +4,12 @@
 > catalog、marketplace、install 或 routing surface。下方 Gemini 指令只保留為歷史
 > 證據。目前 machine-readable 狀態是 catalog v4 與選配 `agent-collab-harness`。
 
-**目前 catalog 同步：** 2026-12-16，對應 catalog 1.9.5 文件。
+**目前 catalog 同步：** 2026-12-17，對應 catalog 1.9.6 文件。
 機器可讀狀態以 [`catalog/skills.yml`](../catalog/skills.yml) 為準：
 5 個 plugin、18 個 active skills；`research-workspace` 有 13 個 skills，
 包含 `research-workflow-orchestrator` 與 `research-analysis-verifier`；16 個 skill 是 T1，
-`research-workflow-orchestrator` 與 `antigravity-delegate` 是 T2。這次 2026-12-16 文件同步納入
-`research-analysis-verifier`（`v1.12.5` / `0.5.59`）上游驗證紀錄，未重跑無關的 live external-service tests。
+`research-workflow-orchestrator` 與 `antigravity-delegate` 是 T2。這次 2026-12-17 文件同步納入
+`research-analysis-verifier`（`v1.12.6` / `0.5.60`）上游驗證紀錄，未重跑無關的 live external-service tests。
 
 下方保留 point-in-time 歷史稽核證據，包含 2026-05-09 archived
 `gemini-delegate` checks。
@@ -21,6 +21,11 @@
 完整逐項命令、預期、實際輸出與證據路徑見英文版 [verification.md](verification.md)。本檔提供中文使用者的快速摘要與本次 pass 變更紀錄。
 
 [`catalog/skills.yml`](../catalog/skills.yml) 的 `verified_on` 欄位是機器可讀的真實來源。
+
+## 2026-12-17 — v1.9.6 Catalog 同步與腳本 `-c` 參數／Windows 混合分隔結尾反斜線 `--write-report` 防護驗證（T1）
+
+- **`research-analysis-verifier`（`research-hub` `v1.12.6` / plugin `0.5.60`，commit `c4e1cdd4`，PR #358，PyPI `research-hub-pipeline==1.12.6`；承接 `v1.12.5` / PR #357、`v1.12.4` / PR #356、`v1.12.3` / PR #355、`v1.12.2` / PR #354、`v1.12.1` / PR #353 與 `v1.12.0` / PR #352）：** 以具狀態之命令位置分類器（`_SubcmdTracker`、`_classify_executable_token` 與 `_extract_single_argv_token` 路徑優先解析）取代無差別子命令旗標比對，讓使用者腳本 `-c`／`--command`／`--cmd` 參數（如 `python scripts/train.py -c "configs/my cfg.yml"`、`["python", "scripts/train.py", "-c", "configs/run -v2.yml"]`、`bash scripts/run.sh -c ...`）維持完整路徑而不誤拆為誘餌，同時保留真正巢狀子命令遞迴解析（`srun -u bash -ce`、`uv run --with pyyaml bash -lc`、`cmd /c`、`powershell -Command`）；並限定 Pass-1 POSIX 反斜線跳脫合併與單引號區間處理，確保混合分隔符之 Windows 結尾反斜線（`outputs/win_trail\`）接續旗標（`--config=configs/train.yml`）與含撇號 Windows 檔名均受 `--write-report` 保護；上游通過 `pytest tests/test_analysis_verifier.py` 與 PyPI 隔離環境使用者 E2E `PASS`。
+- **Manifest observation 同步：** 更新 `research-hub`（`0.5.60`，commit `c4e1cdd4`）於 `test-corpus/integration/manifest-observations.json` 與 `.claude-plugin/marketplace.json`。
 
 ## 2026-12-16 — v1.9.5 Catalog 同步與結構化 `list[str]` argv／Windows 特殊字元檔名 `--write-report` 防護驗證（T1）
 

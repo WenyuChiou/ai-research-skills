@@ -30,7 +30,7 @@ families:
     install:
       summary: Install all packaged research-hub skills through the research-hub CLI; `setup` is the recommended onboarding (init + install + persona + optional NotebookLM login in one command), and `open` (in `research-hub-pipeline>=1.3.0` or source install; check `research-hub open --help` first) launches the local SQLite visual workstation.
       commands:
-        - pip install -U "research-hub-pipeline>=1.12.5"
+        - pip install -U "research-hub-pipeline>=1.12.6"
         - research-hub setup --persona researcher  # or: analyst | humanities | internal
       optional_commands:
         - pip install "research-hub-pipeline[playwright]"
@@ -114,14 +114,17 @@ families:
           `research-hub-mcp --root <path>`, and fast-path CLI commands
           (`research-hub project bootstrap`, `research-hub source curate-batch`,
           `research-hub source screen-batch`).
-          Sync note (`research-hub` `v1.12.5` / `0.5.59`, 2026-12-16): PyPI
-          `research-hub-pipeline==1.12.5` at `master` commit `abc21ff3`
-          preserves structured `list[str]` / `argv` boundaries for flag values
-          with hyphens or semicolons (`--config=configs/run -v2.yml`,
-          `--config=configs/run;final.yml`) and adds dual Windows
-          `CommandLineToArgvW` + POSIX shell tokenization so unquoted Windows
-          filenames containing `&`, `;`, `'`, or trailing backslashes stay
-          protected on `--write-report` (PR #357), building on `v1.12.4`
+          Sync note (`research-hub` `v1.12.6` / `0.5.60`, 2026-12-17): PyPI
+          `research-hub-pipeline==1.12.6` at `master` commit `c4e1cdd4`
+          distinguishes user-script `-c`/`--command`/`--cmd` options from genuine
+          shell or interpreter subcommand invocations (`_SubcmdTracker`,
+          `_classify_executable_token`, and path-first token resolution) so
+          quoted or structured paths such as `python scripts/train.py -c
+          "configs/my cfg.yml"` stay protected without decoy splits, and guards
+          Pass-1 POSIX backslash merging and single-quote spans so mixed
+          Windows trailing backslashes (`outputs/win_trail\`) plus following
+          flags and apostrophe filenames stay protected on `--write-report`
+          (PR #358), building on `v1.12.5` (`abc21ff3`, PR #357), `v1.12.4`
           (`8acb991d`, PR #356), `v1.12.3` (`d2e25e9e`, PR #355), `v1.12.2`
           (`c12212ba`, PR #354), and `v1.12.1` (`b494d187`, PR #353).
         lifecycle_status: active
@@ -683,11 +686,11 @@ families:
         outputs:
           - 1-screen verdict across 4 deterministic gates (`DATA`, `STATS`, `RUNS`, `FIGURES`) with failing paths and one next action
           - Optional `.research/analysis_audit.json` report via `--write-report`
-        verified_on: "2026-12-16"
+        verified_on: "2026-12-17"
         verification_status: pass
         verification_tier: T1
         verification_notes: |
-          2026-12-16 Stage 4-6 pass: `research-hub` `v1.12.5` / plugin `0.5.59` (commit `abc21ff3`, PR #357, PyPI `research-hub-pipeline==1.12.5`; sealing structured `list[str]` argv boundaries and unquoted Windows metacharacter filenames on top of `v1.12.4` / PR #356, `v1.12.3` / PR #355, `v1.12.2` / PR #354, and `v1.12.1` / PR #353) verified via `pytest tests/test_analysis_verifier.py` and isolated PyPI User E2E `PASS` across `DATA`, `STATS`, `RUNS`, and `FIGURES` gates (`research-hub context check-analysis` / `research-hub-check-analysis`).
+          2026-12-17 Stage 4-6 pass: `research-hub` `v1.12.6` / plugin `0.5.60` (commit `c4e1cdd4`, PR #358, PyPI `research-hub-pipeline==1.12.6`; distinguishing user-script `-c`/`--command`/`--cmd` flags from shell subcommands and protecting mixed-separator Windows trailing backslashes + apostrophe spans on top of `v1.12.5` / PR #357, `v1.12.4` / PR #356, `v1.12.3` / PR #355, `v1.12.2` / PR #354, and `v1.12.1` / PR #353) verified via `pytest tests/test_analysis_verifier.py` and isolated PyPI User E2E `PASS` across `DATA`, `STATS`, `RUNS`, and `FIGURES` gates (`research-hub context check-analysis` / `research-hub-check-analysis`).
         lifecycle_status: active
         workflow_stages: [design, execute, synthesize]
         runtime_mode: hybrid
