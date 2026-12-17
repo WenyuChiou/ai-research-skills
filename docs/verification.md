@@ -5,13 +5,13 @@
 > Gemini commands below are preserved historical evidence only. Current machine
 > status is catalog v4 plus the optional `agent-collab-harness` extension.
 
-**Current catalog sync:** 2026-12-16 for catalog 1.9.5 docs.
+**Current catalog sync:** 2026-12-17 for catalog 1.9.6 docs.
 Current machine-readable status lives in
 [`catalog/skills.yml`](../catalog/skills.yml): 18 active skills across
 5 plugins; `research-workspace` contains 13 skills including
 `research-workflow-orchestrator` and `research-analysis-verifier`; 16 skills are T1 and
-`research-workflow-orchestrator` plus `antigravity-delegate` are T2. This 2026-12-16 doc sync
-incorporates upstream verification for `research-analysis-verifier` (`v1.12.5` / `0.5.59`) without re-running unrelated live external-service tests.
+`research-workflow-orchestrator` plus `antigravity-delegate` are T2. This 2026-12-17 doc sync
+incorporates upstream verification for `research-analysis-verifier` (`v1.12.6` / `0.5.60`) without re-running unrelated live external-service tests.
 
 Historical audit sections below preserve point-in-time evidence, including
 the 2026-05-09 archived `gemini-delegate` checks.
@@ -22,6 +22,11 @@ the 2026-05-09 archived `gemini-delegate` checks.
 **Tester:** Claude (Opus 4.7) against the user's real workspace (1100+
 papers in `knowledge-base`, active Zotero library, live NotebookLM
 session).
+
+## 2026-12-17 — v1.9.6 Catalog Sync & Script `-c` Flag / Mixed-Separator Windows Trailing Backslash `--write-report` Verification (T1)
+
+- **`research-analysis-verifier` (`research-hub` `v1.12.6` / plugin `0.5.60`, commit `c4e1cdd4`, PR #358, PyPI `research-hub-pipeline==1.12.6`; building on `v1.12.5` / PR #357, `v1.12.4` / PR #356, `v1.12.3` / PR #355, `v1.12.2` / PR #354, `v1.12.1` / PR #353 & `v1.12.0` / PR #352):** Replaced blanket subcommand-flag matching in `_collect_protected_write_targets` with stateful command-position classification (`_SubcmdTracker`, `_classify_executable_token`, and path-first token resolution in `_extract_single_argv_token`) so user-script `-c`/`--command`/`--cmd` arguments (`python scripts/train.py -c "configs/my cfg.yml"`, `["python", "scripts/train.py", "-c", "configs/run -v2.yml"]`, `bash scripts/run.sh -c ...`) stay intact without decoy splits while nested shell/interpreter invocations (`srun -u bash -ce`, `uv run --with pyyaml bash -lc`, `cmd /c`, `powershell -Command`) still recurse cleanly; restricted Pass-1 POSIX backslash escaping and single-quote span handling so mixed-separator Windows trailing backslashes (`outputs/win_trail\`) plus following flags (`--config=configs/train.yml`) and Windows apostrophe filenames stay protected on `--write-report`. Verified upstream via `pytest tests/test_analysis_verifier.py` and isolated PyPI User E2E `PASS`.
+- **Manifest observation sync:** Synchronized `research-hub` (`0.5.60`, commit `c4e1cdd4`) in `test-corpus/integration/manifest-observations.json` and `.claude-plugin/marketplace.json`.
 
 ## 2026-12-16 — v1.9.5 Catalog Sync & Structured `list[str]` Argv / Windows Metacharacter Filename `--write-report` Verification (T1)
 
