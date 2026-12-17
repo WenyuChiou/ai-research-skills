@@ -4,12 +4,12 @@
 > catalog、marketplace、install 或 routing surface。下方 Gemini 指令只保留為歷史
 > 證據。目前 machine-readable 狀態是 catalog v4 與選配 `agent-collab-harness`。
 
-**目前 catalog 同步：** 2026-12-17，對應 catalog 1.9.7 文件。
+**目前 catalog 同步：** 2026-12-17，對應 catalog 1.9.8 文件。
 機器可讀狀態以 [`catalog/skills.yml`](../catalog/skills.yml) 為準：
 5 個 plugin、18 個 active skills；`research-workspace` 有 13 個 skills，
 包含 `research-workflow-orchestrator` 與 `research-analysis-verifier`；16 個 skill 是 T1，
 `research-workflow-orchestrator` 與 `antigravity-delegate` 是 T2。這次 2026-12-17 文件同步納入
-`academic-writing-skills`（`2.2.0`）與 `research-analysis-verifier`（`v1.12.6` / `0.5.60`）上游發佈紀錄，未重跑無關的 live external-service tests。
+`academic-writing-skills`（`2.2.0`）與 `research-analysis-verifier`（`v1.12.7` / `0.5.61`）上游發佈紀錄，未重跑無關的 live external-service tests。
 
 下方保留 point-in-time 歷史稽核證據，包含 2026-05-09 archived
 `gemini-delegate` checks。
@@ -21,6 +21,11 @@
 完整逐項命令、預期、實際輸出與證據路徑見英文版 [verification.md](verification.md)。本檔提供中文使用者的快速摘要與本次 pass 變更紀錄。
 
 [`catalog/skills.yml`](../catalog/skills.yml) 的 `verified_on` 欄位是機器可讀的真實來源。
+
+## 2026-12-17 — v1.9.8 Catalog 同步與靜態 Python `-c` 內嵌產物／P2 誘餌 `--write-report` 防護驗證（T1）
+
+- **`research-analysis-verifier`（`research-hub` `v1.12.7` / plugin `0.5.61`，commit `39ac73cf`，PR #359，PyPI `research-hub-pipeline==1.12.7`；承接 `v1.12.6` / PR #358、`v1.12.5` / PR #357、`v1.12.4` / PR #356、`v1.12.3` / PR #355、`v1.12.2` / PR #354、`v1.12.1` / PR #353 與 `v1.12.0` / PR #352）：** 透過 `_SubcmdTracker.step_ex` 派送純靜態 AST Python `-c`（`_extract_python_inline_candidates` 含 `_resolve_ast_path_expr` 支援常數、區域指派、f-string、`Path /`、`os.path.join`、`Path(...).mkdir()`/`open()` 與 `subprocess.*`）及 `SyntaxError`／`Rscript -e` 字串回退擷取（`_extract_quoted_string_candidates`），保護 `results/` 之外既存與未來產物（如 `outputs/inline_out.csv`、`outputs/mk_dir/`、`outputs/noext`）且不沾附尾端逗號或 `_IO_MODE_STRINGS`（`w`、`r`、`c`）誤擋無關誘餌；於 `=` 連接之 `--command=`/`--cmd=` 套用 `allow_subcmd_flags` 保護未建立參數免遭誤拆，並防堵 Pass-1 未建立 POSIX `\` 跳脫空白路徑鏈誤擋根目錄誘餌（同時保留 Windows 結尾反斜線目錄與接續旗標保護），通過 Python 3.10–3.14 完整 CI 與 PyPI 隔離環境使用者 E2E `PASS`。
+- **Manifest observation 同步：** 更新 `research-hub`（`0.5.61`，commit `39ac73cf`）於 `test-corpus/integration/manifest-observations.json` 與 `.claude-plugin/marketplace.json`。
 
 ## 2026-12-17 — v1.9.7 Catalog 同步（`academic-writing-skills` `2.2.0`）（T1）
 

@@ -1,5 +1,5 @@
 version: 4
-updated: "2026-12-16"
+updated: "2026-12-17"
 catalog_name: ai-research-skills
 description: Curated AI skills for research workflows, literature management, academic writing, and multi-agent delegation.
 
@@ -30,7 +30,7 @@ families:
     install:
       summary: Install all packaged research-hub skills through the research-hub CLI; `setup` is the recommended onboarding (init + install + persona + optional NotebookLM login in one command), and `open` (in `research-hub-pipeline>=1.3.0` or source install; check `research-hub open --help` first) launches the local SQLite visual workstation.
       commands:
-        - pip install -U "research-hub-pipeline>=1.12.6"
+        - pip install -U "research-hub-pipeline>=1.12.7"
         - research-hub setup --persona researcher  # or: analyst | humanities | internal
       optional_commands:
         - pip install "research-hub-pipeline[playwright]"
@@ -114,19 +114,19 @@ families:
           `research-hub-mcp --root <path>`, and fast-path CLI commands
           (`research-hub project bootstrap`, `research-hub source curate-batch`,
           `research-hub source screen-batch`).
-          Sync note (`research-hub` `v1.12.6` / `0.5.60`, 2026-12-17): PyPI
-          `research-hub-pipeline==1.12.6` at `master` commit `c4e1cdd4`
-          distinguishes user-script `-c`/`--command`/`--cmd` options from genuine
-          shell or interpreter subcommand invocations (`_SubcmdTracker`,
-          `_classify_executable_token`, and path-first token resolution) so
-          quoted or structured paths such as `python scripts/train.py -c
-          "configs/my cfg.yml"` stay protected without decoy splits, and guards
-          Pass-1 POSIX backslash merging and single-quote spans so mixed
-          Windows trailing backslashes (`outputs/win_trail\`) plus following
-          flags and apostrophe filenames stay protected on `--write-report`
-          (PR #358), building on `v1.12.5` (`abc21ff3`, PR #357), `v1.12.4`
-          (`8acb991d`, PR #356), `v1.12.3` (`d2e25e9e`, PR #355), `v1.12.2`
-          (`c12212ba`, PR #354), and `v1.12.1` (`b494d187`, PR #353).
+          Sync note (`research-hub` `v1.12.7` / `0.5.61`, 2026-12-17): PyPI
+          `research-hub-pipeline==1.12.7` at `master` commit `39ac73cf` adds
+          pure static `ast`-based Python `-c` (`_extract_python_inline_candidates`)
+          and `Rscript -e` (`_extract_rscript_inline_candidates`) inline artifact
+          extraction so existing and future outputs outside `results/` stay
+          protected without trailing commas or `_IO_MODE_STRINGS` blocking root
+          decoys (`w`, `r`, `c`), enforces `allow_subcmd_flags` on `--command=` /
+          `--cmd=`, and guards uncreated Pass-1 POSIX `\`-escaped space chains so
+          decoys (`script.py`, `2.yml`) stay writable while preserving Windows
+          trailing-backslash dirs (PR #359), building on `v1.12.6` (`c4e1cdd4`,
+          PR #358), `v1.12.5` (`abc21ff3`, PR #357), `v1.12.4` (`8acb991d`,
+          PR #356), `v1.12.3` (`d2e25e9e`, PR #355), `v1.12.2` (`c12212ba`,
+          PR #354), and `v1.12.1` (`b494d187`, PR #353).
         lifecycle_status: active
         workflow_stages: [discover, synthesize, cross-cutting]
         runtime_mode: hybrid
@@ -690,7 +690,7 @@ families:
         verification_status: pass
         verification_tier: T1
         verification_notes: |
-          2026-12-17 Stage 4-6 pass: `research-hub` `v1.12.6` / plugin `0.5.60` (commit `c4e1cdd4`, PR #358, PyPI `research-hub-pipeline==1.12.6`; distinguishing user-script `-c`/`--command`/`--cmd` flags from shell subcommands and protecting mixed-separator Windows trailing backslashes + apostrophe spans on top of `v1.12.5` / PR #357, `v1.12.4` / PR #356, `v1.12.3` / PR #355, `v1.12.2` / PR #354, and `v1.12.1` / PR #353) verified via `pytest tests/test_analysis_verifier.py` and isolated PyPI User E2E `PASS` across `DATA`, `STATS`, `RUNS`, and `FIGURES` gates (`research-hub context check-analysis` / `research-hub-check-analysis`).
+          2026-12-17 Stage 4-6 pass: `research-hub` `v1.12.7` / plugin `0.5.61` (commit `39ac73cf`, PR #359, PyPI `research-hub-pipeline==1.12.7`; adding pure static `ast` Python `-c` / `Rscript -e` inline artifact extraction without executing payloads, attached `--command=`/`--cmd=` `allow_subcmd_flags` guard, and uncreated POSIX `\ `-escape chain guard on top of `v1.12.6` / PR #358, `v1.12.5` / PR #357, `v1.12.4` / PR #356, `v1.12.3` / PR #355, `v1.12.2` / PR #354, and `v1.12.1` / PR #353) verified via `pytest tests/test_analysis_verifier.py` across Python 3.10-3.14 and isolated PyPI User E2E `PASS` across `DATA`, `STATS`, `RUNS`, and `FIGURES` gates (`research-hub context check-analysis` / `research-hub-check-analysis`).
         lifecycle_status: active
         workflow_stages: [design, execute, synthesize]
         runtime_mode: hybrid
