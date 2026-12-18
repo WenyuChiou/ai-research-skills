@@ -30,7 +30,7 @@ families:
     install:
       summary: Install all packaged research-hub skills through the research-hub CLI; `setup` is the recommended onboarding (init + install + persona + optional NotebookLM login in one command), and `open` (in `research-hub-pipeline>=1.3.0` or source install; check `research-hub open --help` first) launches the local SQLite visual workstation.
       commands:
-        - pip install -U "research-hub-pipeline>=1.12.8"
+        - pip install -U "research-hub-pipeline>=1.12.9"
         - research-hub setup --persona researcher  # or: analyst | humanities | internal
       optional_commands:
         - pip install "research-hub-pipeline[playwright]"
@@ -114,17 +114,18 @@ families:
           `research-hub-mcp --root <path>`, and fast-path CLI commands
           (`research-hub project bootstrap`, `research-hub source curate-batch`,
           `research-hub source screen-batch`).
-          Sync note (`research-hub` `v1.12.8` / `0.5.62`, 2026-12-17): PyPI
-          `research-hub-pipeline==1.12.8` at `master` commit `6da163f3` closes
-          all five boundary verifier cases from `v1.12.7`: repeated `Rscript -e`
-          flags stay in interpreter mode, AST inline resolution evaluates
-          f-string `format_spec` / scalar bindings / small static `for` loops
-          with overflow/mutation guards, attached combined short flags
-          (`-uc'...'`, `-lc'...'`) open cleanly, wrapper `--` delimiters
-          (`uv run --`, `env --`, `timeout 5 --`) reset to `init` for child
-          interpreters while post-script `--` stays `user_args`, and unquoted
-          `cmd /c` / `powershell -Command` multi-token tails recurse cleanly
-          (PR #360), building on `v1.12.7` (`39ac73cf`, PR #359), `v1.12.6`
+          Sync note (`research-hub` `v1.12.9` / `0.5.63`, 2026-12-17): PyPI
+          `research-hub-pipeline==1.12.9` at `master` commit `93e7c9ec` strips
+          leading zeros before integer checks on format widths (`0*4400 + 2d`),
+          adds static boolean evaluation (`_resolve_ast_bool`), loop control-flow
+          handling (`break`/`continue`/`maybe_exit` with cross-iteration purge of
+          mutated variables and `Path` scalar separation), numeric `ast.Div` /
+          `/=` float division preserving `Path / str`, gates `user_args`/`--`
+          subcommand recursion on both positional and `=`-flag tokens plus
+          Pass-1 single-quote span skipping, and prevents premature prefix-dir
+          fragments on uncreated POSIX `\`-escaped chains while preserving
+          trailing-backslash directories (PR #361), building on `v1.12.8`
+          (`6da163f3`, PR #360), `v1.12.7` (`39ac73cf`, PR #359), `v1.12.6`
           (`c4e1cdd4`, PR #358), `v1.12.5` (`abc21ff3`, PR #357), `v1.12.4`
           (`8acb991d`, PR #356), `v1.12.3` (`d2e25e9e`, PR #355), `v1.12.2`
           (`c12212ba`, PR #354), and `v1.12.1` (`b494d187`, PR #353).
@@ -691,7 +692,7 @@ families:
         verification_status: pass
         verification_tier: T1
         verification_notes: |
-          2026-12-17 Stage 4-6 pass: `research-hub` `v1.12.8` / plugin `0.5.62` (commit `6da163f3`, PR #360, PyPI `research-hub-pipeline==1.12.8`; closing repeated `Rscript -e`, `format_spec` + bounded scalar/loop AST resolution with overflow/mutation guards, combined short flags `-uc'...'`/`-lc'...'`, wrapper `--` child-interpreter reset, and unquoted multi-token `cmd /c` / `powershell -Command` tails on top of `v1.12.7` / PR #359..`v1.12.1` / PR #353) verified via `pytest` across Python 3.10-3.14 and isolated PyPI User E2E `PASS` (`research-hub context check-analysis` / `research-hub-check-analysis`).
+          2026-12-17 Stage 4-6 pass: `research-hub` `v1.12.9` / plugin `0.5.63` (commit `93e7c9ec`, PR #361, PyPI `research-hub-pipeline==1.12.9`; zero-padded format width guard, loop `break`/`continue`/`maybe_exit` & `Path` comparison handling, numeric `ast.Div` / `/=`, `user_args` `=`-flag & Pass-1 single-quote span gating, and P2B `\`-chain leaf refinement on top of `v1.12.8` / PR #360..`v1.12.1` / PR #353) verified via `pytest` across Python 3.10-3.14 and isolated PyPI User E2E `PASS` (`research-hub context check-analysis` / `research-hub-check-analysis`).
         lifecycle_status: active
         workflow_stages: [design, execute, synthesize]
         runtime_mode: hybrid

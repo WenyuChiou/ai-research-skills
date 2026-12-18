@@ -4,12 +4,12 @@
 > catalog、marketplace、install 或 routing surface。下方 Gemini 指令只保留為歷史
 > 證據。目前 machine-readable 狀態是 catalog v4 與選配 `agent-collab-harness`。
 
-**目前 catalog 同步：** 2026-12-17，對應 catalog 1.9.9 文件。
+**目前 catalog 同步：** 2026-12-17，對應 catalog 1.9.10 文件。
 機器可讀狀態以 [`catalog/skills.yml`](../catalog/skills.yml) 為準：
 5 個 plugin、18 個 active skills；`research-workspace` 有 13 個 skills，
 包含 `research-workflow-orchestrator` 與 `research-analysis-verifier`；16 個 skill 是 T1，
 `research-workflow-orchestrator` 與 `antigravity-delegate` 是 T2。這次 2026-12-17 文件同步納入
-`academic-writing-skills`（`2.2.0`）與 `research-analysis-verifier`（`v1.12.8` / `0.5.62`）上游發佈紀錄，未重跑無關的 live external-service tests。
+`academic-writing-skills`（`2.2.0`）與 `research-analysis-verifier`（`v1.12.9` / `0.5.63`）上游發佈紀錄，未重跑無關的 live external-service tests。
 
 下方保留 point-in-time 歷史稽核證據，包含 2026-05-09 archived
 `gemini-delegate` checks。
@@ -21,6 +21,11 @@
 完整逐項命令、預期、實際輸出與證據路徑見英文版 [verification.md](verification.md)。本檔提供中文使用者的快速摘要與本次 pass 變更紀錄。
 
 [`catalog/skills.yml`](../catalog/skills.yml) 的 `verified_on` 欄位是機器可讀的真實來源。
+
+## 2026-12-17 — v1.9.10 Catalog 同步與迴圈流程／寬度／Token 邊界結案驗證（T1）
+
+- **`research-analysis-verifier`（`research-hub` `v1.12.9` / plugin `0.5.63`，commit `93e7c9ec`，PR #361，PyPI `research-hub-pipeline==1.12.9`；承接 `v1.12.8` / PR #360..`v1.12.0` / PR #352）：** 於 `_resolve_formatted_value` 剝除前導零後再做整數上限檢查以支援長零補寬度（`0*4400 + 2d`）；新增靜態布林求值（`_resolve_ast_bool`）、迴圈 `break`/`continue`/`maybe_exit` 控制流與不確定退出時跨疊代清除變異變數及 `Path` 純量分離（`path_vars`）；支援數值 `ast.Div` / `/=` 浮點除法並保留 `Path / str` 路徑拼接；將 `=` 旗標與位置參數子命令遞迴同步限制於 `allow_subcmd_flags and not after_double_dash` 並改善 Pass-1 單引號區段跳過（保留 `cmd_root_apostrophes`）；避免未建立 POSIX `\` 跳脫鏈提早切出前綴殘片同時保留既有結尾反斜線目錄。通過 Python 3.10–3.14 完整 CI 與 PyPI 隔離環境使用者 E2E `PASS`。
+- **Manifest observation 同步：** 更新 `research-hub`（`0.5.63`，commit `93e7c9ec`）於 `test-corpus/integration/manifest-observations.json` 與 `.claude-plugin/marketplace.json`。
 
 ## 2026-12-17 — v1.9.9 Catalog 同步與邊界案例 P1-05..P1-09 結案驗證（T1）
 
