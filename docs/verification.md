@@ -5,13 +5,13 @@
 > Gemini commands below are preserved historical evidence only. Current machine
 > status is catalog v4 plus the optional `agent-collab-harness` extension.
 
-**Current catalog sync:** 2026-12-17 for catalog 1.9.9 docs.
+**Current catalog sync:** 2026-12-17 for catalog 1.9.10 docs.
 Current machine-readable status lives in
 [`catalog/skills.yml`](../catalog/skills.yml): 18 active skills across
 5 plugins; `research-workspace` contains 13 skills including
 `research-workflow-orchestrator` and `research-analysis-verifier`; 16 skills are T1 and
 `research-workflow-orchestrator` plus `antigravity-delegate` are T2. This 2026-12-17 doc sync
-incorporates upstream releases for `academic-writing-skills` (`2.2.0`) and `research-analysis-verifier` (`v1.12.8` / `0.5.62`) without re-running unrelated live external-service tests.
+incorporates upstream releases for `academic-writing-skills` (`2.2.0`) and `research-analysis-verifier` (`v1.12.9` / `0.5.63`) without re-running unrelated live external-service tests.
 
 Historical audit sections below preserve point-in-time evidence, including
 the 2026-05-09 archived `gemini-delegate` checks.
@@ -22,6 +22,11 @@ the 2026-05-09 archived `gemini-delegate` checks.
 **Tester:** Claude (Opus 4.7) against the user's real workspace (1100+
 papers in `knowledge-base`, active Zotero library, live NotebookLM
 session).
+
+## 2026-12-17 — v1.9.10 Catalog Sync & Loop Control-Flow / Width / Token-Boundary Closure Verification (T1)
+
+- **`research-analysis-verifier` (`research-hub` `v1.12.9` / plugin `0.5.63`, commit `93e7c9ec`, PR #361, PyPI `research-hub-pipeline==1.12.9`; building on `v1.12.8` / PR #360..`v1.12.0` / PR #352):** Stripped leading zeros before integer checks on large zero-padded format widths (`0*4400 + 2d`), added static boolean evaluation (`_resolve_ast_bool`), loop `break`/`continue`/`maybe_exit` propagation with cross-iteration purge of mutated variables and `Path` scalar separation (`path_vars`), supported numeric `ast.Div` / `/=` float division while preserving `Path / str`, gated nested recursion in both positional and `=`-flag branches on `allow_subcmd_flags and not after_double_dash` plus Pass-1 single-quoted subcommand span skipping (preserving `cmd_root_apostrophes`), and avoided premature prefix-dir fragments on uncreated POSIX `\`-escaped chains while keeping existing trailing-backslash dirs intact; passed full Python 3.10–3.14 CI (`37` verifier cases under `--timeout=30`) and isolated PyPI User E2E `PASS`.
+- **Manifest observation sync:** Synchronized `research-hub` (`0.5.63`, commit `93e7c9ec`) in `test-corpus/integration/manifest-observations.json` and `.claude-plugin/marketplace.json`.
 
 ## 2026-12-17 — v1.9.9 Catalog Sync & Verifier Boundary P1-05..P1-09 Closure Verification (T1)
 
