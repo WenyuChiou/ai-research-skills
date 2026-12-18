@@ -774,7 +774,8 @@ families:
           checks, `575` local tests, Ubuntu CI live CJK rendering, `adapter_version: 1.0.0`,
           `verified_files: 186`). Historical accepted baseline `1.3.24` and `verified_on`
           remain unchanged.
-          2026-12-17 sync note (`2.3.0`, commit `c1118e59`, PR #69): switches `publication_figure_template.py` default panel tags to `(a)`/`(b)`/`(c)` across domains with explicit `nature` (`a`/`b`) and `science-cell` (`A`/`B`) overrides, adds `FIG010` PDF `/Type3` bitmap font and corrupt-PDF checks plus `11 pt` `FIG008` PDF micro-text and O(N) negative scientific mathtext precision in `audit_figure_style.py`, upgrades `Table 1.` spanner examples across EN/zh-TW/zh-CN, and routes complex multi-domain plots/tables and 4-step hybrid diagrams to companion `WenyuChiou/technical-visual-explainer` `v1.1.0` (`43/43` regression checks, `adapter_version: 1.0.0`, `verified_files: 186`). Historical accepted baseline `1.3.24` and `verified_on` remain unchanged.
+          2026-12-17 sync note (`2.3.0`, commit `c1118e59`, PR #69): switches `publication_figure_template.py` default panel tags to `(a)`/`(b)`/`(c)` across domains with explicit `nature` (`a`/`b`) and `science-cell` (`A`/`B`) overrides, adds `FIG010` PDF `/Type3` bitmap font and corrupt-PDF checks plus `11 pt` `FIG008` PDF micro-text and O(N) negative scientific mathtext precision in `audit_figure_style.py`, upgrades `Table 1.` spanner examples across EN/zh-TW/zh-CN, and routes complex multi-domain plots/tables and 4-step hybrid diagrams to companion `WenyuChiou/technical-visual-explainer` (`v1.1.0`, superseded by `v1.1.1` commit `810616ae`) (`43/43` regression checks, `adapter_version: 1.0.0`, `verified_files: 186`).
+          2026-12-18 sync note (`2.3.0`, commit `4ef6aea5`, PR #70/#71): streamlines cover READMEs, restores localized section-guide link tables across `docs/USER_GUIDE{,.zh-TW,.zh-CN}.md`, and aligns `Meta Muse Code` labels without altering `skills/**`. Historical accepted baseline `1.3.24` and `verified_on` remain unchanged.
         lifecycle_status: active
         workflow_stages: [write, release]
         runtime_mode: instructions
@@ -846,6 +847,7 @@ families:
         verification_status: pass
         verification_tier: T1
         verification_notes: |
+          2026-12-18 sync note (`0.4.0`, commit `f86213a6`, GitHub Release `v0.4.0`): updates README client table (Antigravity) and dated `[0.4.0]` `CHANGELOG.md` alongside GitHub Release `v0.4.0` without altering `SKILL.md`.
           2026-12-02 Stage 1-8 pass: Live isolated Zotero sandbox CRUD via `ZoteroDualClient`/`get_client()`: created temporary `[Sandbox-Phase2-20261202]`, added/tagged item, deleted both completely (`remaining_cols: []`).
           Zotero local API returned real collection (key GH5CN2ZZ from library 我的文獻庫); add_literature.py and zotero_client.py present.
         lifecycle_status: active
@@ -887,6 +889,7 @@ families:
         verification_status: pass
         verification_tier: T1
         verification_notes: |
+          2026-12-18 sync note (`0.1.7`, commit `70fe6b18`, PR #19): updates `README.md`/`README_zh-TW.md` CI/MIT badges, host table, and `runtime-compatibility.md` `v0.1.7` header while keeping `SKILL.md` untouched.
           2026-12-02 Stage 1-8 pass: Live `scripts/run_codex.ps1 -Effort low -Timeout 180 -ScopeCheck -Allowed hello_sandbox.py` on `sandbox-repo` (`0.1.7`, exit 0, `scope_check.passed=true`, `compute_lift` diff verified).
           2026-12-01 sync note (0.1.6, manifest-only commit `727ef10`): adds
           opt-in `--stdin-prompt`/`-StdinPrompt`, `--timeout`/`-Timeout`
@@ -954,6 +957,7 @@ families:
         verification_status: pass
         verification_tier: T2
         verification_notes: |
+          2026-12-18 sync note (`0.1.7`, commit `3c4753b6`, PR #9): fixes PowerShell `-BriefPath` documentation, adds CI/MIT badges and host table across `README.md` / `README.zh-TW.md` while keeping `SKILL.md` untouched.
           2026-12-16 sync note (`0.1.7`, commit `26d53802`, PR #8; builds on `0.1.6` PR #7):
           replaces quadratic blank-line trailing trim in `run_agy.ps1` with O(n)
           `TrimEnd()`, reformats `SKILL.md` wrapper summary into scannable bullets, and

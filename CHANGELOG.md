@@ -15,6 +15,16 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.9.14] - 2026-12-18
+
+### Changed
+
+- Synchronized `.claude-plugin/marketplace.json` (`1.9.14`), `test-corpus/integration/manifest-observations.json`, `catalog/skills.yml`, `docs/skill-directory{,.zh-TW}.md`, `docs/glossary{,.zh-TW}.md`, `docs/verification{,.zh-TW}.md`, and manifest observation tests (`tests/test_academic_manifest_observation.py`, `tests/test_hub_source_acceptance.py`) across all 7 updated upstream repositories (manifest blobs and accepted-source baselines unchanged):
+  - `academic-writing-skills` (`2.3.0`, `main` `4ef6aea5`, PR #70/#71): streamlined READMEs, restored section-guide tables in `docs/USER_GUIDE{,.zh-TW,.zh-CN}.md`, and aligned `Meta Muse Code` labels.
+  - `research-hub` / `research-workspace` (`0.5.65`, `master` `cdc9b017`, PR #364): added CI badge & `Cursor` host, aligned `notebooklm-py` `0.8.6` docs, scoped Writing adapter claims to CI-tested `2.0.1` (`1.8.0` screenshot baseline), and noted `v1.13.0` citation verification/sync.
+  - `zotero-skills` (`0.4.0`, `master` `f86213a6`, PR #12, GitHub Release `v0.4.0`), `codex-delegate` (`0.1.7`, `master` `70fe6b18`, PR #19), and `antigravity-delegate` (`0.1.7`, `master` `3c4753b6`, PR #9): aligned README badges/host tables, PowerShell `-BriefPath` docs, and `v0.4.0` release notes.
+  - Companions: `technical-visual-explainer` (`v1.1.1`, `main` `810616ae`, PR #5) and `research-talk-coach` (`v1.0.0`, `main` `aae018f7`, PR #2, initial GitHub Release `v1.0.0`), now indexed in `docs/skill-directory{,.zh-TW}.md`.
+
 ## [1.9.13] - 2026-12-18
 
 ### Added
@@ -2620,7 +2630,8 @@ Pinning `marketplace.json` plugin `ref` to `v0.1.0` is deferred — see
   matching, default-branch ↔ marketplace `ref` matching.
 - `LICENSE` — MIT.
 
-[Unreleased]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.9.13...HEAD
+[Unreleased]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.9.14...HEAD
+[1.9.14]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.9.13...v1.9.14
 [1.9.13]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.9.12...v1.9.13
 [1.9.12]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.9.11...v1.9.12
 [1.9.11]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.9.10...v1.9.11

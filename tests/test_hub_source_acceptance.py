@@ -68,8 +68,8 @@ def test_hub_cache_observation_is_exact_and_fail_closed():
     observations = read('test-corpus/integration/manifest-observations.json')
     hub = next(r for r in observations['observations'] if r['repo_url'].endswith('/research-hub'))
     assert hub['plugin'] == {'name': 'research-workspace', 'version': '0.5.65'}
-    assert hub['commit'] == 'a5c241721e38fc30abf52b810858754f57d7863b'
-    assert hub['tree'] == 'be6a8796018f99d9fb77d09b2641523f0b4013e3'
+    assert hub['commit'] == 'cdc9b017690f3c18318e22e38986e952de273cf6'
+    assert hub['tree'] == '79f84e4566e25740a7d26fc36a3af0ebd614b968'
     assert hub['manifest_blob'] == 'ee361a6dd70c83b47ea99956332511fc3b326deb'
     plugin = next(p for p in marketplace['plugins'] if p['name'] == 'research-workspace')
     assert plugin['version'] == hub['plugin']['version']
