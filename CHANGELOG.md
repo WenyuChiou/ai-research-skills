@@ -15,6 +15,12 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.9.13] - 2026-12-18
+
+### Added
+
+- Synchronized `.claude-plugin/marketplace.json` (`1.9.13`), `catalog/skills.yml` (`research-hub-pipeline>=1.13.0` on PyPI, `paper-memory-builder` citation audit outputs), `test-corpus/integration/manifest-observations.json`, docs, and contract tests for `research-workspace` `0.5.65` (`research-hub` `v1.13.0`, commit `a5c24172`, PR #363): adds interactive 4-mode manuscript citation verification, deep-search enrichment, 6 usage categories + `cited_aspect`, bounded XXE-safe `.docx`/`.tex`/`.md`/`.bib` extraction, local quote anti-hallucination checks, fail-closed DOI/arXiv gating, and clean idempotent Zotero (`Manuscripts/<slug>`) & Obsidian (`manuscripts/<slug>/00_citation_map.md` + `citations.base`) sync with graceful Zotero-free / Obsidian-free fallback and `--clean` teardown.
+
 ## [1.9.12] - 2026-12-18
 
 ### Changed
@@ -2614,7 +2620,8 @@ Pinning `marketplace.json` plugin `ref` to `v0.1.0` is deferred — see
   matching, default-branch ↔ marketplace `ref` matching.
 - `LICENSE` — MIT.
 
-[Unreleased]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.9.12...HEAD
+[Unreleased]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.9.13...HEAD
+[1.9.13]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.9.12...v1.9.13
 [1.9.12]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.9.11...v1.9.12
 [1.9.11]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.9.10...v1.9.11
 [1.9.10]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.9.9...v1.9.10
