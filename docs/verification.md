@@ -5,13 +5,13 @@
 > Gemini commands below are preserved historical evidence only. Current machine
 > status is catalog v4 plus the optional `agent-collab-harness` extension.
 
-**Current catalog sync:** 2026-12-17 for catalog 1.9.11 docs.
+**Current catalog sync:** 2026-12-18 for catalog 1.9.12 docs.
 Current machine-readable status lives in
 [`catalog/skills.yml`](../catalog/skills.yml): 18 active skills across
 5 plugins; `research-workspace` contains 13 skills including
 `research-workflow-orchestrator` and `research-analysis-verifier`; 16 skills are T1 and
-`research-workflow-orchestrator` plus `antigravity-delegate` are T2. This 2026-12-17 doc sync
-incorporates upstream releases for `academic-writing-skills` (`2.3.0`), companion `technical-visual-explainer` (`1.1.0`), and `research-analysis-verifier` (`v1.12.9` / `0.5.63`) without re-running unrelated live external-service tests.
+`research-workflow-orchestrator` plus `antigravity-delegate` are T2. This 2026-12-18 doc sync
+incorporates upstream releases for `academic-writing-skills` (`2.3.0`), companion `technical-visual-explainer` (`1.1.1`), and `research-analysis-verifier` (`v1.12.10` / `0.5.64`) without re-running unrelated live external-service tests.
 
 Historical audit sections below preserve point-in-time evidence, including
 the 2026-05-09 archived `gemini-delegate` checks.
@@ -22,6 +22,12 @@ the 2026-05-09 archived `gemini-delegate` checks.
 **Tester:** Claude (Opus 4.7) against the user's real workspace (1100+
 papers in `knowledge-base`, active Zotero library, live NotebookLM
 session).
+
+## 2026-12-18 — v1.9.12 Catalog Sync & Platform Path-String / Display-Literal Closure Verification (T1)
+
+- **`research-analysis-verifier` (`research-hub` `v1.12.10` / plugin `0.5.64`, commit `f0563fd2`, PR #362, PyPI `research-hub-pipeline==1.12.10`; building on `v1.12.9` / PR #361..`v1.12.0` / PR #352):** Closed `P1-R2-01` by tracking platform-dependent path string expressions (`str(Path)`, `f"{Path}"`, `os.path.join`, `os.fspath`) via `_is_ast_platform_path_str` and `path_str_vars` so cross-platform branches are preserved rather than pruned on Windows, and closed `P2-R2-01` via `_visit_display_arg` so display-only `print()`/`logging.*`/`warnings.warn()` string literals no longer block decoys while nested real I/O (`open(...)`) stays protected; passed full Python 3.10–3.14 CI (`31/31` non-skipped checks, `159` targeted verifier/version tests) and isolated PyPI User E2E `PASS` (`12` protected blocked, `7` decoys/audit writable).
+- **Manifest observation sync:** Synchronized `research-hub` (`0.5.64`, commit `f0563fd2`) in `test-corpus/integration/manifest-observations.json` and `.claude-plugin/marketplace.json`.
+- **Companion ecosystem release (`technical-visual-explainer` `v1.1.1`, commit `1442453c`, PR #3):** Verified deterministic Mode 2 SVG + synchronized `.drawio` `flowchart_kit.py`, strict `FIG011` SVG preflight in `audit_paper_figure.py`, and streamlined EN/`zh-TW` READMEs (`24/24` evals, `4/4` unit tests, CI `Package checks` green, `19/19` local SHA-256 parity).
 
 ## 2026-12-17 — v1.9.11 Catalog Sync (`academic-writing-skills` `2.3.0` & Companion `technical-visual-explainer` `1.1.0`) (T1)
 

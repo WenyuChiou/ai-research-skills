@@ -15,6 +15,13 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.9.12] - 2026-12-18
+
+### Changed
+
+- Synchronized `.claude-plugin/marketplace.json` (`1.9.12`), `catalog/skills.yml` (`research-hub-pipeline>=1.12.10` on PyPI), `test-corpus/integration/manifest-observations.json`, docs, and contract tests for `research-workspace` `0.5.64` (commit `f0563fd2`, PR #362), closing native-Windows `str(Path)` / `f"{Path}"` / `os.path.join` branch-pruning overwrite risks (`P1-R2-01`) and `print()`/`logging.*`/`warnings.warn()` display-only literal false positives (`P2-R2-01`).
+- Recorded companion ecosystem upgrade [`technical-visual-explainer`](https://github.com/WenyuChiou/technical-visual-explainer) `v1.1.1` (commit `1442453c`, PR #3; deterministic Mode 2 SVG + synchronized `.drawio` `flowchart_kit.py`, SVG `FIG011` preflight in `audit_paper_figure.py`, streamlined EN/`zh-TW` READMEs, `24/24` evals + `4/4` unit tests + CI green).
+
 ## [1.9.11] - 2026-12-17
 
 ### Changed
@@ -2607,7 +2614,8 @@ Pinning `marketplace.json` plugin `ref` to `v0.1.0` is deferred — see
   matching, default-branch ↔ marketplace `ref` matching.
 - `LICENSE` — MIT.
 
-[Unreleased]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.9.11...HEAD
+[Unreleased]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.9.12...HEAD
+[1.9.12]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.9.11...v1.9.12
 [1.9.11]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.9.10...v1.9.11
 [1.9.10]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.9.9...v1.9.10
 [1.9.9]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.9.8...v1.9.9
