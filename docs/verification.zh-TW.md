@@ -4,12 +4,12 @@
 > catalog、marketplace、install 或 routing surface。下方 Gemini 指令只保留為歷史
 > 證據。目前 machine-readable 狀態是 catalog v4 與選配 `agent-collab-harness`。
 
-**目前 catalog 同步：** 2026-12-18，對應 catalog 1.9.12 文件。
+**目前 catalog 同步：** 2026-12-18，對應 catalog 1.9.13 文件。
 機器可讀狀態以 [`catalog/skills.yml`](../catalog/skills.yml) 為準：
 5 個 plugin、18 個 active skills；`research-workspace` 有 13 個 skills，
 包含 `research-workflow-orchestrator` 與 `research-analysis-verifier`；16 個 skill 是 T1，
 `research-workflow-orchestrator` 與 `antigravity-delegate` 是 T2。這次 2026-12-18 文件同步納入
-`academic-writing-skills`（`2.3.0`）、伴隨 skill `technical-visual-explainer`（`1.1.1`）與 `research-analysis-verifier`（`v1.12.10` / `0.5.64`）上游發佈紀錄，未重跑無關的 live external-service tests。
+`academic-writing-skills`（`2.3.0`）、伴隨 skill `technical-visual-explainer`（`1.1.1`）與 `research-hub` / `research-workspace`（`v1.13.0` / `0.5.65`，含 `paper-memory-builder` 互動式引文查證與雙向同步）上游發佈紀錄，未重跑無關的 live external-service tests。
 
 下方保留 point-in-time 歷史稽核證據，包含 2026-05-09 archived
 `gemini-delegate` checks。
@@ -21,6 +21,11 @@
 完整逐項命令、預期、實際輸出與證據路徑見英文版 [verification.md](verification.md)。本檔提供中文使用者的快速摘要與本次 pass 變更紀錄。
 
 [`catalog/skills.yml`](../catalog/skills.yml) 的 `verified_on` 欄位是機器可讀的真實來源。
+
+## 2026-12-18 — v1.9.13 Catalog 同步與 4 環境互動式引文查證／Zotero-Obsidian 潔淨同步驗證（T1）
+
+- **`paper-memory-builder` 與 `research-hub`（`v1.13.0` / plugin `0.5.65`，commit `a5c24172`，PR #363，PyPI `research-hub-pipeline==1.13.0`）：** 新增互動式 4 環境手稿引文拆解（`.md`、`.txt`、`.tex`+`.bib` 及具備 zip-bomb/XXE 防護且略過 `<w:del>` 刪除痕跡的 `.docx`）、6 類引用角色與 `cited_aspect`（「被引用來說明哪一部分」）、本地原文引句防幻覺核對、寫入外部資料庫前的 Fail-Closed DOI/arXiv 驗真閘門，以及可冪等重跑與 `--clean` 清除的 4 模式同步引擎（純本地 `.paper/`、純 Obsidian、純 Zotero、Zotero + Obsidian 全套；CLI 未傳 `--project` 時預設當前目錄避免誤寫全域 vault；含 `context verify-citations`/`sync-citations` 與 MCP `manuscript_slug` 契約驗證）。通過完整跨平台 CI（Ubuntu/macOS/Windows × Python 3.10–3.14 共 `31/31` 項 + Greptile Review）、`244` 項發佈前 targeted 測試、`5/5` 4 環境端到端實測、第二輪內部 Swarm `APPROVE`，以及 PyPI `1.13.0` 隔離 CLI 實測 `PASS`（`RESEARCH_HUB_NO_ZOTERO=1` ＋ 獨立 Obsidian vault）。
+- **Manifest observation 同步：** 更新 `research-hub`（`0.5.65`，commit `a5c24172`）於 `test-corpus/integration/manifest-observations.json`、`tests/test_hub_source_acceptance.py`、`tests/test_install_contract.py` 與 `.claude-plugin/marketplace.json`。
 
 ## 2026-12-18 — v1.9.12 Catalog 同步與跨平台路徑字串／顯示字面值結案驗證（T1）
 

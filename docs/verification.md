@@ -5,13 +5,13 @@
 > Gemini commands below are preserved historical evidence only. Current machine
 > status is catalog v4 plus the optional `agent-collab-harness` extension.
 
-**Current catalog sync:** 2026-12-18 for catalog 1.9.12 docs.
+**Current catalog sync:** 2026-12-18 for catalog 1.9.13 docs.
 Current machine-readable status lives in
 [`catalog/skills.yml`](../catalog/skills.yml): 18 active skills across
 5 plugins; `research-workspace` contains 13 skills including
 `research-workflow-orchestrator` and `research-analysis-verifier`; 16 skills are T1 and
 `research-workflow-orchestrator` plus `antigravity-delegate` are T2. This 2026-12-18 doc sync
-incorporates upstream releases for `academic-writing-skills` (`2.3.0`), companion `technical-visual-explainer` (`1.1.1`), and `research-analysis-verifier` (`v1.12.10` / `0.5.64`) without re-running unrelated live external-service tests.
+incorporates upstream releases for `academic-writing-skills` (`2.3.0`), companion `technical-visual-explainer` (`1.1.1`), and `research-hub` / `research-workspace` (`v1.13.0` / `0.5.65`, including `paper-memory-builder` citation verification & sync) without re-running unrelated live external-service tests.
 
 Historical audit sections below preserve point-in-time evidence, including
 the 2026-05-09 archived `gemini-delegate` checks.
@@ -22,6 +22,11 @@ the 2026-05-09 archived `gemini-delegate` checks.
 **Tester:** Claude (Opus 4.7) against the user's real workspace (1100+
 papers in `knowledge-base`, active Zotero library, live NotebookLM
 session).
+
+## 2026-12-18 — v1.9.13 Catalog Sync & Interactive 4-Mode Citation Verification / Clean Zotero-Obsidian Sync (T1)
+
+- **`paper-memory-builder` & `research-hub` (`v1.13.0` / plugin `0.5.65`, commit `a5c24172`, PR #363, PyPI `research-hub-pipeline==1.13.0`):** Added interactive 4-mode manuscript citation extraction (`.md`, `.txt`, `.tex`+`.bib`, and XXE/zip-bomb-safe `.docx` skipping `<w:del>`), 6 usage categories with explicit `cited_aspect`, deterministic local quote verification, fail-closed DOI/arXiv authenticity gating before external writes, and idempotent clean sync across Standalone `.paper/`, Obsidian-only, Zotero-only, and Zotero + Obsidian (`context verify-citations`, `context sync-citations`, MCP `verify_manuscript_citations` / `sync_manuscript_citations` with `manuscript_slug` validation, and `--clean` teardown); passed `31/31` non-skipped cross-OS CI checks (`ubuntu`/`macos`/`windows`, Python 3.10–3.14) + Greptile Review, `38` targeted contract tests, `244` pre-commit targeted tests, Round 2 internal swarm `APPROVE` (5/5 4-mode E2E + unit suites), and isolated PyPI `1.13.0` CLI E2E `PASS` (Standalone `.paper/` + Temp-Obsidian with `RESEARCH_HUB_NO_ZOTERO=1`).
+- **Manifest observation sync:** Synchronized `research-hub` (`0.5.65`, commit `a5c24172`) in `test-corpus/integration/manifest-observations.json`, `tests/test_hub_source_acceptance.py`, `tests/test_install_contract.py`, and `.claude-plugin/marketplace.json`.
 
 ## 2026-12-18 — v1.9.12 Catalog Sync & Platform Path-String / Display-Literal Closure Verification (T1)
 

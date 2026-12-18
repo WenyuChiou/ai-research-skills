@@ -30,7 +30,7 @@ families:
     install:
       summary: Install all packaged research-hub skills through the research-hub CLI; `setup` is the recommended onboarding (init + install + persona + optional NotebookLM login in one command), and `open` (in `research-hub-pipeline>=1.3.0` or source install; check `research-hub open --help` first) launches the local SQLite visual workstation.
       commands:
-        - pip install -U "research-hub-pipeline>=1.12.10"
+        - pip install -U "research-hub-pipeline>=1.13.0"
         - research-hub setup --persona researcher  # or: analyst | humanities | internal
       optional_commands:
         - pip install "research-hub-pipeline[playwright]"
@@ -114,19 +114,21 @@ families:
           `research-hub-mcp --root <path>`, and fast-path CLI commands
           (`research-hub project bootstrap`, `research-hub source curate-batch`,
           `research-hub source screen-batch`).
-          Sync note (`research-hub` `v1.12.10` / `0.5.64`, 2026-12-18): PyPI
-          `research-hub-pipeline==1.12.10` at `master` commit `f0563fd2` closes
-          native-Windows `str(Path)` / `f"{Path}"` / `os.path.join`
-          branch-pruning overwrite risks (`P1-R2-01`) via platform-dependent
-          path-string expression tracking (`_is_ast_platform_path_str`,
-          `path_str_vars`) and eliminates `print()`/`logging.*`/`warnings.warn()`
-          display-only string literal false positives (`P2-R2-01`) via
-          `_visit_display_arg` while preserving nested real I/O (PR #362),
-          building on `v1.12.9` (`93e7c9ec`, PR #361), `v1.12.8` (`6da163f3`, PR
-          #360), `v1.12.7` (`39ac73cf`, PR #359), `v1.12.6` (`c4e1cdd4`, PR
-          #358), `v1.12.5` (`abc21ff3`, PR #357), `v1.12.4` (`8acb991d`, PR
-          #356), `v1.12.3` (`d2e25e9e`, PR #355), `v1.12.2` (`c12212ba`, PR
-          #354), and `v1.12.1` (`b494d187`, PR #353).
+          Sync note (`research-hub` `v1.13.0` / `0.5.65`, 2026-12-18): PyPI
+          `research-hub-pipeline==1.13.0` at `master` commit `a5c24172` (PR
+          #363) adds interactive 4-mode manuscript citation verification &
+          clean Zotero/Obsidian sync (`context verify-citations`, `context
+          sync-citations`, `research-hub-verify-citations` /
+          `research-hub-sync-citations`, MCP `verify_manuscript_citations` /
+          `sync_manuscript_citations` with `manuscript_slug` validation):
+          extracts `.md`/`.txt`/`.tex`/`.bib`/`.docx` (XXE/zip-bomb safe
+          skipping `<w:del>`), classifies 6 usage roles + `cited_aspect`, runs
+          deterministic local quote verification, enforces fail-closed DOI/arXiv
+          checks before external writes, and degrades cleanly across
+          Standalone `.paper/`, Obsidian-only, Zotero-only, and Zotero +
+          Obsidian modes (CLI defaults to `Path.cwd()` without `--project`),
+          building on `v1.12.10` (`f0563fd2`, PR #362) and `v1.12.9`
+          (`93e7c9ec`, PR #361)..`v1.12.1` (`b494d187`, PR #353).
         lifecycle_status: active
         workflow_stages: [discover, synthesize, cross-cutting]
         runtime_mode: hybrid
@@ -374,7 +376,8 @@ families:
         outputs:
           - .paper/claims.yml
           - .paper/figures.yml
-        verified_on: "2026-12-02"
+          - .paper/citation_audit.yml
+        verified_on: "2026-12-18"
         verification_status: pass
         verification_tier: T1
         verification_notes: |
@@ -417,6 +420,16 @@ families:
           unifies single `.paper/` authority resolution across `context_cli.py`
           and `core.py`, and adds `GET /api/v1/tasks/<id>/preview` + Stage 4
           writing freshness accuracy.
+          Sync note (`research-hub` `v1.13.0` / `0.5.65`, 2026-12-18): adds
+          `references/citation-verification-and-sync.md` and
+          `references/citation_audit.schema.json` documenting interactive
+          manuscript citation verification, deep-search enrichment (`ref_key` +
+          `manuscript_section`), deterministic quote anti-hallucination
+          verification, and idempotent 4-mode clean sync across `.paper/`,
+          Obsidian (`manuscripts/<slug>/00_citation_map.md`, `citations.base`,
+          `raw/` managed blocks + `dedup_index.json`), and Zotero
+          (`Manuscripts/<slug>`, `rh:*`, single replaceable
+          `research-hub:citation-audit:<slug>:v1` child note + `--clean`).
         lifecycle_status: active
         workflow_stages: [synthesize, write]
         runtime_mode: instructions
