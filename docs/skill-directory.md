@@ -115,6 +115,18 @@ claude plugin install antigravity-delegate@ai-research-skills
 | `codex-delegate` | Coding work is repetitive, implementation-heavy, or spans many files, and Claude should supervise while Codex executes. | [SKILL.md](https://github.com/WenyuChiou/codex-delegate/blob/master/skills/codex-delegate/SKILL.md) |
 | `antigravity-delegate` | Work is bounded, mechanical, and non-honesty-critical, and Claude should supervise while Antigravity executes. | [SKILL.md](https://github.com/WenyuChiou/antigravity-delegate/blob/master/skills/antigravity-delegate/SKILL.md) |
 
+### Companion skills (optional)
+
+Repos: [research-talk-coach](https://github.com/WenyuChiou/research-talk-coach) (`v1.0.0`),
+[technical-visual-explainer](https://github.com/WenyuChiou/technical-visual-explainer) (`v1.1.1`)
+
+Install with `--with-companions` (`-WithCompanions` on Windows) via `scripts/deploy.sh` / `scripts/deploy.ps1` (see [install.md](install.md)):
+
+| Skill | Use when | Direct skill link |
+|---|---|---|
+| `research-talk-coach` | You need to turn a research paper into audience-ready slides, full speaking scripts, and rehearsal/Q&A coaching. | [SKILL.md](https://github.com/WenyuChiou/research-talk-coach/blob/main/skills/research-talk-coach/SKILL.md) |
+| `technical-visual-explainer` | You need 4-step hybrid concept/architecture diagrams (`SVG`/`.drawio`), progressive talk sequences, or domain-routed paper plots and tables. | [SKILL.md](https://github.com/WenyuChiou/technical-visual-explainer/blob/main/skills/technical-visual-explainer/SKILL.md) |
+
 ## Quick Recommendations
 
 - New research workspace: install `research-hub`.

@@ -123,24 +123,23 @@ The offline validator binds recorded manifest bytes to their Git blob hash.
 Commit/tree IDs are recorded provenance: it does **not** independently prove
 commit-to-tree-to-path linkage or remote origin. A maintainer must verify that
 lineage from the canonical source before adding a real observation. The Zotero
-0.4.0 observation comes from commit `9313766a53f1335929e59520fd5c33adbae601b5`;
-that is an unpublished source candidate, not a published release (latest checked
-release v0.2.0). The earlier Hub 0.5.10 observation and accepted source reviews through 0.5.20
-are preserved in the Hub source history. The active Hub 0.5.52 record
-(`research-hub` `v1.11.0`, PyPI `research-hub-pipeline==1.11.0` wheel SHA-256
-`8429d4e320cd0d101a2e352cf5e34f175cec2949d8330f3229641e2cc6696993`) is a
-manifest-only observation at commit `385672c2a021055e638db6c8651bab7e8a1251a7`,
-with tree `cf185158307a4226fb93d5b505def7679f2eaac4` and plugin manifest
-blob `07a12030e2dd3e70186cf4f8ace95ae02c13f43c`, not an accepted-source
+0.4.0 observation comes from commit `f86213a6e7c6070bd0fbb3abc0975f0c74f0ebe4`
+(tree `1dda31776b0a11e71f1bc14a2278fabef9eb14d7`, manifest blob
+`eaabcb7b42c437f8cf052b4079d44001f2228a60`; GitHub Release `v0.4.0` published on
+2026-12-18; historical accepted baseline remains `0.3.1`). The earlier Hub
+0.5.10 observation and accepted source reviews through 0.5.20 are preserved in
+the Hub source history. The active Hub 0.5.65 record (`research-hub` `v1.13.0` +
+PR #364 docs, PyPI `research-hub-pipeline==1.13.0`) is a manifest-only
+observation at commit `cdc9b017690f3c18318e22e38986e952de273cf6`, with tree
+`79f84e4566e25740a7d26fc36a3af0ebd614b968` and plugin manifest blob
+`ee361a6dd70c83b47ea99956332511fc3b326deb`, not a renewed accepted-source
 review. The accepted Hub baseline remains 0.5.20, and the floating installation
 ref remains `master`. No source-content or host-loading acceptance is renewed.
-The academic-writing-skills 2.1.0 cache observation is bound to commit
-`dda89236d43e40dbc47fb255a94cccee0b033e72`, tree
-`1585189832b12123473f9b8d867e5e5b25d99455` and plugin manifest blob
-`66ca09f4bd7f46d763f517bd31bbc5e2d28dbe69` (adapter provenance:
-`adapter_version` `1.0.0`, `verified_files` `180`, `manifest_sha256`
-`2315e0abb55014d081984a8498f2bd74b8a7e27cfebddef959269c1d563d4918`). The
-accepted academic snapshot remains 1.3.24. At that observed commit, the two
+The academic-writing-skills 2.3.0 cache observation is bound to commit
+`4ef6aea5486633ff0883f6116700d4df5ff0865a`, tree
+`0a56c16f7e84b1ab2dd3d96a2e011212c2b9cdc5` and plugin manifest blob
+`b4f7429489d3c1443c67a764c36e35224df86d5f` (the accepted academic snapshot
+remains 1.3.24). At that observed commit, the two
 cataloged English entrypoints remain `skills/academic-writing-skills/SKILL.md`
 and `skills/paper-review/SKILL.md`; upstream also contains four
 `-zh-tw`/`-zh-cn` companion entrypoints. This cache-only update neither adds
@@ -149,14 +148,14 @@ parity or host loading. The floating installation ref remains `main`; it is not
 a source pin.
 
 The codex-delegate 0.1.7 cache observation is bound to commit
-`5b3d10112237e64716a685ec07170cb951e26c2d`, tree
-`a93cb546d601a3054cd0179d644895e0976c2b17` and plugin manifest blob
+`70fe6b18a748bd183cc5f897f2c1f40fbdc1bcd3`, tree
+`ab635dac1af4461b1a33bf139eee796ed09e9d1c` and plugin manifest blob
 `fbbebe86f95ea742eff0a9ae235cda2b687efed4`; the accepted codex-delegate
 baseline remains 0.1.5 and the floating installation ref remains `master`. The
-antigravity-delegate 0.1.5 cache observation is bound to commit
-`8f48484a41768fed3b67cbe37b41f57757dd7349`, tree
-`cfb9a366c3c75776557047b5a3d222ccdb27f5e4` and plugin manifest blob
-`92c119c72852a3317dbbddce81fb4776404bede4`; the accepted antigravity-delegate
+antigravity-delegate 0.1.7 cache observation is bound to commit
+`3c4753b6e83b05289f67a84be91a33f327525b69`, tree
+`14c31d2d1e1cf95dab7b677131dcd70a6b9e4aeb` and plugin manifest blob
+`6381e00bd9865076aef7e3ae5ebc673b91c5a407`; the accepted antigravity-delegate
 baseline remains 0.1.3 and the floating installation ref remains `master`. No
 source-content or host-loading acceptance is renewed for either delegate.
 

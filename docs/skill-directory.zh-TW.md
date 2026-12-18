@@ -109,6 +109,18 @@ claude plugin install antigravity-delegate@ai-research-skills
 | `codex-delegate` | Coding 工作 token 重、機械性、跨多檔案，Claude 督導、Codex 實際執行。 | [SKILL.md](https://github.com/WenyuChiou/codex-delegate/blob/master/skills/codex-delegate/SKILL.md) |
 | `antigravity-delegate` | 工作有明確邊界、機械性、非誠實性關鍵，Claude 督導、Antigravity 實際執行。 | [SKILL.md](https://github.com/WenyuChiou/antigravity-delegate/blob/master/skills/antigravity-delegate/SKILL.md) |
 
+### 伴隨技能（選配）
+
+Repo：[research-talk-coach](https://github.com/WenyuChiou/research-talk-coach)（`v1.0.0`）、
+[technical-visual-explainer](https://github.com/WenyuChiou/technical-visual-explainer)（`v1.1.1`）
+
+使用 `scripts/deploy.sh --with-companions` 或 `scripts/deploy.ps1 -WithCompanions` 一併部署（詳見 [install.zh-TW.md](install.zh-TW.md)）：
+
+| Skill | 何時用 | SKILL.md |
+|---|---|---|
+| `research-talk-coach` | 需要將研究論文轉為適合跨領域聽眾的簡報、完整逐字講稿與試講／Q&A 教練。 | [SKILL.md](https://github.com/WenyuChiou/research-talk-coach/blob/main/skills/research-talk-coach/SKILL.md) |
+| `technical-visual-explainer` | 需要 4 步混合式系統架構圖（`SVG`／`.drawio`）、漸進式簡報圖組，或依期刊領域分流的定量數據圖與表格。 | [SKILL.md](https://github.com/WenyuChiou/technical-visual-explainer/blob/main/skills/technical-visual-explainer/SKILL.md) |
+
 ## 快速建議
 
 - 新研究 workspace：先裝 `research-hub`（research-workspace plugin）。

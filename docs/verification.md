@@ -5,13 +5,13 @@
 > Gemini commands below are preserved historical evidence only. Current machine
 > status is catalog v4 plus the optional `agent-collab-harness` extension.
 
-**Current catalog sync:** 2026-12-18 for catalog 1.9.13 docs.
+**Current catalog sync:** 2026-12-18 for catalog 1.9.14 docs.
 Current machine-readable status lives in
 [`catalog/skills.yml`](../catalog/skills.yml): 18 active skills across
 5 plugins; `research-workspace` contains 13 skills including
 `research-workflow-orchestrator` and `research-analysis-verifier`; 16 skills are T1 and
 `research-workflow-orchestrator` plus `antigravity-delegate` are T2. This 2026-12-18 doc sync
-incorporates upstream releases for `academic-writing-skills` (`2.3.0`), companion `technical-visual-explainer` (`1.1.1`), and `research-hub` / `research-workspace` (`v1.13.0` / `0.5.65`, including `paper-memory-builder` citation verification & sync) without re-running unrelated live external-service tests.
+incorporates upstream doc/release updates across `academic-writing-skills` (`2.3.0`, `4ef6aea5`), `research-hub` / `research-workspace` (`v1.13.0` / `0.5.65`, `cdc9b017`), `zotero-skills` (`v0.4.0`, `f86213a6`), `codex-delegate` (`0.1.7`, `70fe6b18`), `antigravity-delegate` (`0.1.7`, `3c4753b6`), and companions `technical-visual-explainer` (`v1.1.1`, `810616ae`) and `research-talk-coach` (`v1.0.0`, `aae018f7`) without re-running unrelated live external-service tests.
 
 Historical audit sections below preserve point-in-time evidence, including
 the 2026-05-09 archived `gemini-delegate` checks.
@@ -22,6 +22,16 @@ the 2026-05-09 archived `gemini-delegate` checks.
 **Tester:** Claude (Opus 4.7) against the user's real workspace (1100+
 papers in `knowledge-base`, active Zotero library, live NotebookLM
 session).
+
+## 2026-12-18 — v1.9.14 Catalog Sync & Ecosystem Documentation / Companion Release Alignment (T1)
+
+- **Upstream doc & release sync across all 5 marketplace plugins (manifest blobs unchanged):**
+  - `academic-writing-skills` (`2.3.0`, `main` commit `4ef6aea5`, PR #70/#71): streamlined cover READMEs, restored trilingual section-guide link tables in `docs/USER_GUIDE{,.zh-TW,.zh-CN}.md`, aligned `Meta Muse Code` labels (`78 passed` targeted pytest + `64/64` localization checks).
+  - `research-hub` / `research-workspace` (`0.5.65`, `master` commit `cdc9b017`, PR #364): added CI badge & `Cursor` host in READMEs, aligned `notebooklm-py` `0.8.6` doc pins, scoped Writing pin descriptions to CI-tested `2.0.1` (`1.8.0` screenshot baseline), and documented `v1.13.0` citation verification/sync.
+  - `zotero-skills` (`0.4.0`, `master` commit `f86213a6`, PR #12, GitHub Release `v0.4.0`): added Antigravity row in client tables, dated `[0.4.0] - 2026-12-18` in `CHANGELOG.md`, and published GitHub Release `v0.4.0` (`129 passed, 1 skipped`).
+  - `codex-delegate` (`0.1.7`, `master` commit `70fe6b18`, PR #19) & `antigravity-delegate` (`0.1.7`, `master` commit `3c4753b6`, PR #9): added CI/MIT badges, compact host tables, `-BriefPath` PS5.1 doc fix (`antigravity-delegate`), and `v0.1.7` compatibility header (`codex-delegate`).
+- **Companion ecosystem releases:** `technical-visual-explainer` (`v1.1.1`, commit `810616ae`, PR #5; root `CHANGELOG.md`, `v1.1.1` badge, `research-hub` link, multi-host install, pruned unused legacy PNGs; `4/4` unit tests) and `research-talk-coach` (`v1.0.0`, commit `aae018f7`, PR #2, initial GitHub Release `v1.0.0`; `CHANGELOG.md`, `v1.0.0` badge, streamlined cover, `Cursor`/`--with-companions` + companion cross-links; `7/7` unit tests).
+- **Manifest observation & directory sync:** Synchronized `test-corpus/integration/manifest-observations.json`, `tests/test_academic_manifest_observation.py`, `tests/test_hub_source_acceptance.py`, `.claude-plugin/marketplace.json` (`1.9.14`), `catalog/skills.yml`, and `docs/skill-directory{,.zh-TW}.md` (added Companion skills section).
 
 ## 2026-12-18 — v1.9.13 Catalog Sync & Interactive 4-Mode Citation Verification / Clean Zotero-Obsidian Sync (T1)
 
