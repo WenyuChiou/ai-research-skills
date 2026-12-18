@@ -15,6 +15,12 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.9.11] - 2026-12-17
+
+### Changed
+
+- Synchronized `.claude-plugin/marketplace.json` (`1.9.11`), `catalog/skills.yml` (`academic-writing-skills` `2.3.0`, commit `c1118e59`, PR #69), `test-corpus/integration/manifest-observations.json`, docs, and manifest-observation tests for `academic-writing-skills` `2.3.0` (`(a)`/`(b)` panel tag defaults with `nature`/`science-cell` overrides, `FIG010` `/Type3` PDF check, `>= 11 pt` `FIG008` PDF micro-text check, O(N) negative scientific mathtext `FIG003` exemptions, upgraded `Table 1.` spanner examples, and unified visual routing), and updated companion `WenyuChiou/technical-visual-explainer` `v1.1.0` descriptions across all 5 localized `README` files.
+
 ## [1.9.10] - 2026-12-17
 
 ### Changed
@@ -2601,7 +2607,8 @@ Pinning `marketplace.json` plugin `ref` to `v0.1.0` is deferred — see
   matching, default-branch ↔ marketplace `ref` matching.
 - `LICENSE` — MIT.
 
-[Unreleased]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.9.10...HEAD
+[Unreleased]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.9.11...HEAD
+[1.9.11]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.9.10...v1.9.11
 [1.9.10]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.9.9...v1.9.10
 [1.9.9]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.9.8...v1.9.9
 [1.9.8]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.9.7...v1.9.8

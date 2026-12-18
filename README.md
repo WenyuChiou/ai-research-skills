@@ -63,7 +63,7 @@ Every stage passes plain-text `.research/` and `.paper/` files across sessions o
 | **Draft, polish & rebut** | `academic-writing-skills` · `paper-review` | Extended outlines, terminology/de-AI editing, reviewer rebuttals & domain peer-review memos |
 | **Persist & resume context** | `research-context-compressor` · `research-project-orienter` | Write `.research/` state manifests and orient new sessions without rescanning repos |
 | **Orchestrate & delegate** | `research-workflow-orchestrator` · `research-hub-multi-ai` · `codex-delegate` · `antigravity-delegate` | Checkpoint 8 stages at human gates and route bounded code/edits to Codex or Antigravity CLI |
-| **Slides & system diagrams** *(companion)* | [`research-talk-coach`](https://github.com/WenyuChiou/research-talk-coach) · [`technical-visual-explainer`](https://github.com/WenyuChiou/technical-visual-explainer) | Turn manuscripts into slide decks + speaker scripts and causal technical diagrams |
+| **Slides, diagrams & paper figures** *(companion)* | [`research-talk-coach`](https://github.com/WenyuChiou/research-talk-coach) · [`technical-visual-explainer`](https://github.com/WenyuChiou/technical-visual-explainer) | Turn manuscripts into slide decks + scripts, 4-step hybrid diagrams (`SVG`/`PDF`/`.drawio`), and domain-routed quantitative plots & tables |
 
 ## Documentation
 

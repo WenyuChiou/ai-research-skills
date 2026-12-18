@@ -63,7 +63,7 @@ powershell -ExecutionPolicy Bypass -File .\ai-research-skills\scripts\deploy.ps1
 | **起草、去 AI 味与返修** | `academic-writing-skills` · `paper-review` | 扩写提纲、术语审查、去 AI 腔、审稿回复信与多领域模拟同行评审备忘录 |
 | **跨会话保存与接手脉络** | `research-context-compressor` · `research-project-orienter` | 写入 `.research/` 项目清单，新对话免重扫仓库即可快速接手 |
 | **流程编排与跨模型分工** | `research-workflow-orchestrator` · `research-hub-multi-ai` · `codex-delegate` · `antigravity-delegate` | 只读步骤自动推进、关键闸门暂停审批，并将受控代码或编辑任务委派 Codex / Antigravity CLI |
-| **汇报 PPT 与系统图解** *(配套)* | [`research-talk-coach`](https://github.com/WenyuChiou/research-talk-coach) · [`technical-visual-explainer`](https://github.com/WenyuChiou/technical-visual-explainer) | 将论文转化为 PPT 结构＋逐字讲稿，以及从全景到局部的因果技术图解 |
+| **汇报、系统图解与论文图表** *(配套)* | [`research-talk-coach`](https://github.com/WenyuChiou/research-talk-coach) · [`technical-visual-explainer`](https://github.com/WenyuChiou/technical-visual-explainer) | 将论文转化为 PPT 讲稿、4 步混合式系统架构图（`SVG`/`PDF`/`.drawio`）与分领域定量数据图表 |
 
 ## 文档与治理规范
 

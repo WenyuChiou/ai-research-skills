@@ -63,7 +63,7 @@ powershell -ExecutionPolicy Bypass -File .\ai-research-skills\scripts\deploy.ps1
 | **집필·윤문·리뷰 답변** | `academic-writing-skills` · `paper-review` | 확장 개요, 용어 일관성·AI 투 제거, 리뷰어 답변서 및 분야별 모의 심사 메모 |
 | **세션 맥락 보존 및 재개** | `research-context-compressor` · `research-project-orienter` | `.research/` 매니페스트 작성으로 새 대화에서도 재스캔 없이 즉시 맥락 복원 |
 | **공정 제어 및 멀티 AI 위임** | `research-workflow-orchestrator` · `research-hub-multi-ai` · `codex-delegate` · `antigravity-delegate` | 읽기 작업 자동화·승인 게이트 정지 및 Codex / Antigravity CLI로의 범위 제한 작업 위임 |
-| **발표 슬라이드 & 도식화** *(연계)* | [`research-talk-coach`](https://github.com/WenyuChiou/research-talk-coach) · [`technical-visual-explainer`](https://github.com/WenyuChiou/technical-visual-explainer) | 논문을 발표 슬라이드·대본 및 고해상도 인과 시스템 다이어그램으로 변환 |
+| **발표 슬라이드·도식·논문 그림** *(연계)* | [`research-talk-coach`](https://github.com/WenyuChiou/research-talk-coach) · [`technical-visual-explainer`](https://github.com/WenyuChiou/technical-visual-explainer) | 논문을 발표 슬라이드·대본, 4단계 하이브리드 아키텍처 도식(`SVG`/`PDF`/`.drawio`) 및 분야별 정량 그래프·표로 변환 |
 
 ## 문서 및 거버넌스
 

@@ -63,7 +63,7 @@ powershell -ExecutionPolicy Bypass -File .\ai-research-skills\scripts\deploy.ps1
 | **撰寫、去 AI 味與回覆審稿** | `academic-writing-skills` · `paper-review` | 擴展大綱、術語一致性、去 AI 腔修訂、審稿回覆信與多領域模擬審稿備忘錄 |
 | **跨視窗保存與接手脈絡** | `research-context-compressor` · `research-project-orienter` | 寫入 `.research/` 專案記憶清單，新視窗免重掃專案即可快速接手 |
 | **流程控管與跨模型分工** | `research-workflow-orchestrator` · `research-hub-multi-ai` · `codex-delegate` · `antigravity-delegate` | 唯讀步驟自動推進、關鍵閘門暫停確認，並將明確程式碼／機械編輯委派 Codex 或 Antigravity CLI |
-| **簡報講稿與系統圖解** *(延伸)* | [`research-talk-coach`](https://github.com/WenyuChiou/research-talk-coach) · [`technical-visual-explainer`](https://github.com/WenyuChiou/technical-visual-explainer) | 將論文轉為投影片架構＋逐字講稿，以及從總覽到細節的因果技術圖解 |
+| **簡報、系統圖解與論文圖表** *(延伸)* | [`research-talk-coach`](https://github.com/WenyuChiou/research-talk-coach) · [`technical-visual-explainer`](https://github.com/WenyuChiou/technical-visual-explainer) | 將論文轉為投影片講稿、4 步混合式系統架構圖（`SVG`/`PDF`/`.drawio`）與分領域定量數據圖表 |
 
 ## 文件與治理規範
 

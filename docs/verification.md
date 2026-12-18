@@ -5,13 +5,13 @@
 > Gemini commands below are preserved historical evidence only. Current machine
 > status is catalog v4 plus the optional `agent-collab-harness` extension.
 
-**Current catalog sync:** 2026-12-17 for catalog 1.9.10 docs.
+**Current catalog sync:** 2026-12-17 for catalog 1.9.11 docs.
 Current machine-readable status lives in
 [`catalog/skills.yml`](../catalog/skills.yml): 18 active skills across
 5 plugins; `research-workspace` contains 13 skills including
 `research-workflow-orchestrator` and `research-analysis-verifier`; 16 skills are T1 and
 `research-workflow-orchestrator` plus `antigravity-delegate` are T2. This 2026-12-17 doc sync
-incorporates upstream releases for `academic-writing-skills` (`2.2.0`) and `research-analysis-verifier` (`v1.12.9` / `0.5.63`) without re-running unrelated live external-service tests.
+incorporates upstream releases for `academic-writing-skills` (`2.3.0`), companion `technical-visual-explainer` (`1.1.0`), and `research-analysis-verifier` (`v1.12.9` / `0.5.63`) without re-running unrelated live external-service tests.
 
 Historical audit sections below preserve point-in-time evidence, including
 the 2026-05-09 archived `gemini-delegate` checks.
@@ -22,6 +22,11 @@ the 2026-05-09 archived `gemini-delegate` checks.
 **Tester:** Claude (Opus 4.7) against the user's real workspace (1100+
 papers in `knowledge-base`, active Zotero library, live NotebookLM
 session).
+
+## 2026-12-17 — v1.9.11 Catalog Sync (`academic-writing-skills` `2.3.0` & Companion `technical-visual-explainer` `1.1.0`) (T1)
+
+- **`academic-writing-skills` (`2.3.0`, commit `c1118e59`, PR #69):** Switches `publication_figure_template.py` default panel tags to `(a)` / `(b)` / `(c)` with explicit `nature` (`a`/`b`) and `science-cell` (`A`/`B`) domain overrides, adds `FIG010` (`/Type3` bitmap PDF & corrupt-PDF gate) plus `>= 11 pt` PDF `FIG008` micro-text checks with superscript geometry allowance and O(N) negative scientific mathtext `FIG003` exemptions in `audit_figure_style.py`, updates trilingual `Table 1.` / `表 1.` spanner display examples across `en`/`zh-TW`/`zh-CN`, and consolidates routing for complex multi-domain plots, tables, 4-step hybrid concept/architecture diagrams, and progressive talk visuals to companion `WenyuChiou/technical-visual-explainer` (`v1.1.0`). Verified via `64` localization checks, `186` adapter-bundle hashes, `43/43` regression checks, `169 passed, 2 skipped` targeted pytest cases, and Ubuntu CI (`pytest`, `skill-version-guard`, `Greptile Review` PASS).
+- **Companion skill & README sync:** Updated `technical-visual-explainer` (`v1.1.0`, PR #2) description across all 5 localized READMEs (`README.md`, `README.zh-TW.md`, `README.zh-CN.md`, `README.ja.md`, `README.ko.md`) and synchronized `academic-writing-skills` (`2.3.0`, commit `c1118e59`) in `test-corpus/integration/manifest-observations.json`, `tests/test_academic_manifest_observation.py`, and `.claude-plugin/marketplace.json`.
 
 ## 2026-12-17 — v1.9.10 Catalog Sync & Loop Control-Flow / Width / Token-Boundary Closure Verification (T1)
 

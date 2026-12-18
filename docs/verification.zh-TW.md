@@ -4,12 +4,12 @@
 > catalog、marketplace、install 或 routing surface。下方 Gemini 指令只保留為歷史
 > 證據。目前 machine-readable 狀態是 catalog v4 與選配 `agent-collab-harness`。
 
-**目前 catalog 同步：** 2026-12-17，對應 catalog 1.9.10 文件。
+**目前 catalog 同步：** 2026-12-17，對應 catalog 1.9.11 文件。
 機器可讀狀態以 [`catalog/skills.yml`](../catalog/skills.yml) 為準：
 5 個 plugin、18 個 active skills；`research-workspace` 有 13 個 skills，
 包含 `research-workflow-orchestrator` 與 `research-analysis-verifier`；16 個 skill 是 T1，
 `research-workflow-orchestrator` 與 `antigravity-delegate` 是 T2。這次 2026-12-17 文件同步納入
-`academic-writing-skills`（`2.2.0`）與 `research-analysis-verifier`（`v1.12.9` / `0.5.63`）上游發佈紀錄，未重跑無關的 live external-service tests。
+`academic-writing-skills`（`2.3.0`）、伴隨 skill `technical-visual-explainer`（`1.1.0`）與 `research-analysis-verifier`（`v1.12.9` / `0.5.63`）上游發佈紀錄，未重跑無關的 live external-service tests。
 
 下方保留 point-in-time 歷史稽核證據，包含 2026-05-09 archived
 `gemini-delegate` checks。
@@ -21,6 +21,11 @@
 完整逐項命令、預期、實際輸出與證據路徑見英文版 [verification.md](verification.md)。本檔提供中文使用者的快速摘要與本次 pass 變更紀錄。
 
 [`catalog/skills.yml`](../catalog/skills.yml) 的 `verified_on` 欄位是機器可讀的真實來源。
+
+## 2026-12-17 — v1.9.11 Catalog 同步（`academic-writing-skills` `2.3.0` 與伴隨 skill `technical-visual-explainer` `1.1.0`）（T1）
+
+- **`academic-writing-skills`（`2.3.0`，commit `c1118e59`，PR #69）：** 將 `publication_figure_template.py` 預設子圖標籤調整為括號小寫 `(a)` / `(b)` / `(c)`，並明訂 `nature`（`a`/`b`）與 `science-cell`（`A`/`B`）領域切換鍵；於 `audit_figure_style.py` 新增 `FIG010`（PDF `/Type3` 點陣字體與損毀 PDF 阻斷）及 `>= 11 pt` PDF `FIG008` 微小文字檢查（含上下標幾何豁免）與 O(N) 負數科學記號 mathtext `FIG003` 豁免；升級三語 `Table 1.` / `表 1.` 分層表頭範例，並將複雜跨領域圖表、4 步混合概念／架構圖與簡報視覺圖組統一路由至伴隨 skill `WenyuChiou/technical-visual-explainer`（`v1.1.0`）；上游通過 `64` 項語系檢查、`186` 檔 adapter bundle 驗證、`43/43` 迴歸測試、`169 passed, 2 skipped` targeted pytest 與 Ubuntu CI 檢查（`pytest`、`skill-version-guard`、`Greptile Review` PASS）。
+- **伴隨 skill 與五語 README 同步：** 更新 5 份語系 README（`README.md`、`README.zh-TW.md`、`README.zh-CN.md`、`README.ja.md`、`README.ko.md`）中 `technical-visual-explainer`（`v1.1.0`，PR #2）說明，並於 `test-corpus/integration/manifest-observations.json`、`tests/test_academic_manifest_observation.py` 與 `.claude-plugin/marketplace.json` 同步 `academic-writing-skills`（`2.3.0`，commit `c1118e59`）。
 
 ## 2026-12-17 — v1.9.10 Catalog 同步與迴圈流程／寬度／Token 邊界結案驗證（T1）
 

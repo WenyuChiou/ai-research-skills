@@ -63,7 +63,7 @@ powershell -ExecutionPolicy Bypass -File .\ai-research-skills\scripts\deploy.ps1
 | **執筆・推敲・査読返答** | `academic-writing-skills` · `paper-review` | 構成案展開、用語一貫性・AI 臭除去、査読反論書＆分野別模擬査読メモ |
 | **セッション記憶維持と再開** | `research-context-compressor` · `research-project-orienter` | `.research/` マニフェスト生成で新セッションでも再走査なしに即時把握 |
 | **工程制御とマルチ AI 委譲** | `research-workflow-orchestrator` · `research-hub-multi-ai` · `codex-delegate` · `antigravity-delegate` | 読取工程の自動化・承認ゲート停止と、Codex / Antigravity CLI への境界明確な実装委譲 |
-| **発表スライド・技術図解** *(連携)* | [`research-talk-coach`](https://github.com/WenyuChiou/research-talk-coach) · [`technical-visual-explainer`](https://github.com/WenyuChiou/technical-visual-explainer) | 論文からの発表スライド＋台本生成および因果システム図解の作成 |
+| **発表スライド・図解・論文図表** *(連携)* | [`research-talk-coach`](https://github.com/WenyuChiou/research-talk-coach) · [`technical-visual-explainer`](https://github.com/WenyuChiou/technical-visual-explainer) | 論文からの発表スライド＋台本生成、4段階ハイブリッド構成図（`SVG`/`PDF`/`.drawio`）および分野別定量図表の作成 |
 
 ## ドキュメント・ガバナンス
 

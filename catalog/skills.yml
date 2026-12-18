@@ -763,6 +763,7 @@ families:
           checks, `575` local tests, Ubuntu CI live CJK rendering, `adapter_version: 1.0.0`,
           `verified_files: 186`). Historical accepted baseline `1.3.24` and `verified_on`
           remain unchanged.
+          2026-12-17 sync note (`2.3.0`, commit `c1118e59`, PR #69): switches `publication_figure_template.py` default panel tags to `(a)`/`(b)`/`(c)` across domains with explicit `nature` (`a`/`b`) and `science-cell` (`A`/`B`) overrides, adds `FIG010` PDF `/Type3` bitmap font and corrupt-PDF checks plus `11 pt` `FIG008` PDF micro-text and O(N) negative scientific mathtext precision in `audit_figure_style.py`, upgrades `Table 1.` spanner examples across EN/zh-TW/zh-CN, and routes complex multi-domain plots/tables and 4-step hybrid diagrams to companion `WenyuChiou/technical-visual-explainer` `v1.1.0` (`43/43` regression checks, `adapter_version: 1.0.0`, `verified_files: 186`). Historical accepted baseline `1.3.24` and `verified_on` remain unchanged.
         lifecycle_status: active
         workflow_stages: [write, release]
         runtime_mode: instructions
