@@ -4,12 +4,12 @@
 > catalog、marketplace、install 或 routing surface。下方 Gemini 指令只保留為歷史
 > 證據。目前 machine-readable 狀態是 catalog v4 與選配 `agent-collab-harness`。
 
-**目前 catalog 同步：** 2026-12-17，對應 catalog 1.9.10 文件。
+**目前 catalog 同步：** 2026-12-18，對應 catalog 1.9.11 文件。
 機器可讀狀態以 [`catalog/skills.yml`](../catalog/skills.yml) 為準：
 5 個 plugin、18 個 active skills；`research-workspace` 有 13 個 skills，
 包含 `research-workflow-orchestrator` 與 `research-analysis-verifier`；16 個 skill 是 T1，
-`research-workflow-orchestrator` 與 `antigravity-delegate` 是 T2。這次 2026-12-17 文件同步納入
-`academic-writing-skills`（`2.2.0`）與 `research-analysis-verifier`（`v1.12.9` / `0.5.63`）上游發佈紀錄，未重跑無關的 live external-service tests。
+`research-workflow-orchestrator` 與 `antigravity-delegate` 是 T2。這次 2026-12-18 文件同步納入
+`academic-writing-skills`（`2.3.0`）、`research-analysis-verifier`（`v1.12.10` / `0.5.64`）與生態夥伴套件 `technical-visual-explainer`（`v1.1.1`）上游發佈紀錄，未重跑無關的 live external-service tests。
 
 下方保留 point-in-time 歷史稽核證據，包含 2026-05-09 archived
 `gemini-delegate` checks。
@@ -21,6 +21,13 @@
 完整逐項命令、預期、實際輸出與證據路徑見英文版 [verification.md](verification.md)。本檔提供中文使用者的快速摘要與本次 pass 變更紀錄。
 
 [`catalog/skills.yml`](../catalog/skills.yml) 的 `verified_on` 欄位是機器可讀的真實來源。
+
+## 2026-12-18 — v1.9.11 Catalog 同步與跨平台路徑字串／顯示字面值結案驗證（T1）
+
+- **`research-analysis-verifier`（`research-hub` `v1.12.10` / plugin `0.5.64`，commit `f0563fd2`，PR #362，PyPI `research-hub-pipeline==1.12.10`；承接 `v1.12.9` / PR #361..`v1.12.0` / PR #352）：** 透過 `_is_ast_platform_path_str` 與 `path_str_vars` 追蹤依賴作業系統的路徑字串運算（`str(Path)`、`f"{Path}"`、`os.path.join`、`os.fspath`），保留跨平台分支避免在 Windows 被誤裁而漏保（關閉 `P1-R2-01`）；並透過 `_visit_display_arg` 排除純顯示用的 `print()`/`logging.*`/`warnings.warn()` 字面值路徑誤判同時保留巢狀真實 I/O（關閉 `P2-R2-01`）。通過 Python 3.10–3.14 完整 CI（`31/31` 項非略過檢查通過）及 PyPI 隔離環境使用者 E2E `PASS`（12 個受保護路徑阻擋覆寫、7 個誘餌／稽核輸出路徑可寫）。
+- **`academic-writing-skills`（`2.3.0`，commit `c1118e59`，PR #69，CI `run 50224060240`）：** 將預設子圖標籤改為 `(a)/(b)`（支援 `nature`/`science-cell` 覆寫）、新增 `pdf.fonttype=42`/`ps.fonttype=42`/`svg.fonttype=path` 與 `FIG010` PDF 字體 preflight（`lint_pdf_file()`）及 `11pt` PDF 字體下限檢查、重繪三語範例，並統一複雜視覺路由至 `WenyuChiou/technical-visual-explainer` 且完成 manifest observation 同步。
+- **Manifest observation 同步：** 更新 `research-hub`（`0.5.64`，commit `f0563fd2`）與 `academic-writing-skills`（`2.3.0`，commit `c1118e59`）於 `test-corpus/integration/manifest-observations.json` 與 `.claude-plugin/marketplace.json`。
+- **生態夥伴發佈驗證（`technical-visual-explainer` `v1.1.1`，commit `1442453c`，PR #3）：** 驗證確定性 Mode 2 SVG 與同步 `.drawio` 生成器（`flowchart_kit.py`）、`audit_paper_figure.py` 之 `FIG011` SVG preflight 檢查及精簡中英文 README（`24/24` eval、`4/4` 單元測試、CI 通過與本機 `19/19` SHA-256 一致）。
 
 ## 2026-12-17 — v1.9.10 Catalog 同步與迴圈流程／寬度／Token 邊界結案驗證（T1）
 
