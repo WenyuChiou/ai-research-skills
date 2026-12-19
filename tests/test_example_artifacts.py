@@ -107,16 +107,41 @@ def test_unresolved_linked_claims_both_branches():
     assert _unresolved_linked_claims({"gaps": [{"id": "G1", "linked_claim": None}]}, ids) == []
 
 
-def test_figures_support_real_claims():
-    """Every figures[].supports_claims id resolves to a claim id (the
-    figure↔claim reciprocity rule the claim-evidence audit relies on)."""
-    claim_ids = {c["id"] for c in _load("example-paper-memory-claims.yml")["claims"]}
-    for fig in _load("example-paper-memory-figures.yml")["figures"]:
-        for cid in fig.get("supports_claims", []):
-            assert cid in claim_ids, (
-                f"figure {fig.get('id')} supports_claims={cid!r} not in claims "
-                f"{sorted(claim_ids)}"
-            )
+def _unpaired_links(claims, figures):
+    from_claims = {(c["id"], fid) for c in claims for fid in c["figure_or_table"]}
+    from_figures = {(cid, f["id"]) for f in figures for cid in f["supports_claims"]}
+    return from_claims ^ from_figures
+
+
+def test_figure_claim_links_in_both_directions():
+    claims = _load("example-paper-memory-claims.yml")["claims"]
+    figures = _load("example-paper-memory-figures.yml")["figures"]
+    assert not _unpaired_links(claims, figures)
+
+
+def test_reciprocity_rejects_either_missing_side():
+    claims = [{"id": "C1", "figure_or_table": ["Fig1"]}]
+    figures = [{"id": "Fig1", "supports_claims": ["C1"]}]
+    assert not _unpaired_links(claims, figures)
+    assert _unpaired_links(claims, []) == {("C1", "Fig1")}
+    assert _unpaired_links([], figures) == {("C1", "Fig1")}
+
+
+def test_paper_memory_uses_only_available_evidence():
+    data = _load("example-paper-memory-claims.yml")
+    assert not _claims_anti_leakage_violations(data)
+    claims = data["claims"]
+    for claim in claims:
+        for artifact in claim["evidence_artifacts"]:
+            path = (DOCS / artifact).resolve()
+            assert path.is_relative_to(DOCS) and path.is_file() and path.stat().st_size
+    # Only the catalog title is available. No paper or figures are bundled.
+    assert claims[0]["status"] == "draft"
+    assert claims[0]["evidence_artifacts"] == ["example-topic-dossier.bib"]
+    bib = (DOCS / "example-topic-dossier.bib").read_text(encoding="utf-8")
+    assert "@article{kizilkaya2025hydrollm," in bib and "Toward HydroLLM:" in bib
+    assert len(claims) == 5 and all(c["status"] == "gap" for c in claims[1:])
+    assert not _load("example-paper-memory-figures.yml")["figures"]
 
 
 def test_topic_dossier_gaps_have_verdict_and_consumer():

@@ -254,14 +254,17 @@ manifest 的 `research_question` 逐字鏡像了 [`example-design-brief.md`](exa
 | `figures.yml` | 圖表清單，包含 `file`, `panels`, `key_numbers`, `supports_claims` 交叉引用。`file:` 接受 sentinel 值，如 `embedded-in-manuscript` (v0.3.16+)，用於沒有可分離圖表來源檔案的基於 Word 的工作流程。 |
 | `revision_history.yml` | 僅供附加的 audit trail，記錄每個修訂回合中哪些 claim 被新增 / 更改 / 刪除。 |
 
-一個圍繞 Kizilkaya et al. 2025 (*"Toward HydroLLM"*) 建立的摘要層級範例 — 交叉連結到 [`example-topic-dossier.bib`](example-topic-dossier.bib) 條目 — 作為以下檔案提供：
+以 *Toward HydroLLM* 為例，先看[書目](example-topic-dossier.bib)中的 `kizilkaya2025hydrollm`。
+[主張清單](example-paper-memory-claims.yml)的 C1 只根據篇名描述主題，保留為草稿。C2–C5 是要查閱全文才能回答的問題。
+尚未看到原圖時，[圖表清單](example-paper-memory-figures.yml)保持空白。確認圖表能支持主張後，在 `supports_claims` 與 `figure_or_table` 雙向記錄。
 
-- [`example-paper-memory-claims.yml`](example-paper-memory-claims.yml)
-- [`example-paper-memory-figures.yml`](example-paper-memory-figures.yml)
+安裝 Research Hub 後，從目錄專案根目錄執行以下檢查。證據檔預設從 YAML 所在的 `docs/` 讀取。
+這兩個指令會檢查檔案和連結。標記為「有證據支持」前，仍須讀過原文。
 
-The claims 檔案展示了 `gap` 狀態 + `gap_reason` 模式 (claim C5 — 摘要本身無法支持的範圍限制)。figures 檔案展示了 `embedded-in-manuscript` sentinel。
-
-一個針對完整的 Kizilkaya 2025 手稿 (不僅是摘要) 的真實 `paper-memory-builder` 執行，會將這些摘要層級的 claim 替換為更細粒度的 Methods / Results claim，並用來自 `figures/` 目錄的具體路徑填充 `figures[].file`。
+```sh
+research-hub-check-claims --strict --figures-file docs/example-paper-memory-figures.yml docs/example-paper-memory-claims.yml
+research-hub-check-figures --strict --claims-file docs/example-paper-memory-claims.yml docs/example-paper-memory-figures.yml
+```
 
 ---
 
