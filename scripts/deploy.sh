@@ -231,6 +231,38 @@ is_personal_override_target() {
   return 1
 }
 
+# Compare the files supplied by the local source. User-only files are
+# handled separately by the existing override and receipt checks.
+source_file_matches() {
+  local expected actual
+  [[ -f "$2" ]] || return 1
+  expected="$(sha256_file "$1")" || return 1
+  actual="$(sha256_file "$2")" || return 1
+  [[ -n "$expected" && "$expected" == "$actual" ]]
+}
+
+source_files_match() {
+  local src="$1" target="$2" file rel
+  "$FIND_BIN" -H "$src" -type f ! -name ".ai-research-skills-receipt.json" -print0 |
+    while IFS= read -r -d '' file; do
+      rel="${file#"$src/"}"
+      source_file_matches "$file" "$target/$rel" || return 1
+    done
+}
+
+bundle_matches() {
+  local src="$1" target="$2" repo
+  source_files_match "$src" "$target" || return 1
+  if [[ "$src" == */skills/zotero-skills ]]; then
+    repo="${src%/skills/zotero-skills}"
+    [[ -f "$repo/scripts/zotero_client.py" ]] || return 1
+    source_files_match "$repo/scripts" "$target/scripts" || return 1
+    if [[ -f "$repo/config.example.json" ]]; then
+      source_file_matches "$repo/config.example.json" "$target/config.example.json" || return 1
+    fi
+  fi
+}
+
 classify_target_status() {
   local target="$1"
   local src_dir="${2:-}"
@@ -246,8 +278,8 @@ classify_target_status() {
     echo "skipped:personal-override"
     return
   fi
-  if [[ -n "$src_dir" && -f "$src_dir/SKILL.md" && -f "$target/SKILL.md" ]]; then
-    if [[ "$(sha256_file "$src_dir/SKILL.md")" == "$(sha256_file "$target/SKILL.md")" ]]; then
+  if ((CHECK_ONLY)) && [[ -n "$src_dir" && -f "$src_dir/SKILL.md" && -f "$target/SKILL.md" ]]; then
+    if bundle_matches "$src_dir" "$target"; then
       echo "up-to-date"
     else
       echo "update-available"

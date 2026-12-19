@@ -137,6 +137,37 @@ function Test-PersonalOverrideTarget([string]$TargetPath, [string]$SrcDir) {
   return $false
 }
 
+# Compare only files supplied by the source. Preserve local override handling.
+function Test-SourceFiles([string]$Source, [string]$Target) {
+  $base = (Get-Item -LiteralPath $Source -Force).FullName
+  foreach ($file in (Get-ChildItem -LiteralPath $base -Recurse -File -Force)) {
+    if ($file.Name -eq ".ai-research-skills-receipt.json") { continue }
+    $relative = $file.FullName.Substring($base.Length).TrimStart('\', '/')
+    $dest = Join-Path $Target $relative
+    if (-not (Test-Path -LiteralPath $dest -PathType Leaf)) { return $false }
+    if ((Get-Sha256Hex $file.FullName) -ne (Get-Sha256Hex $dest)) { return $false }
+  }
+  return $true
+}
+
+function Test-BundleMatches([string]$SrcDir, [string]$TargetPath) {
+  if (-not (Test-SourceFiles $SrcDir $TargetPath)) { return $false }
+  $src = Get-Item -LiteralPath $SrcDir -Force
+  if ($src.Name -eq "zotero-skills") {
+    $root = $src.Parent.Parent.FullName
+    $scripts = Join-Path $root "scripts"
+    if (-not (Test-Path -LiteralPath (Join-Path $scripts "zotero_client.py") -PathType Leaf)) { return $false }
+    if (-not (Test-SourceFiles $scripts (Join-Path $TargetPath "scripts"))) { return $false }
+    $example = Join-Path $root "config.example.json"
+    if (Test-Path -LiteralPath $example -PathType Leaf) {
+      $dest = Join-Path $TargetPath "config.example.json"
+      if (-not (Test-Path -LiteralPath $dest -PathType Leaf)) { return $false }
+      if ((Get-Sha256Hex $example) -ne (Get-Sha256Hex $dest)) { return $false }
+    }
+  }
+  return $true
+}
+
 function Get-TargetStatus([string]$TargetPath, [string]$SrcDir) {
   if (-not (Test-Path -LiteralPath $TargetPath)) {
     return "missing"
@@ -147,11 +178,11 @@ function Get-TargetStatus([string]$TargetPath, [string]$SrcDir) {
   if (Test-PersonalOverrideTarget $TargetPath $SrcDir) {
     return "skipped:personal-override"
   }
-  if (-not [string]::IsNullOrEmpty($SrcDir)) {
+  if ($Check -and -not [string]::IsNullOrEmpty($SrcDir)) {
     $srcMd = Join-Path $SrcDir "SKILL.md"
     $dstMd = Join-Path $TargetPath "SKILL.md"
     if ((Test-Path -LiteralPath $srcMd -PathType Leaf) -and (Test-Path -LiteralPath $dstMd -PathType Leaf)) {
-      if ((Get-Sha256Hex $srcMd) -eq (Get-Sha256Hex $dstMd)) {
+      if (Test-BundleMatches $SrcDir $TargetPath) {
         return "up-to-date"
       }
     }

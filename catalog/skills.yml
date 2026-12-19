@@ -716,7 +716,7 @@ families:
     canonical_repo: https://github.com/WenyuChiou/academic-writing-skills
     default_branch: main
     install:
-      summary: Install the two-skill academic-writing plugin from the marketplace.
+      summary: Install the academic-writing plugin from the marketplace. The catalog lists two core skills. The upstream bundle also includes their Chinese variants.
       commands:
         - claude plugin install academic-writing-skills@ai-research-skills
     tools:
@@ -825,7 +825,7 @@ families:
     canonical_repo: https://github.com/WenyuChiou/zotero-skills
     default_branch: master
     install:
-      summary: Install the standalone Zotero plugin when you need deep library operations; portable hosts use the inner skills/zotero-skills directory.
+      summary: Use the standalone Zotero plugin for deep library operations. For a portable copy, copy skills/zotero-skills/ and add the repository-root scripts/ and config.example.json to the skill folder. Check for scripts/zotero_client.py.
       commands:
         - claude plugin install zotero-skills@ai-research-skills
     tools:

@@ -130,7 +130,7 @@ the first CLI failure; scope can be user, project, or local.
 
 With `auto`, the scripts select every host with a CLI on the path or a matching settings directory. If none are detected, they stop before fetching or installing anything. Choose one explicitly with `--platform codex` or `-Platform codex`. Use `all` only to target all five hosts.
 
-In the read-only check, `installed` means a receipt or origin marker was found without a source comparison. For `up-to-date`, provide local clones with `--source-root` or `-SourceRoot`. This compares `SKILL.md` with that local copy. It cannot establish the latest upstream version or whether a host loaded the skill.
+In the read-only check, `installed` means a receipt or origin marker was found without a source comparison. For `up-to-date`, provide local clones with `--source-root` or `-SourceRoot`. This checks the files supplied by that local copy, including references, scripts and the Zotero helper. `update-available` can indicate a missing or changed file. The check cannot establish the latest upstream version or whether a host loaded the skill.
 
 For teams working across **Claude Code**, **Codex**, **Gemini CLI**, **Antigravity**, and **Cursor**, the deploy wrappers check prerequisites (`git`, `python`, AI hosts, optional `:23119` Zotero port) and copy all 18 leaf skills (plus `zotero-skills` helper scripts and `config.example.json`):
 
@@ -413,10 +413,14 @@ git clone https://github.com/WenyuChiou/codex-delegate
 git clone https://github.com/WenyuChiou/antigravity-delegate
 ```
 
-Each repo's `SKILL.md` files live under `skills/<skill-name>/`. For
-`research-hub`, that includes 13 skills. `academic-writing-skills` has two
-skills; `zotero-skills`, `codex-delegate`, and `antigravity-delegate` have one
-skill each.
+For a manual install, copy the whole `skills/<skill-name>/` directory so
+references and delegate wrappers stay with `SKILL.md`. For `zotero-skills`,
+also copy `scripts/` and `config.example.json` from the repository root into
+that skill folder. Check for `scripts/zotero_client.py` before using the helper.
+
+The 18 catalog entries include 13 Hub skills and two core writing skills.
+The upstream writing repository also ships four Chinese variants. Hub manuscript
+audits need the [complete trusted writing bundle](runtime-contract.md#local-workspace-and-writing-adapter).
 
 ### 2. Load per host
 

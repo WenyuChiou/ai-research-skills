@@ -32,6 +32,11 @@
 
 若需管理本機研究專案、文獻總表（split Reading Desk、可排序文獻總表、附加式分類與書目筆記）與一鍵啟動器（`research-hub-pipeline>=1.3.0` 或原始碼版之 `research-hub open --demo`／`serve --workspace`），請參考 Hub 的[工作區指南](https://github.com/WenyuChiou/research-hub/blob/master/docs/workspace-guide.zh-TW.md)與 [README](https://github.com/WenyuChiou/research-hub/blob/master/README.zh-TW.md)，而非下方的線上搜尋 smoke test。請先執行 `research-hub open --help` 等指令說明檢查；原始碼文件與套件版本號本身不代表已安裝 wheel 具備相同功能。離線示範不需要 Zotero 或 NotebookLM 帳號，也不會執行 AI 模型或認定科學結論。
 
+Hub 查核手稿需要完整且可信任的[寫作套件](https://github.com/WenyuChiou/academic-writing-skills/blob/main/docs/workspace-adapter.md)。
+手動複製兩個技能資料夾只會提供技能本身。請核對 [Hub 測試過的寫作版本](https://github.com/WenyuChiou/research-hub/blob/master/docs/workspace-writing-source.json)、
+目錄的[已審查快照](../test-corpus/integration/upstream-contracts.json)與[市集版本紀錄](../test-corpus/integration/manifest-observations.json)。
+這三者可能指向不同版本，市集版本號本身不能證明套件與 Hub 相容。
+
 ## 文獻搜尋前的 Agent Preflight
 
 原生搜尋先依 [Stage 1](pipeline.zh-TW.md#1-找文獻) 確認 host 實際可用的搜尋／

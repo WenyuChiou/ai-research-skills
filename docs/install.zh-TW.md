@@ -95,7 +95,7 @@ idempotence 已驗證。實際安裝在第一個 CLI failure 停止；scope 可�
 
 `auto` 會選取所有在 PATH 中有執行指令或已有設定目錄的平台。若偵測不到平台，腳本會在下載或安裝前停止。可以用 `--platform codex` 或 `-Platform codex` 指定單一平台。只有需要五個平台時才選 `all`。
 
-唯讀檢查中的 `installed` 表示找到安裝紀錄或來源標記，尚未比對來源。使用 `--source-root` 或 `-SourceRoot` 指定本機來源後，`up-to-date` 表示 `SKILL.md` 與該副本相符。檢查無法確認上游最新版或平台是否已載入技能。
+唯讀檢查中的 `installed` 表示找到安裝紀錄或來源標記，尚未比對來源。使用 `--source-root` 或 `-SourceRoot` 指定本機來源後，`up-to-date` 表示本機來源提供的檔案相符，包括參考資料、腳本與 Zotero 輔助程式。`update-available` 也可能是因為缺少檔案或內容不同。檢查無法確認上游最新版或平台是否已載入技能。
 
 若需同時在 **Claude Code**、**Codex**、**Gemini CLI**、**Antigravity** 與 **Cursor** 之間部署全數 18 顆技能，`deploy.sh`／`deploy.ps1` 會先檢查本機環境（`git`、`python`、已安裝 AI 平台、可選 `:23119` Zotero 埠），再連同 `zotero-skills` 輔助腳本與 `config.example.json` 一併安全複製就位：
 
@@ -276,9 +276,13 @@ git clone https://github.com/WenyuChiou/codex-delegate
 git clone https://github.com/WenyuChiou/antigravity-delegate
 ```
 
-每個 repo 的 `SKILL.md` 都在 `skills/<skill-name>/` 底下。`research-hub`
-有 13 份 skill；`academic-writing-skills` 有 2 份；`zotero-skills`、
-`codex-delegate`、`antigravity-delegate` 各 1 份。
+手動安裝時，請複製整個 `skills/<skill-name>/` 資料夾，保留 `SKILL.md` 用到的參考資料與委派腳本。
+安裝 `zotero-skills` 時，還要把儲存庫根目錄的 `scripts/` 與 `config.example.json` 複製到該技能資料夾內。
+使用前確認其中有 `scripts/zotero_client.py`。
+
+目錄的 18 個技能包含 13 個 Hub 技能和兩個核心寫作技能。
+寫作儲存庫另附四個繁簡中文版本。若要用 Hub 查核手稿，
+請依照[執行環境說明](runtime-contract.zh-TW.md#本機視覺工作區)設定完整且可信任的寫作套件。
 
 ### 2. 各 host 載入方式
 

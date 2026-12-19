@@ -133,6 +133,43 @@ def test_auto_detects_only_present_hosts_and_counts_uncompared_installs(deploy_c
     assert "up-to-date=1" in summary and "installed=0" in summary and "missing=35" in summary
 
 
+def test_check_compares_bundled_files_even_when_skill_text_matches(deploy_check, tmp_path):
+    sources = _build_synthetic_sources(tmp_path / "sources [offline]")
+    installed = tmp_path / "home" / ".codex" / "skills"
+    for slug in ("zotero-skills", "codex-delegate", "antigravity-delegate"):
+        shutil.copytree(sources / slug / "skills" / slug, installed / slug)
+    wrapper = sources / "codex-delegate/skills/codex-delegate/scripts/run_codex.sh"
+    wrapper.parent.mkdir()
+    wrapper.write_text("current", encoding="utf-8")
+    (installed / "codex-delegate/scripts").mkdir()
+    old = installed / "codex-delegate/scripts/run_codex.sh"
+    old.write_text("previous", encoding="utf-8")
+    guide = sources / "antigravity-delegate/skills/antigravity-delegate/references/guide v2.md"
+    guide.parent.mkdir()
+    guide.write_text("new guidance", encoding="utf-8")
+
+    def statuses():
+        result = deploy_check("codex", source=sources)
+        assert result.returncode == 0, result.stderr
+        return {line.split()[1]: line.split()[2] for line in result.stdout.splitlines()[1:-1]}
+
+    # A manual leaf-only install lacks the repo-level Zotero client. A wrapper
+    # or a reference can also change upstream without touching SKILL.md.
+    expected = {"zotero-skills", "codex-delegate", "antigravity-delegate"}
+    assert {k for k, v in statuses().items() if v == "update-available"} == expected
+    assert old.read_text(encoding="utf-8") == "previous"
+    assert not (installed / "zotero-skills/scripts").exists()
+    shutil.copytree(sources / "zotero-skills/scripts", installed / "zotero-skills/scripts")
+    shutil.copy2(sources / "zotero-skills/config.example.json", installed / "zotero-skills")
+    shutil.copy2(wrapper, old)
+    shutil.copytree(guide.parent, installed / "antigravity-delegate/references")
+    assert {k for k, v in statuses().items() if v == "up-to-date"} == expected
+
+    # An incomplete source cannot establish a working Zotero install.
+    (sources / "zotero-skills/scripts/zotero_client.py").unlink()
+    assert statuses()["zotero-skills"] == "update-available"
+
+
 def test_bash_deploy_dry_run_is_repeatable_and_side_effect_free(tmp_path):
     fake_home = tmp_path / "home"
     fake_home.mkdir()
