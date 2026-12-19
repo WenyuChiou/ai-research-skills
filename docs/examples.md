@@ -312,6 +312,8 @@ both `supports_claims` and `figure_or_table`.
 Run these checks from the catalog root with Research Hub installed.
 The evidence root defaults to the YAML directory (`docs/`). These commands
 check files and links. Read the source before marking a claim supported.
+If the bibliography’s SHA-256 differs from C1’s, review the changes and recheck the title
+before updating `artifact_digests`.
 
 ```sh
 research-hub-check-claims --strict --figures-file docs/example-paper-memory-figures.yml docs/example-paper-memory-claims.yml

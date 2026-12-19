@@ -8,6 +8,8 @@ claims:
       assessing hydrology-specific knowledge in large language models.
     evidence_type: source_passage
     evidence_artifacts: ["example-topic-dossier.bib"]
+    artifact_digests:
+      example-topic-dossier.bib: 29227ae39f309ecf6628c5901dc9565f00651206e631642b0c7d8b4da7d88bbd
     figure_or_table: []
     status: draft
     risk: >-

@@ -5,6 +5,7 @@ but until 1.5.30 it never opened a single example artifact it shipped — which 
 how a dangling `linked_claim: C6` (fixed in 1.5.29) reached users. These tests
 close that silent-failure surface.
 """
+from hashlib import sha256
 from pathlib import Path
 import re
 from xml.etree import ElementTree as ET
@@ -142,6 +143,19 @@ def test_paper_memory_uses_only_available_evidence():
     assert "@article{kizilkaya2025hydrollm," in bib and "Toward HydroLLM:" in bib
     assert len(claims) == 5 and all(c["status"] == "gap" for c in claims[1:])
     assert not _load("example-paper-memory-figures.yml")["figures"]
+
+
+def test_hydrollm_claim_pins_the_bibliography_bytes(tmp_path):
+    c1 = _load("example-paper-memory-claims.yml")["claims"][0]
+    source = DOCS / "example-topic-dossier.bib"
+    raw = source.read_bytes()
+    assert c1["id"] == "C1"
+    assert c1.get("artifact_digests") == {source.name: sha256(raw).hexdigest()}
+
+    # Preserve both the filename and the article key while changing the title.
+    changed = tmp_path / source.name
+    changed.write_bytes(raw.replace(b"Toward HydroLLM:", b"Different study:", 1))
+    assert sha256(changed.read_bytes()).hexdigest() != c1["artifact_digests"][changed.name]
 
 
 def test_topic_dossier_gaps_have_verdict_and_consumer():

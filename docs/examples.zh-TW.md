@@ -260,6 +260,7 @@ manifest 的 `research_question` 逐字鏡像了 [`example-design-brief.md`](exa
 
 安裝 Research Hub 後，從目錄專案根目錄執行以下檢查。證據檔預設從 YAML 所在的 `docs/` 讀取。
 這兩個指令會檢查檔案和連結。標記為「有證據支持」前，仍須讀過原文。
+若書目檔的 SHA-256 與 C1 記錄的值不符，請先檢視書目差異並重新核對篇名，再更新 `artifact_digests`。
 
 ```sh
 research-hub-check-claims --strict --figures-file docs/example-paper-memory-figures.yml docs/example-paper-memory-claims.yml
