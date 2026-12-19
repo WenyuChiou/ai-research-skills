@@ -291,18 +291,9 @@ current human selection.
 
 | File | What it is | What it gives you |
 |---|---|---|
-| `topic_dossier.md` / `.docx` | This document — the topic-decision memo | Historical screening labels, bounded evidence, and unresolved checks |
-| `topic_dossier.bib` | The reference list, as BibTeX | Every cited paper with a resolvable DOI — supports independent inspection of the cited evidence |
-| `literature_matrix.md` | The paper-by-paper comparison table | How each retrieved paper compares — method, claim, evidence type, limitation |
-| `topic_dossier.gaps.yml` | Machine-readable export | Structured data for a downstream tool or a later pass; not needed for reading |
+| `example-topic-dossier.md` / `example-topic-dossier.docx` | English memo | Historical screening results and unresolved checks |
+| `example-topic-dossier.zh-TW.md` / `example-topic-dossier.zh-TW.docx` | Traditional Chinese memo | The same evidence and limitations in translation |
+| `example-topic-dossier.bib` | BibTeX references | 13 records with DOIs for checking the sources |
+| `example-topic-dossier.gaps.yml` | Structured screening record | Historical verdicts and open questions for both candidates |
 
-```
-en/
-├── topic_dossier.md / .docx
-├── topic_dossier.bib
-├── literature_matrix.md
-└── topic_dossier.gaps.yml
-```
-
-A Traditional Chinese mirror of this deliverable is in the sibling
-`zh-TW/` folder.
+All six files are in `docs/`. The paper-by-paper comparison matrix is not included in this example.
