@@ -130,3 +130,25 @@ def test_dossier_bibliography_does_not_claim_an_excluded_work_is_cited():
     # without inferring that a resolver or the papers were consulted.
     identifiers = re.findall(r'^  doi\s*=\s*\{(10\.\d+/[^}]+)\}', entries, re.M)
     assert len(identifiers) == len(set(identifiers)) == 13
+
+
+def test_dossier_author_names_match_the_doi_records():
+    # Offline regression for the author fields corrected against Crossref.
+    bib = (DOCS / 'example-topic-dossier.bib').read_text(encoding='utf-8')
+    entries = {entry.split(',', 1)[0]: entry for entry in re.split(r'@\w+\{', bib)[1:]}
+    for key, doi, expected in (
+        ('khaki2025negotiator', '10.1080/10447318.2025.2495117',
+         {0: 'Mouri Zadeh Khaki, Ahmad'}),
+        ('ravindran2025conversational', '10.2166/wpt.2025.129', {5: 'Cwiertny, David'}),
+        ('christenson2026groundwater', '10.1111/gwat.70067', {1: 'McCoy, Kurt'}),
+        ('sajja2025bibliometric', '10.31223/x5sm61', {1: 'Xiong, Shirley'}),
+        ('lei2025disaster', '10.18653/v1/2025.findings-acl.750',
+         {2: 'Li, Weiyu', 4: 'Wang, Qi R.'}),
+    ):
+        assert '{' + doi + '}' in entries[key]
+        authors = re.search(r'author\s*=\s*\{(.+)\}', entries[key]).group(1).split(' and ')
+        for index, name in expected.items():
+            assert authors[index] == name, key
+    for suffix in ('md', 'zh-TW.md'):
+        text = (DOCS / f'example-topic-dossier.{suffix}').read_text(encoding='utf-8')
+        assert 'Mouri Zadeh Khaki et al. 2025' in text

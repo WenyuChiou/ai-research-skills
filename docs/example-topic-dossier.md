@@ -109,8 +109,8 @@ corpus; its absence from the wider literature remains unverified.
   socio-hydrology was identified in the selected 13-paper corpus. The closest in-domain work is Batista et al. 2025
   (close analogue — an LLM that models *sentiment* for water governance,
   not agent-based decision modelling). Schück (2026) is the dominant
-  caution paper. Braga et al. 2025 and Khaki et al. 2025 are out-of-domain
-  LLM human-behaviour analogues. The direct evidence in this corpus is thin; wider-literature coverage
+  caution paper. Braga et al. 2025 and Mouri Zadeh Khaki et al. 2025 are
+  out-of-domain LLM human-behaviour analogues. The direct evidence in this corpus is thin; wider-literature coverage
   and current openness remain unresolved.
 
 ## 5. Gate-by-Gate Assessment
