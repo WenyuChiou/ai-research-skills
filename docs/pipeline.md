@@ -323,7 +323,14 @@ Four skills don't belong to a specific stage — they're triggered by
 
 ### Check a handoff in Research Hub
 
-Saving `.coord/multi_ai_plan.md` or a result file leaves the Hub project unchanged. For a Hub record, [prepare a portable task](https://github.com/WenyuChiou/research-hub/blob/master/docs/workspace-guide.md#prepare-a-portable-task) for the selected sources and keep the packet’s `input_hash`.
+Saving `.coord/multi_ai_plan.md` or a result file leaves the Hub project unchanged. For two sources, replace the project-wide `outline` example in the [portable task guide](https://github.com/WenyuChiou/research-hub/blob/master/docs/workspace-guide.md#prepare-a-portable-task) with these commands. Substitute your workspace and project. Find `ID_A` and `ID_B` in the source records from `research-hub project show --root ./my-study --project study --json`. Use the returned task `id` for `TASK_ID`.
+
+```sh
+research-hub task create --root ./my-study --project study --operation synthesize --mode handoff --selected-source-ids ID_A,ID_B --instructions "Report both values, source passages, disagreements and missing reviews." --json
+research-hub task handoff TASK_ID --root ./my-study --json
+```
+
+**Before sharing**, open `.research/tasks/TASK_ID/packet.json` in the workspace. Verify `selected_source_ids` and every entry in `artifacts`. Review all content, including project metadata, excerpts, and screening and curation notes in `records`. Share only if the recipient may see everything in the packet. Keep the original `input_hash` for import.
 
 Suppose two abstracts report **+8** and **−3** percentage points and a required methods review is missing. Leave the claim unresolved. Cite both versions and passages, compare outcome definitions and request the missing review. Use `partial` only in the written summary.
 

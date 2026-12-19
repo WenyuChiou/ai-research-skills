@@ -262,7 +262,14 @@ token 重的工作，請用下方 **Cross-cutting tools**——`codex-delegate`
 
 ### 在 Research Hub 核對交接結果
 
-儲存 `.coord/multi_ai_plan.md` 或結果檔都不會自動更新 Hub 專案。若要在 Hub 留下紀錄，請針對選定的來源[準備可攜式任務](https://github.com/WenyuChiou/research-hub/blob/master/docs/workspace-guide.zh-TW.md#準備可攜式任務)，並保留交接封包的 `input_hash`。
+儲存 `.coord/multi_ai_plan.md` 或結果檔都不會自動更新 Hub 專案。若只選兩份來源，請用下列指令取代[可攜式任務指南](https://github.com/WenyuChiou/research-hub/blob/master/docs/workspace-guide.zh-TW.md#準備可攜式任務)中涵蓋整個專案的 `outline` 範例。代入你的工作區和專案，從 `research-hub project show --root ./my-study --project study --json` 的來源紀錄取得 `ID_A` 和 `ID_B`，再將建立任務後回傳的 `id` 填入 `TASK_ID`。
+
+```sh
+research-hub task create --root ./my-study --project study --operation synthesize --mode handoff --selected-source-ids ID_A,ID_B --instructions "列出兩項數值、來源段落、分歧與尚缺的審查。" --json
+research-hub task handoff TASK_ID --root ./my-study --json
+```
+
+**分享前**，先開啟工作區內的 `.research/tasks/TASK_ID/packet.json`。核對 `selected_source_ids` 和 `artifacts` 中的每一項檔案。檢查全部內容，包括專案中繼資料、摘錄和 `records` 中的篩選與整理筆記。確認收件者有權查看整份封包後才能分享。保留原始 `input_hash` 供匯入時使用。
 
 假設兩篇摘要分別報告 **+8** 與 **−3** 個百分點，必要的方法審查也尚未完成。先不下結論。列出兩份來源的版本與段落，核對結果指標的定義並請審查者補審。只在文字摘要中使用 `partial`。
 

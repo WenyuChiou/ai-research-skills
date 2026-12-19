@@ -26,3 +26,21 @@ def test_handoff_distinguishes_a_finished_report_from_acceptance(document, guide
         assert step in section
     assert section.index("`awaiting_agent`") < section.index("`awaiting_human`")
     assert "`research-hub task show TASK_ID --root ./my-study --json`" in section
+
+
+@pytest.mark.parametrize("document,checkpoint,metadata", [
+    ("pipeline.md", "Before sharing", "screening and curation notes"),
+    ("pipeline.zh-TW.md", "分享前", "篩選與整理筆記"),
+])
+def test_selected_source_handoff_checks_packet_scope_before_sharing(document, checkpoint, metadata):
+    text = (Path(__file__).resolve().parents[1] / "docs" / document).read_text(encoding="utf-8")
+    section = text.split("`.coord/multi_ai_plan.md`", 1)[1]
+    commands = [line for line in section.splitlines() if line.startswith("research-hub task create ")]
+    assert len(commands) == 1
+    assert "--operation synthesize --mode handoff --selected-source-ids ID_A,ID_B" in commands[0]
+    assert "--operation outline" not in section
+    handoff = "research-hub task handoff TASK_ID --root ./my-study --json"
+    assert section.index(commands[0]) < section.index(handoff) < section.index(checkpoint)
+    check = section.split(checkpoint, 1)[1].split("\n\n", 1)[0]
+    for field in ("packet.json", "`selected_source_ids`", "`artifacts`", "`records`", metadata):
+        assert field in check
