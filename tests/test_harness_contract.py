@@ -3,9 +3,10 @@ import hashlib
 import json
 import re
 
+import pytest
 import yaml
 
-from scripts.run_harness_replay import run_replay
+from scripts.run_harness_replay import evaluate_case, run_replay
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -44,6 +45,21 @@ def test_behavior_corpus_covers_required_failure_modes():
     assert all(result["passed"] for result in results)
     cancelled = next(result for result in results if result["id"] == "cancel-resume")
     assert cancelled["actual"] == {"status": "terminal", "reason": "cancelled"}
+
+
+@pytest.mark.parametrize("kind,data,status,reason", [
+    ("source_identity", {"observed_titles": []}, "unverified", "missing_title"),
+    ("source_identity", {"observed_titles": ["  "]}, "unverified", "missing_title"),
+    ("source_identity", {"observed_titles": ["Study", " study "]}, "verified", "identity_match"),
+    ("claim_support", {"support_flags": ["false"]}, "rejected", "invalid_support_flags"),
+    ("claim_support", {"support_flags": [1]}, "rejected", "invalid_support_flags"),
+    ("claim_support", {"support_flags": [False, True]}, "accepted", "supported"),
+    ("decision", {"decision": "pending"}, "pending", "acceptance_required"),
+    ("decision", {"decision": "revise"}, "pending", "acceptance_required"),
+    ("decision", {"decision": "accept"}, "running", "accepted"),
+])
+def test_replay_needs_evidence_and_explicit_acceptance(kind, data, status, reason):
+    assert evaluate_case({"kind": kind, "input": data}) == {"status": status, "reason": reason}
 
 
 def test_builder_docs_and_diagrams_have_bilingual_parity():
