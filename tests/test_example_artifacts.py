@@ -6,6 +6,9 @@ how a dangling `linked_claim: C6` (fixed in 1.5.29) reached users. These tests
 close that silent-failure surface.
 """
 from pathlib import Path
+import re
+from xml.etree import ElementTree as ET
+from zipfile import ZipFile
 
 import yaml
 
@@ -43,18 +46,55 @@ def _unresolved_linked_claims(gaps_data, claim_ids):
 
 
 def test_linked_claims_resolve_or_null():
-    """Every non-null `linked_claim` in any gaps.yml must resolve to a claim id
-    defined in example-paper-memory-claims.yml. A gaps file with no same-topic
-    claims companion uses `linked_claim: null`. This is the regression net for the
-    1.5.29 O1 fix (a dangling `linked_claim: C6` had shipped)."""
-    claim_ids = {c["id"] for c in _load("example-paper-memory-claims.yml")["claims"]}
+    """Claim IDs are local to one manuscript. Neither shipped gaps file has
+    a companion manuscript. In particular, HydroLLM's C5 cannot be reused
+    by the synthetic cognitive-bias example just because the ID exists."""
     for gaps_path in sorted(DOCS.glob("example-*.gaps.yml")):
-        data = yaml.safe_load(gaps_path.read_text(encoding="utf-8"))
-        bad = _unresolved_linked_claims(data, claim_ids)
-        assert not bad, (
-            f"{gaps_path.name}: dangling linked_claim {bad} — not in "
-            f"example-paper-memory-claims.yml {sorted(claim_ids)}"
-        )
+        data = _load(gaps_path.name)
+        assert data["gaps"] and all("linked_claim" in gap for gap in data["gaps"])
+        bad = _unresolved_linked_claims(data, set())
+        assert not bad, f"{gaps_path.name}: linked claims without a companion: {bad}"
+
+
+def test_literature_review_gap_evidence_matches_both_word_exports():
+    data = _load("example-literature-review-deliverable.gaps.yml")
+    assert data["synthetic"] and data["corpus_size"] == 6
+    assert data["evidence_grade"] == "screening-grade-triage"
+    assert [gap["id"] for gap in data["gaps"]] == [f"G{i}" for i in range(1, 7)]
+
+    w = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+    for locale, scope in (("", "six abstracts"), (".zh-TW", "六篇摘要")):
+        stem = DOCS / (data["deliverable"] + locale)
+        md = Path(f"{stem}.md").read_text(encoding="utf-8")
+        rows = [
+            [cell.strip().strip("*") for cell in line.split("|")[1:-1]]
+            for line in md.splitlines() if line.startswith("| **[G")
+        ]
+        assert [row[0] for row in rows] == [f"[{gap['id']}]" for gap in data["gaps"]]
+        for row, gap in zip(rows, data["gaps"]):
+            assert re.findall(r"S[0-9]+", row[2]) == re.findall(r"S[0-9]+", gap["evidence"])
+        if not locale:
+            assert [row[1:] for row in rows] == [
+                [g["statement"], g["evidence"], g["closes_via"]] for g in data["gaps"]
+            ]
+        with ZipFile(f"{stem}.docx") as archive:
+            body = ET.fromstring(archive.read("word/document.xml"))
+
+        def text(node):
+            return "".join(part.text or "" for part in node.iter(w + "t"))
+
+        word_rows = [[text(c) for c in row.findall(w + "tc")] for row in body.iter(w + "tr")]
+        assert [r for r in word_rows if r[0].startswith("[G")] == rows
+        word = text(body)
+        for question in data["open_questions"]:
+            prefix = f"- **{question['id']}:** "
+            question_text = next(line[len(prefix):] for line in md.splitlines() if line.startswith(prefix))
+            assert question_text in word
+            if not locale:
+                assert question_text == question["text"]
+        for document in (md, word):
+            assert scope in document and "linked_claim: null" in document
+            assert not re.search(r"(?<![A-Za-z0-9])C[0-9]+(?![A-Za-z0-9])", document), stem
 
 
 def test_unresolved_linked_claims_both_branches():
