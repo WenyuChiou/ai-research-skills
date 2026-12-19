@@ -10,7 +10,7 @@ budget 與 data destination，沿用有效 explicit choices；重要選擇缺資
 OpenClaw、Windsurf 或通用 API client 也可以載入同一批 `SKILL.md`。
 英文版：[install.md](install.md)。
 
-前置條件：至少有一個能讀 Markdown context 的 AI host。Claude Code
+使用技能需要能讀 Markdown 的 AI 助理。Claude Code
 使用者可以透過 marketplace 安裝並保留自動觸發；其他 host 則需要明確
 指定要載入哪一份 `SKILL.md`。
 
@@ -27,6 +27,25 @@ OpenClaw、Windsurf 或通用 API client 也可以載入同一批 `SKILL.md`。
 Research Hub；請記錄存取情況與實際閱讀證據。若選擇 Hub pipeline，才需
 確認所選操作的 Hub runtime 與相關整合。詳見[原生文獻路線](pipeline.zh-TW.md#1-找文獻)，
 包括可選閱讀頁工具的前提與文字 fallback。
+
+## 試用 Research Hub 離線工作台
+
+只想看工作台，可以跳過技能安裝與帳號設定。先用 Python 3.10 以上版本執行
+`pip install -U research-hub-pipeline`。下載套件需要網路。
+執行 `research-hub open --help`，若未列出 `--demo` 與 `--root`，
+請確認終端機使用的是剛更新的 Python 環境。第一次請在可寫入的目錄下，
+選一個全新的資料夾存放範例。
+
+```bash
+research-hub open --demo --root ./research-hub-demo
+```
+
+在瀏覽器選取標題結尾為 **reading and review outline** 的專案，
+到「證據」頁查看連結了兩筆來源的主張。
+範例只有書目資料，仍需要閱讀原文才能判斷證據是否支持主張。
+在終端機按 `Ctrl+C` 停止服務。下次在相同目錄執行 `research-hub open --root ./research-hub-demo` 即可重開。
+
+到這裡就能結束試用。需要設定技能或串接 Zotero、Obsidian 或 NotebookLM 時，才執行 `research-hub setup`。
 
 ## 先選安裝路徑
 

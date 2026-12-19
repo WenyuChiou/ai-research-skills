@@ -30,6 +30,19 @@
 [查看完整对比示例](docs/example-literature-review-deliverable.md)
 
 <details>
+<summary>用两个离线示例试用 Research Hub</summary>
+
+使用 Python 3.10 或更高版本运行 `pip install -U research-hub-pipeline`。确认 `research-hub open --help` 列出 `--demo` 和 `--root`。请用新文件夹存放示例。
+
+```bash
+research-hub open --demo --root ./research-hub-demo
+```
+
+在浏览器中选择标题以 **reading and review outline** 结尾的项目。在「证据」页找出那项关联了两条来源、仍待验证的主张。试用时无需连接外部服务。在终端按 `Ctrl+C` 即可停止。
+
+</details>
+
+<details>
 <summary>可选功能和安装方式</summary>
 
 选择一种安装方式即可。以下命令会在**所有检测到的平台**安装 18 个技能。如果检测不到平台，或只想安装到 Codex，请把 `auto` 改为 `codex`（`--platform codex` 或 `-Platform codex`）。
@@ -48,8 +61,8 @@ powershell -ExecutionPolicy Bypass -File .\ai-research-skills\scripts\deploy.ps1
 
 | 选项 | 命令 | 参考文档 |
 |---|---|---|
-| **Claude Code 插件市场** | `claude plugin marketplace add WenyuChiou/ai-research-skills` · `claude plugin install research-workspace@ai-research-skills` | [安装指南](docs/install.md) |
-| **本地工作台与联动** *(可选)* | `pip install -U research-hub-pipeline` · `research-hub setup`（联动 **Zotero** · **Obsidian** · **NotebookLM**） | [配置指南](docs/setup-guide.md) |
+| **Claude Code 插件市场** (13/18) | `claude plugin marketplace add WenyuChiou/ai-research-skills` · `claude plugin install research-workspace@ai-research-skills` | [安装指南](docs/install.md) |
+| **可选集成** | `research-hub setup`（连接 **Zotero** · **Obsidian** · **NotebookLM**） | [配置指南](docs/setup-guide.md) |
 
 </details>
 

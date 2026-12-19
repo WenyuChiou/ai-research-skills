@@ -5,7 +5,7 @@
 安裝前先選路線。這份文件涵蓋原生 Stage 1 研究，以及可選的
 Claude Code/plugin 或 Research Hub CLI 安裝。
 已經選用 Claude Code 安裝路線的使用者，可直接看
-[install.zh-TW.md](install.zh-TW.md)（那篇只講 plugin install）。
+[install.zh-TW.md](install.zh-TW.md)（含外掛與工作台安裝方式）。
 
 ## 安裝前先選路線
 
@@ -28,6 +28,27 @@ Claude Code/plugin 或 Research Hub CLI 安裝。
 
 **約定**：每個步驟結尾有 `# verify` 區塊，跑那行命令確認沒爆才往下走。
 跑失敗的話看 [Phase F — 故障排除](#phase-f--故障排除)。
+
+---
+
+## 試用 Research Hub 離線工作台
+
+只想看工作台，可以跳過技能安裝與帳號設定。先用 Python 3.10 以上版本執行
+`pip install -U research-hub-pipeline`。下載套件需要網路。
+執行 `research-hub open --help`，若未列出 `--demo` 與 `--root`，
+請確認終端機使用的是剛更新的 Python 環境。第一次請在可寫入的目錄下，
+選一個全新的資料夾存放範例。
+
+```bash
+research-hub open --demo --root ./research-hub-demo
+```
+
+在瀏覽器選取標題結尾為 **reading and review outline** 的專案，
+到「證據」頁查看連結了兩筆來源的主張。
+範例只有書目資料，仍需要閱讀原文才能判斷證據是否支持主張。
+在終端機按 `Ctrl+C` 停止服務。下次在相同目錄執行 `research-hub open --root ./research-hub-demo` 即可重開。
+
+到這裡就能結束試用。需要設定技能或串接 Zotero、Obsidian 或 NotebookLM 時，才執行 `research-hub setup`。
 
 ---
 

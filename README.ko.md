@@ -30,6 +30,19 @@
 [전체 비교 예시 보기](docs/example-literature-review-deliverable.md)
 
 <details>
+<summary>오프라인 예제 두 개로 Research Hub 체험하기</summary>
+
+Python 3.10 이상에서 `pip install -U research-hub-pipeline`을 실행하세요. `research-hub open --help`에 `--demo`와 `--root`가 있는지 확인하고 예제를 저장할 새 폴더를 지정하세요.
+
+```bash
+research-hub open --demo --root ./research-hub-demo
+```
+
+브라우저에서 제목이 **reading and review outline**으로 끝나는 프로젝트를 선택하세요. **Evidence**에서 출처가 두 개 연결되어 있지만 아직 검증되지 않은 주장을 찾아보세요. 외부 서비스 연동은 필요 없습니다. 터미널에서 `Ctrl+C`를 누르면 종료됩니다.
+
+</details>
+
+<details>
 <summary>스킬 설치 및 연동 설정(선택)</summary>
 
 설치 방법은 하나만 선택하세요. 아래 명령은 **감지된 모든 호스트**에 스킬 18개를 설치합니다. 호스트가 감지되지 않거나 Codex에만 설치하려면 `auto`를 `codex`로 바꾸세요(`--platform codex` 또는 `-Platform codex`).
@@ -48,8 +61,8 @@ powershell -ExecutionPolicy Bypass -File .\ai-research-skills\scripts\deploy.ps1
 
 | 선택 옵션 | 명령어 | 참고 문서 |
 |---|---|---|
-| **Claude Code 마켓플레이스** | `claude plugin marketplace add WenyuChiou/ai-research-skills` · `claude plugin install research-workspace@ai-research-skills` | [설치 가이드](docs/install.md) |
-| **로컬 워크스테이션 & 연동** *(선택)* | `pip install -U research-hub-pipeline` · `research-hub setup` (**Zotero** · **Obsidian** · **NotebookLM**) | [설정 가이드](docs/setup-guide.md) |
+| **Claude Code 마켓플레이스** (13/18) | `claude plugin marketplace add WenyuChiou/ai-research-skills` · `claude plugin install research-workspace@ai-research-skills` | [설치 가이드](docs/install.md) |
+| **외부 서비스 연동(선택)** | `research-hub setup` (**Zotero** · **Obsidian** · **NotebookLM**) | [설정 가이드](docs/setup-guide.md) |
 
 </details>
 

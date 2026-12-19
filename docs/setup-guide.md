@@ -5,7 +5,7 @@ Languages: [English](setup-guide.md) | [繁中](setup-guide.zh-TW.md)
 Choose a route before installing anything. This guide covers native Stage 1
 research and an optional Claude Code/plugin or Research Hub CLI setup. If you
 already use the Claude Code installation path, [install.md](install.md)
-covers the plugin install only.
+covers plugin and workspace installation.
 
 ## Choose a route before installing
 
@@ -30,6 +30,29 @@ Stop after any phase and use what you've installed.
 **Convention** in this guide: each step ends with a `# verify` block.
 Run that command and check the expected output before moving on. If it
 fails, see [Phase F — Troubleshooting](#phase-f--troubleshooting).
+
+---
+
+## Try the offline Research Hub workspace
+
+You can skip the skills and accounts for this demo. With Python 3.10+,
+run `pip install -U research-hub-pipeline`. Downloading the package needs internet access.
+Check `research-hub open --help` for `--demo` and `--root`. If either is missing,
+check that your terminal is using the Python environment you just upgraded.
+Start in a writable directory and choose a new folder for the samples.
+
+```bash
+research-hub open --demo --root ./research-hub-demo
+```
+
+In the browser, choose the project ending in **reading and review outline**.
+Under **Evidence**, find the claim linked to two sources. It remains unverified
+because the example provides bibliographic records without the passages.
+Stop the server with `Ctrl+C` in the terminal. To return, run
+`research-hub open --root ./research-hub-demo` from the same directory.
+
+You can stop here. Use `research-hub setup` only when you want to configure skills
+or integrations such as Zotero, Obsidian or NotebookLM.
 
 ---
 

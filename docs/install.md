@@ -11,7 +11,7 @@ fastest packaged install path, but the same `SKILL.md` files can also be
 loaded by Codex CLI, Cursor, Gemini CLI, Hermes, OpenClaw, Windsurf, or a
 generic API client.
 
-Prerequisite: at least one AI host that can read Markdown context. Claude
+To use skills, choose an AI host that can read Markdown context. Claude
 Code users get marketplace install and auto-triggering; other hosts need to
 point the model at the relevant `SKILL.md` explicitly.
 
@@ -61,6 +61,27 @@ before interpreting an installed plugin as an executable capability.
 [zotero-skills]: https://github.com/WenyuChiou/zotero-skills/blob/master/skills/zotero-skills/SKILL.md
 [codex-delegate]: https://github.com/WenyuChiou/codex-delegate/blob/master/skills/codex-delegate/SKILL.md
 [antigravity-delegate]: https://github.com/WenyuChiou/antigravity-delegate/blob/master/skills/antigravity-delegate/SKILL.md
+
+## Try the offline Research Hub workspace
+
+You can skip the skills and accounts for this demo. With Python 3.10+,
+run `pip install -U research-hub-pipeline`. Downloading the package needs internet access.
+Check `research-hub open --help` for `--demo` and `--root`. If either is missing,
+check that your terminal is using the Python environment you just upgraded.
+Start in a writable directory and choose a new folder for the samples.
+
+```bash
+research-hub open --demo --root ./research-hub-demo
+```
+
+In the browser, choose the project ending in **reading and review outline**.
+Under **Evidence**, find the claim linked to two sources. It remains unverified
+because the example provides bibliographic records without the passages.
+Stop the server with `Ctrl+C` in the terminal. To return, run
+`research-hub open --root ./research-hub-demo` from the same directory.
+
+You can stop here. Use `research-hub setup` only when you want to configure skills
+or integrations such as Zotero, Obsidian or NotebookLM.
 
 ## Choose an install path
 

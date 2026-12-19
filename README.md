@@ -30,6 +30,19 @@ Paste two public abstracts labeled A and B into your AI assistant. You can try t
 [See the full comparison example](docs/example-literature-review-deliverable.md)
 
 <details>
+<summary>Try Research Hub with two offline examples</summary>
+
+With Python 3.10+, run `pip install -U research-hub-pipeline`. Check that `research-hub open --help` lists `--demo` and `--root`. Choose a new folder for the samples.
+
+```bash
+research-hub open --demo --root ./research-hub-demo
+```
+
+In the browser, choose the project ending in **reading and review outline**. Under **Evidence**, find the unverified claim linked to two sources. No connectors are needed. Press `Ctrl+C` in the terminal to stop the server.
+
+</details>
+
+<details>
 <summary>Optional setup for reusable skills and integrations</summary>
 
 Choose one installation method. The scripts below install 18 skills on **every detected host**. If detection fails or you only want Codex, replace `auto` with `codex` (`--platform codex` or `-Platform codex`).
@@ -48,8 +61,8 @@ powershell -ExecutionPolicy Bypass -File .\ai-research-skills\scripts\deploy.ps1
 
 | Option | Command | Reference |
 |---|---|---|
-| **Claude Code Marketplace** | `claude plugin marketplace add WenyuChiou/ai-research-skills` · `claude plugin install research-workspace@ai-research-skills` | [Install Guide](docs/install.md) |
-| **Workstation & Sync** *(optional)* | `pip install -U research-hub-pipeline` · `research-hub setup` (**Zotero** · **Obsidian** · **NotebookLM**) | [Setup Guide](docs/setup-guide.md) |
+| **Claude Code Marketplace** (13/18) | `claude plugin marketplace add WenyuChiou/ai-research-skills` · `claude plugin install research-workspace@ai-research-skills` | [Install Guide](docs/install.md) |
+| **Optional integrations** | `research-hub setup` for **Zotero** · **Obsidian** · **NotebookLM** | [Setup Guide](docs/setup-guide.md) |
 
 </details>
 

@@ -30,6 +30,19 @@
 [詳しい比較例を見る](docs/example-literature-review-deliverable.md)
 
 <details>
+<summary>2 件のオフライン例で Research Hub を試す</summary>
+
+Python 3.10 以上で `pip install -U research-hub-pipeline` を実行します。`research-hub open --help` に `--demo` と `--root` があることを確認し、例を保存する新しいフォルダーを指定します。
+
+```bash
+research-hub open --demo --root ./research-hub-demo
+```
+
+ブラウザでタイトルの末尾が **reading and review outline** のプロジェクトを選びます。**Evidence** で、出典が 2 件ありながら未検証の主張を探してください。外部サービスとの連携は不要です。ターミナルで `Ctrl+C` を押すと終了します。
+
+</details>
+
+<details>
 <summary>スキルのインストールと連携設定（任意）</summary>
 
 インストール方法は 1 つだけ選んでください。以下のコマンドは**検出したすべての環境**に 18 個のスキルを配置します。環境が検出されない場合や Codex だけに導入する場合は、`auto` を `codex` に変更します（`--platform codex` または `-Platform codex`）。
@@ -48,8 +61,8 @@ powershell -ExecutionPolicy Bypass -File .\ai-research-skills\scripts\deploy.ps1
 
 | 選択肢 | コマンド | 参照ガイド |
 |---|---|---|
-| **Claude Code マーケットプレイス** | `claude plugin marketplace add WenyuChiou/ai-research-skills` · `claude plugin install research-workspace@ai-research-skills` | [導入ガイド](docs/install.md) |
-| **ローカル UI と連携設定** *(任意)* | `pip install -U research-hub-pipeline` · `research-hub setup`（**Zotero** · **Obsidian** · **NotebookLM**） | [セットアップガイド](docs/setup-guide.md) |
+| **Claude Code マーケットプレイス** (13/18) | `claude plugin marketplace add WenyuChiou/ai-research-skills` · `claude plugin install research-workspace@ai-research-skills` | [導入ガイド](docs/install.md) |
+| **外部サービスとの連携（任意）** | `research-hub setup`（**Zotero** · **Obsidian** · **NotebookLM**） | [セットアップガイド](docs/setup-guide.md) |
 
 </details>
 
