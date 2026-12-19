@@ -309,6 +309,10 @@ The [figure inventory](example-paper-memory-figures.yml) stays empty until
 you inspect the manuscript. If a figure supports a claim, record the link in
 both `supports_claims` and `figure_or_table`.
 
+If your Hub build offers **Evidence → Import research files**, start in a project with no existing paper folder. In `docs/`, select `example-paper-memory-claims.yml`, `example-paper-memory-figures.yml` and `example-topic-dossier.bib` together. Expect 5 claims, 4 gaps and 1 draft. Check the project and filenames before **Confirm import**. The original files stay in place. Hub keeps copies in the selected project, rewrites file references in the working copies and checks their versions. Submission readiness should flag C2–C5. This does not evaluate the paper or create workspace claims.
+
+If you only want to inspect the files, cancel at the preview or use the commands below. They also work without the import control.
+
 Run these checks from the catalog root with Research Hub installed.
 The evidence root defaults to the YAML directory (`docs/`). These commands
 check files and links. Read the source before marking a claim supported.

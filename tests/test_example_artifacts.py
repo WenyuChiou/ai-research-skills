@@ -212,3 +212,16 @@ def test_claims_anti_leakage_rejects_old_lim_2025_invalid_statuses():
     assert _claims_anti_leakage_violations(
         {"claims": [{"id": "C3", "evidence_artifacts": [], "status": "rejected"}]}
     ) == []
+
+
+def test_hub_handoff_example_identifies_the_same_three_inputs_and_expected_result():
+    for guide, start, end, expected in (
+        ("examples.md", "Import research files", "Confirm import", "4 gaps"),
+        ("examples.zh-TW.md", "匯入研究檔案", "確認匯入", "4 個缺口"),
+    ):
+        text = (DOCS / guide).read_text(encoding="utf-8")
+        assert start in text and end in text and expected in text
+        selection = text.split(start, 1)[1].split(end, 1)[0]
+        for name in ("example-paper-memory-claims.yml", "example-paper-memory-figures.yml",
+                     "example-topic-dossier.bib"):
+            assert name in selection and (DOCS / name).is_file()
