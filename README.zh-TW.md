@@ -23,7 +23,16 @@
 
 ## 快速開始
 
-一行指令自動偵測本機 AI 平台（**Claude Code**、**Codex**、**Gemini**、**Antigravity**、**Cursor**）並部署全部 18 顆技能；可加 `--check` / `-Check` 檢查漂移或 `--with-companions` / `-WithCompanions` 一併部署簡報與圖解擴充技能：
+把兩篇公開摘要貼到 AI 助理中，標為 A、B。第一次試用不用安裝任何工具。
+
+> 只根據這兩篇摘要，用最多 3 點說明證據支持什麼、哪裡有分歧或仍不確定，以及下一步最該讀哪個章節。每項發現都標出來源 A 或 B，需要查全文的地方請註明。
+
+[查看完整比較範例](docs/example-literature-review-deliverable.zh-TW.md)
+
+<details>
+<summary>選用功能與安裝方式</summary>
+
+安裝方式擇一即可。以下指令會在**所有偵測到的平台**安裝 18 個技能。若偵測不到平台，或只想安裝在 Codex，請把 `auto` 改成 `codex`（`--platform codex` 或 `-Platform codex`）。
 
 ```bash
 # macOS / Linux / Git Bash
@@ -37,11 +46,12 @@ git clone --depth 1 https://github.com/WenyuChiou/ai-research-skills.git
 powershell -ExecutionPolicy Bypass -File .\ai-research-skills\scripts\deploy.ps1 -Platform auto
 ```
 
-| 選項 | 指令 / 提示詞 | 參考文件 |
+| 選項 | 指令 | 參考文件 |
 |---|---|---|
 | **Claude Code 外掛市集** | `claude plugin marketplace add WenyuChiou/ai-research-skills` · `claude plugin install research-workspace@ai-research-skills` | [安裝指南](docs/install.zh-TW.md) |
 | **本機工作台與同步** *(選配)* | `pip install -U research-hub-pipeline` · `research-hub setup`（串接 **Zotero** · **Obsidian** · **NotebookLM**） | [環境教學](docs/setup-guide.zh-TW.md) |
-| **第一句提示詞** | *「幫我按方法、資料、主張與限制比較這 5 篇論文，保留矛盾結論並列出研究缺口。」* | [矩陣範例](docs/example-literature-review-deliverable.zh-TW.md) |
+
+</details>
 
 ## 研究流程架構
 

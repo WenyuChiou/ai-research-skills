@@ -23,7 +23,16 @@
 
 ## クイックスタート
 
-1 コマンドでローカルの AI 基盤（**Claude Code**、**Codex**、**Gemini**、**Antigravity**、**Cursor**）を自動検出し、全 18 スキルを配置します（`--check` / `-Check` で状態確認、`--with-companions` / `-WithCompanions` で発表・図解スキルも同梱）：
+公開されている論文の抄録を 2 件、A と B に分けて AI アシスタントに貼り付けます。インストールせずに試せます。
+
+> この 2 件の抄録だけを読み、何が言えるか、見解の相違や不確かな点、次に読むべき節を 3 項目以内で示してください。各知見に出典 A または B を付け、本文の確認が必要な点を明記してください。
+
+[詳しい比較例を見る](docs/example-literature-review-deliverable.md)
+
+<details>
+<summary>スキルのインストールと連携設定（任意）</summary>
+
+インストール方法は 1 つだけ選んでください。以下のコマンドは**検出したすべての環境**に 18 個のスキルを配置します。環境が検出されない場合や Codex だけに導入する場合は、`auto` を `codex` に変更します（`--platform codex` または `-Platform codex`）。
 
 ```bash
 # macOS / Linux / Git Bash
@@ -37,11 +46,12 @@ git clone --depth 1 https://github.com/WenyuChiou/ai-research-skills.git
 powershell -ExecutionPolicy Bypass -File .\ai-research-skills\scripts\deploy.ps1 -Platform auto
 ```
 
-| 選択肢 | コマンド / プロンプト | 参照ガイド |
+| 選択肢 | コマンド | 参照ガイド |
 |---|---|---|
 | **Claude Code マーケットプレイス** | `claude plugin marketplace add WenyuChiou/ai-research-skills` · `claude plugin install research-workspace@ai-research-skills` | [導入ガイド](docs/install.md) |
 | **ローカル UI と連携設定** *(任意)* | `pip install -U research-hub-pipeline` · `research-hub setup`（**Zotero** · **Obsidian** · **NotebookLM**） | [セットアップガイド](docs/setup-guide.md) |
-| **最初のプロンプト例** | *「これら 5 本の論文を手法・データ・主張・限界で比較し、見解の対立と研究ギャップを整理してください。」* | [比較マトリクス例](docs/example-literature-review-deliverable.md) |
+
+</details>
 
 ## 研究ワークフロー
 

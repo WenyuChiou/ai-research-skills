@@ -12,6 +12,12 @@ from tests.test_install_contract import _BASH, _POWERSHELL, _bash_script_arg
 ROOT = Path(__file__).resolve().parents[1]
 
 
+@pytest.fixture(autouse=True)
+def isolate_codex_home(monkeypatch):
+    # A caller's CODEX_HOME takes precedence over our synthetic HOME.
+    monkeypatch.delenv("CODEX_HOME", raising=False)
+
+
 def _catalog_skills() -> list[str]:
     catalog = yaml.safe_load((ROOT / "catalog/skills.yml").read_text(encoding="utf-8"))
     return [skill["name"] for family in catalog["families"] for skill in family["skills"]]
@@ -62,6 +68,69 @@ def _isolated_xdg_env(tmp_path: Path, fake_home: Path) -> dict[str, str]:
         XDG_CONFIG_HOME=str(xdg / "config"),
         DOTNET_CLI_HOME=str(xdg / "dotnet"),
     )
+
+
+@pytest.fixture(params=["bash", "powershell"])
+def deploy_check(request, tmp_path):
+    """Exercise host selection using only local directories, without a live host."""
+    home = tmp_path / "home"
+    home.mkdir()
+    env = _isolated_xdg_env(tmp_path, home)
+    env["PATH"] = str(tmp_path)  # deploy.sh also searches /usr/bin
+    if request.param == "powershell":
+        if not _POWERSHELL:
+            pytest.skip("PowerShell runtime not available")
+        cmd = [_POWERSHELL, "-NoLogo", "-NoProfile", "-File", str(ROOT / "scripts/deploy.ps1")]
+        platform_flag, check_flag, source_flag = "-Platform", "-Check", "-SourceRoot"
+    else:
+        if any(shutil.which(name, path="/usr/bin") for name in ("claude", "codex", "gemini", "agy", "cursor")):
+            pytest.skip("System AI CLI prevents isolated host detection")
+        cmd = [_BASH, _bash_script_arg(ROOT / "scripts/deploy.sh")]
+        platform_flag, check_flag, source_flag = "--platform", "--check", "--source-root"
+
+    def run(platform="auto", source=None, check=True):
+        args = [*cmd, platform_flag, platform]
+        if check:
+            args.append(check_flag)
+        if source:
+            args.extend([source_flag, _bash_script_arg(source) if request.param == "bash" else str(source)])
+        return subprocess.run(args, cwd=tmp_path, env=env, capture_output=True, text=True)
+
+    return run
+
+
+def test_auto_without_hosts_stops_before_writes_and_offers_explicit_target(deploy_check, tmp_path):
+    src_root = _build_synthetic_sources(tmp_path / "sources")
+    (tmp_path / "home" / ".cursor").touch()  # a regular file is not a host directory
+    for check in (True, False):
+        result = deploy_check(source=src_root, check=check)
+        assert result.returncode != 0
+        assert "platform codex" in result.stderr.lower()
+        assert "[Fetch]" not in result.stdout
+        assert not list((tmp_path / "home").glob("*/skills"))
+    explicit = deploy_check("codex")
+    assert explicit.returncode == 0 and "missing=18" in explicit.stdout
+    all_hosts = deploy_check("all")
+    assert all_hosts.returncode == 0 and "missing=90" in all_hosts.stdout
+
+
+def test_auto_detects_only_present_hosts_and_counts_uncompared_installs(deploy_check, tmp_path):
+    home = tmp_path / "home"
+    (home / ".claude").mkdir()
+    target = home / ".codex" / "skills" / "research-hub"
+    target.mkdir(parents=True)
+    (target / "SKILL.md").write_text("# research-hub\n", encoding="utf-8")
+    (target / ".flat_shim_origin.json").write_text("{}", encoding="utf-8")
+    offline = deploy_check()
+    assert offline.returncode == 0, offline.stderr
+    rows = offline.stdout.splitlines()[1:-1]
+    assert {line.split()[0] for line in rows} == {"codex", "claude-code"}
+    summary = offline.stdout.splitlines()[-1]
+    assert "installed=1" in summary and "up-to-date=0" in summary and "missing=35" in summary
+    compared = deploy_check(source=_build_synthetic_sources(tmp_path / "sources"))
+    assert compared.returncode == 0, compared.stderr
+    summary = compared.stdout.splitlines()[-1]
+    assert "up-to-date=1" in summary and "installed=0" in summary and "missing=35" in summary
 
 
 def test_bash_deploy_dry_run_is_repeatable_and_side_effect_free(tmp_path):

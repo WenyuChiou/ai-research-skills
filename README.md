@@ -23,7 +23,16 @@
 
 ## Quick Start
 
-Deploy all 18 skills in one command to every detected AI host (**Claude Code**, **Codex**, **Gemini**, **Antigravity**, **Cursor**); pass `--check` / `-Check` to inspect drift or `--with-companions` / `-WithCompanions` for slide & diagram companions:
+Paste two public abstracts labeled A and B into your AI assistant. You can try this without installing anything.
+
+> Compare only these two abstracts. Give me up to 3 bullets covering what they support, where the findings conflict or remain uncertain, and which section to read next. Cite A or B for each finding. Flag anything that needs the full text.
+
+[See the full comparison example](docs/example-literature-review-deliverable.md)
+
+<details>
+<summary>Optional setup for reusable skills and integrations</summary>
+
+Choose one installation method. The scripts below install 18 skills on **every detected host**. If detection fails or you only want Codex, replace `auto` with `codex` (`--platform codex` or `-Platform codex`).
 
 ```bash
 # macOS / Linux / Git Bash
@@ -37,11 +46,12 @@ git clone --depth 1 https://github.com/WenyuChiou/ai-research-skills.git
 powershell -ExecutionPolicy Bypass -File .\ai-research-skills\scripts\deploy.ps1 -Platform auto
 ```
 
-| Option | Command / Prompt | Reference |
+| Option | Command | Reference |
 |---|---|---|
 | **Claude Code Marketplace** | `claude plugin marketplace add WenyuChiou/ai-research-skills` · `claude plugin install research-workspace@ai-research-skills` | [Install Guide](docs/install.md) |
 | **Workstation & Sync** *(optional)* | `pip install -U research-hub-pipeline` · `research-hub setup` (**Zotero** · **Obsidian** · **NotebookLM**) | [Setup Guide](docs/setup-guide.md) |
-| **First Prompt** | *"Compare these 5 papers by method, data, claims, and limits — flag contradictions and open gaps."* | [Sample Matrix](docs/example-literature-review-deliverable.md) |
+
+</details>
 
 ## Research Workflow
 

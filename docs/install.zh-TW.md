@@ -74,6 +74,10 @@ idempotence 已驗證。實際安裝在第一個 CLI failure 停止；scope 可�
 
 ### 跨平台一鍵部署（`deploy.sh` / `deploy.ps1`）
 
+`auto` 會選取所有在 PATH 中有執行指令或已有設定目錄的平台。若偵測不到平台，腳本會在下載或安裝前停止。可以用 `--platform codex` 或 `-Platform codex` 指定單一平台。只有需要五個平台時才選 `all`。
+
+唯讀檢查中的 `installed` 表示找到安裝紀錄或來源標記，尚未比對來源。使用 `--source-root` 或 `-SourceRoot` 指定本機來源後，`up-to-date` 表示 `SKILL.md` 與該副本相符。檢查無法確認上游最新版或平台是否已載入技能。
+
 若需同時在 **Claude Code**、**Codex**、**Gemini CLI**、**Antigravity** 與 **Cursor** 之間部署全數 18 顆技能，`deploy.sh`／`deploy.ps1` 會先檢查本機環境（`git`、`python`、已安裝 AI 平台、可選 `:23119` Zotero 埠），再連同 `zotero-skills` 輔助腳本與 `config.example.json` 一併安全複製就位：
 
 ```bash

@@ -107,6 +107,10 @@ the first CLI failure; scope can be user, project, or local.
 
 ### Cross-platform 1-click deployment (`deploy.sh` / `deploy.ps1`)
 
+With `auto`, the scripts select every host with a CLI on the path or a matching settings directory. If none are detected, they stop before fetching or installing anything. Choose one explicitly with `--platform codex` or `-Platform codex`. Use `all` only to target all five hosts.
+
+In the read-only check, `installed` means a receipt or origin marker was found without a source comparison. For `up-to-date`, provide local clones with `--source-root` or `-SourceRoot`. This compares `SKILL.md` with that local copy. It cannot establish the latest upstream version or whether a host loaded the skill.
+
 For teams working across **Claude Code**, **Codex**, **Gemini CLI**, **Antigravity**, and **Cursor**, the deploy wrappers check prerequisites (`git`, `python`, AI hosts, optional `:23119` Zotero port) and copy all 18 leaf skills (plus `zotero-skills` helper scripts and `config.example.json`):
 
 ```bash

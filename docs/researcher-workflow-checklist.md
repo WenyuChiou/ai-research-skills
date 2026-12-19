@@ -27,7 +27,7 @@ Check what you use now:
 - [ ] Word, LaTeX, or Markdown for manuscript drafts.
 - [ ] Claude, Codex, or Gemini for AI-assisted research work.
 
-Then install the matching skills below.
+For Claude Code, add the marketplace once with `claude plugin marketplace add WenyuChiou/ai-research-skills`. The literature workflows below use the `research-workspace` skills, available via `claude plugin install research-workspace@ai-research-skills`. The Python package supplies the CLI separately. Skip skills you already have. For other hosts, see the [install guide](install.md).
 
 ## If You Use Zotero + Obsidian
 
@@ -132,14 +132,15 @@ Zotero collection -> Obsidian paper notes
 Obsidian cluster -> NotebookLM source bundle
 NotebookLM brief -> verifier
 verified sources -> literature matrix
-literature matrix -> manuscript claims
+literature matrix -> verify each claim against the version and section read -> draft supported claims
 ```
 
 ## If You Are Writing A Paper
 
-Install:
+For the workflow below, `research-workspace` supplies `paper-memory-builder`. The writing plugin supplies drafting and review. Install only the plugins you need.
 
 ```bash
+claude plugin install research-workspace@ai-research-skills
 claude plugin install academic-writing-skills@ai-research-skills
 ```
 
@@ -160,7 +161,7 @@ accepted comments -> academic-writing-skills revision -> top-to-bottom review ->
 
 ## If You Use Multiple AI Assistants
 
-Install one or both:
+For `research-hub-multi-ai` routing, install `research-workspace` with `claude plugin install research-workspace@ai-research-skills`. Direct delegation only needs the chosen delegate and its CLI. Install one or both as needed.
 
 ```bash
 claude plugin install codex-delegate@ai-research-skills
@@ -175,7 +176,7 @@ Use these skills:
 
 ## Minimal Recommendations
 
-- [ ] Most researchers: install `research-hub` and `academic-writing-skills`.
+- [ ] For literature through drafting, use `research-workspace` and `academic-writing-skills`.
 - [ ] Heavy Zotero users: add `zotero-skills`.
 - [ ] Heavy coding users: add `codex-delegate`.
 - [ ] Bounded mechanical Antigravity users: add `antigravity-delegate`.

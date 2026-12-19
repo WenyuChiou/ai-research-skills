@@ -201,26 +201,26 @@ function Get-AutoPlatforms {
   if ($Scope -ne "user") { $base = Get-ScopeBaseDir }
   $found = @()
   $codexBase = if ($Scope -eq "user" -and $env:CODEX_HOME) { $env:CODEX_HOME } else { [System.IO.Path]::Combine($base, ".codex") }
-  if ((Get-Command claude -ErrorAction SilentlyContinue) -or (Test-Path -LiteralPath ([System.IO.Path]::Combine($base, ".claude")))) { $found += "claude-code" }
-  if ((Get-Command codex -ErrorAction SilentlyContinue) -or (Test-Path -LiteralPath $codexBase)) { $found += "codex" }
-  if ((Get-Command gemini -ErrorAction SilentlyContinue) -or (Test-Path -LiteralPath ([System.IO.Path]::Combine($base, ".gemini")))) { $found += "gemini" }
-  if ((Get-Command agy -ErrorAction SilentlyContinue) -or (Test-Path -LiteralPath ([System.IO.Path]::Combine($base, ".agents")))) { $found += "antigravity" }
-  if ((Get-Command cursor -ErrorAction SilentlyContinue) -or (Test-Path -LiteralPath ([System.IO.Path]::Combine($base, ".cursor")))) { $found += "cursor" }
+  if ((Get-Command claude -ErrorAction SilentlyContinue) -or (Test-Path -PathType Container -LiteralPath ([System.IO.Path]::Combine($base, ".claude")))) { $found += "claude-code" }
+  if ((Get-Command codex -ErrorAction SilentlyContinue) -or (Test-Path -PathType Container -LiteralPath $codexBase)) { $found += "codex" }
+  if ((Get-Command gemini -ErrorAction SilentlyContinue) -or (Test-Path -PathType Container -LiteralPath ([System.IO.Path]::Combine($base, ".gemini")))) { $found += "gemini" }
+  if ((Get-Command agy -ErrorAction SilentlyContinue) -or (Test-Path -PathType Container -LiteralPath ([System.IO.Path]::Combine($base, ".agents")))) { $found += "antigravity" }
+  if ((Get-Command cursor -ErrorAction SilentlyContinue) -or (Test-Path -PathType Container -LiteralPath ([System.IO.Path]::Combine($base, ".cursor")))) { $found += "cursor" }
   if ($found.Count -eq 0) {
-    return $AllPlatforms
+    throw "No AI host detected. Choose a host (e.g. -Platform codex) or use -Platform all."
   }
   return $found
 }
 
 $Targets = switch ($Platform) {
   "auto" { Get-AutoPlatforms }
-  "all"  { @("claude-code", "codex", "gemini", "antigravity", "cursor") }
+  "all"  { $AllPlatforms }
   default { @($Platform) }
 }
 
 if ($Check) {
   Write-Output ("{0,-12} {1,-30} {2}" -f "HOST", "SKILL", "STATUS")
-  $cntOk = 0; $cntUpd = 0; $cntMiss = 0; $cntSkip = 0
+  $cntOk = 0; $cntInstalled = 0; $cntUpd = 0; $cntMiss = 0; $cntSkip = 0
   foreach ($h in $Targets) {
     $destRoot = Get-PlatformRoot $h
     foreach ($spec in $RepoSpecs) {
@@ -232,14 +232,15 @@ if ($Check) {
         }
         $st = Get-TargetStatus (Join-Path $destRoot $sk) $srcDir
         Write-Output ("{0,-12} {1,-30} {2}" -f $h, $sk, $st)
-        if ($st -eq "up-to-date" -or $st -eq "installed") { $cntOk++ }
+        if ($st -eq "up-to-date") { $cntOk++ }
+        elseif ($st -eq "installed") { $cntInstalled++ }
         elseif ($st -eq "update-available") { $cntUpd++ }
         elseif ($st -eq "missing") { $cntMiss++ }
         elseif ($st.StartsWith("skipped:")) { $cntSkip++ }
       }
     }
   }
-  Write-Output "[Check Summary] up-to-date=$cntOk update-available=$cntUpd missing=$cntMiss skipped=$cntSkip"
+  Write-Output "[Check Summary] up-to-date=$cntOk installed=$cntInstalled update-available=$cntUpd missing=$cntMiss skipped=$cntSkip"
   exit 0
 }
 

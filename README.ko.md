@@ -23,7 +23,16 @@
 
 ## 빠른 시작
 
-명령 한 줄로 로컬 AI 호스트(**Claude Code**, **Codex**, **Gemini**, **Antigravity**, **Cursor**)를 자동 감지하여 전체 18개 스킬을 배포합니다(`--check` / `-Check`로 드리프트 점검, `--with-companions` / `-WithCompanions`로 발표·도식화 스킬 포함):
+공개 논문 초록 두 편을 A와 B로 구분해 AI 도우미에 붙여 넣으세요. 설치 없이 바로 시도할 수 있습니다.
+
+> 이 두 초록만 근거로 어떤 결론을 뒷받침하는지, 결과가 서로 다르거나 불확실한 부분은 무엇인지, 다음에 어느 절을 읽어야 하는지 최대 3개 항목으로 알려 주세요. 각 결과에 출처 A 또는 B를 표시하고 전문 확인이 필요한 부분을 밝혀 주세요.
+
+[전체 비교 예시 보기](docs/example-literature-review-deliverable.md)
+
+<details>
+<summary>스킬 설치 및 연동 설정(선택)</summary>
+
+설치 방법은 하나만 선택하세요. 아래 명령은 **감지된 모든 호스트**에 스킬 18개를 설치합니다. 호스트가 감지되지 않거나 Codex에만 설치하려면 `auto`를 `codex`로 바꾸세요(`--platform codex` 또는 `-Platform codex`).
 
 ```bash
 # macOS / Linux / Git Bash
@@ -37,11 +46,12 @@ git clone --depth 1 https://github.com/WenyuChiou/ai-research-skills.git
 powershell -ExecutionPolicy Bypass -File .\ai-research-skills\scripts\deploy.ps1 -Platform auto
 ```
 
-| 선택 옵션 | 명령어 / 프롬프트 | 참고 문서 |
+| 선택 옵션 | 명령어 | 참고 문서 |
 |---|---|---|
 | **Claude Code 마켓플레이스** | `claude plugin marketplace add WenyuChiou/ai-research-skills` · `claude plugin install research-workspace@ai-research-skills` | [설치 가이드](docs/install.md) |
 | **로컬 워크스테이션 & 연동** *(선택)* | `pip install -U research-hub-pipeline` · `research-hub setup` (**Zotero** · **Obsidian** · **NotebookLM**) | [설정 가이드](docs/setup-guide.md) |
-| **첫 번째 프롬프트 예시** | *"논문 5편을 방법론·데이터·주장·한계 기준으로 비교하고 상반된 결론과 미해결 연구 갭을 정리해 줘."* | [비교 매트릭스 예시](docs/example-literature-review-deliverable.md) |
+
+</details>
 
 ## 연구 워크플로우
 

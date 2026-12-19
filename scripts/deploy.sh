@@ -44,7 +44,7 @@ Options:
   --platform <target>   auto|claude-code|codex|gemini|antigravity|cursor|all (default: auto)
   --scope <scope>       user|project|local (default: user)
   --source-root <dir>   Use existing local clones instead of cloning from GitHub
-  --check               Read-only status table (missing|up-to-date|update-available|skipped:*)
+  --check               Read-only status table (installed|missing|up-to-date|update-available|skipped:*)
   --with-companions     Also deploy research-talk-coach and technical-visual-explainer
   --with-workstation    Also install/upgrade research-hub-pipeline and run research-hub doctor
   --force               Overwrite protected git-clone or personal-override targets
@@ -327,9 +327,7 @@ detect_auto_platforms() {
   if command -v gemini >/dev/null 2>&1 || [[ -d "$base/.gemini" ]]; then found+=("gemini"); fi
   if command -v agy >/dev/null 2>&1 || [[ -d "$base/.agents" ]]; then found+=("antigravity"); fi
   if command -v cursor >/dev/null 2>&1 || [[ -d "$base/.cursor" ]]; then found+=("cursor"); fi
-  if ((${#found[@]} == 0)); then
-    found=("claude-code" "codex" "gemini" "antigravity" "cursor")
-  fi
+  if ((${#found[@]} == 0)); then return 0; fi
   printf '%s\n' "${found[@]}"
 }
 
@@ -338,6 +336,10 @@ if [[ "$PLATFORM" == "auto" ]]; then
   while IFS= read -r line; do
     [[ -n "$line" ]] && TARGETS+=("$line")
   done < <(detect_auto_platforms)
+  if ((${#TARGETS[@]} == 0)); then
+    echo "error: no AI host detected. Choose a host (e.g. --platform codex) or use --platform all." >&2
+    exit 2
+  fi
 elif [[ "$PLATFORM" == "all" ]]; then
   TARGETS=("claude-code" "codex" "gemini" "antigravity" "cursor")
 else
@@ -347,7 +349,7 @@ fi
 # Read-only --check mode: never clones or mutates disk
 if ((CHECK_ONLY)); then
   printf '%-12s %-30s %s\n' "HOST" "SKILL" "STATUS"
-  cnt_ok=0 cnt_upd=0 cnt_miss=0 cnt_skip=0
+  cnt_ok=0 cnt_installed=0 cnt_upd=0 cnt_miss=0 cnt_skip=0
   for host in "${TARGETS[@]}"; do
     dest_root="$(platform_root_dir "$host")"
     for spec in "${REPO_SPECS[@]}"; do
@@ -360,7 +362,8 @@ if ((CHECK_ONLY)); then
         st="$(classify_target_status "$dest_root/$sk" "$src_dir")"
         printf '%-12s %-30s %s\n' "$host" "$sk" "$st"
         case "$st" in
-          up-to-date|installed) cnt_ok=$((cnt_ok + 1)) ;;
+          up-to-date) cnt_ok=$((cnt_ok + 1)) ;;
+          installed) cnt_installed=$((cnt_installed + 1)) ;;
           update-available) cnt_upd=$((cnt_upd + 1)) ;;
           missing) cnt_miss=$((cnt_miss + 1)) ;;
           skipped:*) cnt_skip=$((cnt_skip + 1)) ;;
@@ -368,7 +371,7 @@ if ((CHECK_ONLY)); then
       done
     done
   done
-  echo "[Check Summary] up-to-date=$cnt_ok update-available=$cnt_upd missing=$cnt_miss skipped=$cnt_skip"
+  echo "[Check Summary] up-to-date=$cnt_ok installed=$cnt_installed update-available=$cnt_upd missing=$cnt_miss skipped=$cnt_skip"
   exit 0
 fi
 
