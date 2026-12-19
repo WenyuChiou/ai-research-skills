@@ -320,3 +320,13 @@ Four skills don't belong to a specific stage — they're triggered by
 | [`codex-delegate`](https://github.com/WenyuChiou/codex-delegate/blob/master/skills/codex-delegate/SKILL.md) | Token-heavy mechanical work | Hand batch edits, scaffolding, refactors, test generation, plotting scripts to Codex CLI. |
 | [`antigravity-delegate`](https://github.com/WenyuChiou/antigravity-delegate/blob/master/skills/antigravity-delegate/SKILL.md) | Bounded non-honesty-critical mechanical work | Hand tightly scoped mechanical edits to Antigravity CLI under Claude supervision. |
 | [`research-hub-multi-ai`](https://github.com/WenyuChiou/research-hub/blob/master/skills/research-hub-multi-ai/SKILL.md) | "Who should do this?" | Stage-agnostic routing across Codex and Antigravity leaves — produces a delegation plan + handoff prompts. |
+
+### Check a handoff in Research Hub
+
+Saving `.coord/multi_ai_plan.md` or a result file leaves the Hub project unchanged. For a Hub record, [prepare a portable task](https://github.com/WenyuChiou/research-hub/blob/master/docs/workspace-guide.md#prepare-a-portable-task) for the selected sources and keep the packet’s `input_hash`.
+
+Suppose two abstracts report **+8** and **−3** percentage points and a required methods review is missing. Leave the claim unresolved. Cite both versions and passages, compare outcome definitions and request the missing review. Use `partial` only in the written summary.
+
+If the task was to document the disagreement, mark only the finished report `completed`. Under **Import host output**, load its JSON file and select **Import for human review**. Check that both findings appear and `awaiting_agent` changes to `awaiting_human` (still pending human review).
+
+For a CLI check, substitute your task ID and workspace in `research-hub task show TASK_ID --root ./my-study --json`.

@@ -259,3 +259,13 @@ token 重的工作，請用下方 **Cross-cutting tools**——`codex-delegate`
 | [`codex-delegate`](https://github.com/WenyuChiou/codex-delegate/blob/master/skills/codex-delegate/SKILL.md) | token 重的機械性工作 | 把 batch edits、scaffolding、refactor、test 生成、繪圖腳本交給 Codex CLI。 |
 | [`antigravity-delegate`](https://github.com/WenyuChiou/antigravity-delegate/blob/master/skills/antigravity-delegate/SKILL.md) | 有邊界、非誠實性關鍵的機械性工作 | 在 Claude 監督下把範圍明確的機械性 edits 交給 Antigravity CLI。 |
 | [`research-hub-multi-ai`](https://github.com/WenyuChiou/research-hub/blob/master/skills/research-hub-multi-ai/SKILL.md) | 「這件事該交給誰？」 | Stage-agnostic routing，在 Codex 與 Antigravity leaves 之間產出分工計畫與交接 prompt。 |
+
+### 在 Research Hub 核對交接結果
+
+儲存 `.coord/multi_ai_plan.md` 或結果檔都不會自動更新 Hub 專案。若要在 Hub 留下紀錄，請針對選定的來源[準備可攜式任務](https://github.com/WenyuChiou/research-hub/blob/master/docs/workspace-guide.zh-TW.md#準備可攜式任務)，並保留交接封包的 `input_hash`。
+
+假設兩篇摘要分別報告 **+8** 與 **−3** 個百分點，必要的方法審查也尚未完成。先不下結論。列出兩份來源的版本與段落，核對結果指標的定義並請審查者補審。只在文字摘要中使用 `partial`。
+
+若任務是整理分歧，只將已完成的差異報告標為 `completed`。在「匯入主機產出」載入報告的 JSON 檔，再選「匯入並等待人工審閱」。確認兩項結果都已顯示，狀態從 `awaiting_agent` 轉為 `awaiting_human`（仍在等待人工審閱）。
+
+若要用 CLI 核對，請將任務 ID 和工作區代入 `research-hub task show TASK_ID --root ./my-study --json`。
