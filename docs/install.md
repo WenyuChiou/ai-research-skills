@@ -64,8 +64,8 @@ before interpreting an installed plugin as an executable capability.
 
 ## Try the offline Research Hub workspace
 
-You can skip the skills and accounts for this demo. With Python 3.10+,
-run `pip install -U research-hub-pipeline`. Downloading the package needs internet access.
+You can skip skills and accounts for this demo. [Activate a Python 3.10+ virtual environment](setup-guide.md#hub-venv),
+then run `python -m pip install -U research-hub-pipeline`. Downloading the package needs internet access.
 Check `research-hub open --help` for `--demo` and `--root`. If either is missing,
 check that your terminal is using the Python environment you just upgraded.
 Start in a writable directory and choose a new folder for the samples.
@@ -88,7 +88,7 @@ or integrations such as Zotero, Obsidian or NotebookLM.
 | If you use... | Use this path | Verify with... |
 |---|---|---|
 | Claude Code | `claude plugin marketplace add` + `claude plugin install` | `claude plugin list` |
-| Claude Code plus literature-pipeline automation | Marketplace install plus `pip install research-hub-pipeline` and `research-hub setup` | `claude plugin list` and `research-hub doctor` |
+| Claude Code plus literature-pipeline automation | Marketplace install plus [virtual environment](setup-guide.md#hub-venv) → `python -m pip install research-hub-pipeline` and `research-hub setup` | `claude plugin list` and `research-hub doctor` |
 | Codex CLI / Cursor / Windsurf | Clone the canonical skill repo and load `SKILL.md` into the host's skills/rules directory, or inline it into the prompt | The host's own skill/rules discovery, or an explicit prompt smoke test |
 | Gemini CLI / generic API client | Inline `SKILL.md` as prompt or system context | A prompt smoke test |
 | Hermes | `hermes skills install <raw-SKILL.md-url>` | `hermes skills list`; only `literature-triage-matrix` is verified here on Hermes 0.13.0 |
@@ -158,10 +158,10 @@ powershell -ExecutionPolicy Bypass -File .\scripts\deploy.ps1 -Platform codex -S
 Use this if your workflow includes Zotero, Obsidian, NotebookLM, or any useful
 two-tool subset.
 
-**Recommended (fresh install):**
+[Activate a Python 3.10+ virtual environment](setup-guide.md#hub-venv) before installing the CLI.
 
 ```bash
-pip install research-hub-pipeline
+python -m pip install research-hub-pipeline
 research-hub setup --persona researcher   # or: analyst | humanities | internal
 research-hub doctor
 ```
@@ -414,8 +414,13 @@ git clone https://github.com/WenyuChiou/antigravity-delegate
 ```
 
 For a manual install, copy the whole `skills/<skill-name>/` directory so
-references and delegate wrappers stay with `SKILL.md`. For `zotero-skills`,
-also copy `scripts/` and `config.example.json` from the repository root into
+references and delegate wrappers stay with `SKILL.md`. Copy any sibling skills
+it references alongside it, keeping relative paths intact. For example,
+`gap-to-topic` needs `skills/research-hub/` next to it so it can read
+`../research-hub/references/research-protocol.md` and
+`../research-hub/references/source-claim-audit.md`.
+
+For `zotero-skills`, also copy `scripts/` and `config.example.json` from the repository root into
 that skill folder. Check for `scripts/zotero_client.py` before using the helper.
 
 The 18 catalog entries include 13 Hub skills and two core writing skills.

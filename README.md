@@ -34,7 +34,7 @@ Paste two public abstracts labeled A and B into your AI assistant. You can try t
 <details>
 <summary>Try Research Hub with two offline examples</summary>
 
-With Python 3.10+, run `pip install -U research-hub-pipeline`. Check that `research-hub open --help` lists `--demo` and `--root`. Choose a new folder for the samples.
+In an [active Python 3.10+ virtual environment](docs/setup-guide.md#hub-venv), run `python -m pip install -U research-hub-pipeline`. Check that `research-hub open --help` lists `--demo` and `--root`. Choose a new folder for the samples.
 
 ```bash
 research-hub open --demo --root ./research-hub-demo
@@ -64,7 +64,7 @@ powershell -ExecutionPolicy Bypass -File .\ai-research-skills\scripts\deploy.ps1
 | Option | Command | Reference |
 |---|---|---|
 | **Claude Code Marketplace** (13/18) | `claude plugin marketplace add WenyuChiou/ai-research-skills` · `claude plugin install research-workspace@ai-research-skills` | [Install Guide](docs/install.md) |
-| **Optional integrations** | `research-hub setup` for **Zotero** · **Obsidian** · **NotebookLM** | [Setup Guide](docs/setup-guide.md) |
+| **Optional integrations** | [Python 3.10+ virtual environment](docs/setup-guide.md#hub-venv) → `python -m pip install -U research-hub-pipeline` → `research-hub setup` for **Zotero** · **Obsidian** · **NotebookLM** | [Setup Guide](docs/setup-guide.md) |
 
 </details>
 

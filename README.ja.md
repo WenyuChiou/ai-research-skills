@@ -34,7 +34,7 @@
 <details>
 <summary>2 件のオフライン例で Research Hub を試す</summary>
 
-Python 3.10 以上で `pip install -U research-hub-pipeline` を実行します。`research-hub open --help` に `--demo` と `--root` があることを確認し、例を保存する新しいフォルダーを指定します。
+[Python 3.10 以上の仮想環境を有効にして](docs/setup-guide.md#hub-venv)から、 `python -m pip install -U research-hub-pipeline` を実行します。`research-hub open --help` に `--demo` と `--root` があることを確認し、例を保存する新しいフォルダーを指定します。
 
 ```bash
 research-hub open --demo --root ./research-hub-demo
@@ -64,7 +64,7 @@ powershell -ExecutionPolicy Bypass -File .\ai-research-skills\scripts\deploy.ps1
 | 選択肢 | コマンド | 参照ガイド |
 |---|---|---|
 | **Claude Code マーケットプレイス** (13/18) | `claude plugin marketplace add WenyuChiou/ai-research-skills` · `claude plugin install research-workspace@ai-research-skills` | [導入ガイド](docs/install.md) |
-| **外部サービスとの連携（任意）** | `research-hub setup`（**Zotero** · **Obsidian** · **NotebookLM**） | [セットアップガイド](docs/setup-guide.md) |
+| **外部サービスとの連携（任意）** | [Python 3.10 以上の仮想環境を有効化](docs/setup-guide.md#hub-venv) → `python -m pip install -U research-hub-pipeline` → `research-hub setup`（**Zotero** · **Obsidian** · **NotebookLM**） | [セットアップガイド](docs/setup-guide.md) |
 
 </details>
 

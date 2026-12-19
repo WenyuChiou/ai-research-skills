@@ -27,10 +27,10 @@ checklist 對應這個 setup。
 
 ## Zotero + Obsidian
 
-安裝：
+安裝 CLI 前，請先[啟用 Python 3.10 以上的虛擬環境](setup-guide.zh-TW.md#hub-venv)。
 
 ```bash
-pip install research-hub-pipeline
+python -m pip install research-hub-pipeline
 research-hub setup --persona researcher
 research-hub doctor
 ```

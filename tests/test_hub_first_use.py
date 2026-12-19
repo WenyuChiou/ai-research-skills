@@ -59,3 +59,54 @@ def test_catalog_distinguishes_hub_preview_and_reproducible_file_check(path):
     assert ("匯入研究檔案" if tw else "Import research files") in section
     assert "research-hub-check-claims --strict" in section
     assert "research-hub-check-figures --strict" in section
+
+
+@pytest.mark.parametrize("path", READMES + GUIDES)
+def test_demo_links_to_localized_venv_before_install(path):
+    suffix = ".zh-TW" if ".zh-TW." in path else ""
+    guide = f"docs/setup-guide{suffix}.md"
+    target = Path(guide).relative_to(Path(path).parent).as_posix() if path != guide else ""
+    link = f"]({target}#hub-venv)"
+    text = (ROOT / path).read_text(encoding="utf-8")
+    before_demo = text.split(DEMO, 1)[0]
+    assert before_demo.index(link) < before_demo.index("python -m pip install -U research-hub-pipeline")
+    if path in READMES:
+        # The integrations path must work even when the demo is skipped.
+        row = next(row for row in text.splitlines() if row.startswith("|") and "`research-hub setup`" in row)
+        install = "python -m pip install -U research-hub-pipeline"
+        assert row.index(link) < row.index(install) < row.index("research-hub setup")
+
+
+@pytest.mark.parametrize("suffix", ("", ".zh-TW"))
+def test_venv_help_has_separate_platform_steps_and_avoids_system_pip(suffix):
+    page = (ROOT / f"docs/setup-guide{suffix}.md").read_text(encoding="utf-8")
+    help_text = page.split('<a id="hub-venv"></a>')[1].split("### F6.")[0]
+    assert "externally-managed-environment" in help_text
+    assert "pip install --user" not in help_text
+    bash = re.search(r"```bash\n(.*?)\n```", help_text, re.S).group(1)
+    powershell = re.search(r"```powershell\n(.*?)\n```", help_text, re.S).group(1)
+    assert "python3 -m venv" in bash and "bin/activate" in bash
+    assert "py -3 -m venv" in powershell and "Activate.ps1" in powershell
+    assert len(bash.splitlines()) == len(powershell.splitlines()) == 2
+    assert "Activate.ps1" not in bash and "bin/activate" not in powershell
+
+
+@pytest.mark.parametrize("suffix", ("", ".zh-TW"))
+def test_manual_install_retains_sibling_dependencies(suffix):
+    page = (ROOT / f"docs/install{suffix}.md").read_text(encoding="utf-8")
+    manual = page.split("skills/<skill-name>/", 1)[1].split("### 2.", 1)[0]
+    assert "gap-to-topic" in manual and "skills/research-hub/" in manual
+    for name in ("research-protocol.md", "source-claim-audit.md"):
+        assert f"../research-hub/references/{name}" in manual
+
+
+@pytest.mark.parametrize("suffix", ("", ".zh-TW"))
+def test_example_checks_cli_support_before_using_strict_flags(suffix):
+    page = (ROOT / f"docs/examples{suffix}.md").read_text(encoding="utf-8")
+    section = page.split('<a id="hub-file-check"></a>')[1].split("\n## ", 1)[0]
+    intro = section.split("```sh")[0]
+    assert f"](setup-guide{suffix}.md#hub-venv)" in intro
+    assert "python -m pip install -U research-hub-pipeline" in intro
+    assert all(f"`--{flag}`" in intro for flag in ("strict", "figures-file", "claims-file"))
+    for command in ("research-hub-check-claims", "research-hub-check-figures"):
+        assert f"{command} --help" in intro

@@ -33,8 +33,8 @@ Claude Code/plugin 或 Research Hub CLI 安裝。
 
 ## 試用 Research Hub 離線工作台
 
-只想看工作台，可以跳過技能安裝與帳號設定。先用 Python 3.10 以上版本執行
-`pip install -U research-hub-pipeline`。下載套件需要網路。
+只想看工作台，可以跳過技能安裝與帳號設定。先[啟用 Python 3.10 以上的虛擬環境](#hub-venv)，
+再執行 `python -m pip install -U research-hub-pipeline`。下載套件需要網路。
 執行 `research-hub open --help`，若未列出 `--demo` 與 `--root`，
 請確認終端機使用的是剛更新的 Python 環境。第一次請在可寫入的目錄下，
 選一個全新的資料夾存放範例。
@@ -81,16 +81,8 @@ claude --version
    這個 checkbox 是 #1 安裝失敗原因。
 4. macOS / Linux：預設即可。
 
-```bash
-# verify
-python --version
-# 預期：Python 3.10.x 或更新（3.10、3.11、3.12 都行）
-
-pip --version
-# 預期：pip 23.x 或更新
-```
-
-macOS / Linux 上指令可能是 `python3` 跟 `pip3`，兩種都行，下面其餘步驟相應替換。
+macOS 或 Linux 使用 `python3 --version`，Windows 使用 `py -3 --version`，
+確認版本為 Python 3.10 以上。建立[虛擬環境](#hub-venv)時會一併安裝 pip。
 
 ### A3. 安裝 Git
 
@@ -280,11 +272,11 @@ Obsidian / NotebookLM 整合、cluster 管理、curator skill 會 defer 給它�
 
 ### D1. 安裝 package
 
-```bash
-pip install research-hub-pipeline
-```
+安裝 CLI 前，請先[啟用 Python 3.10 以上的虛擬環境](#hub-venv)。
 
-出現 `Permission denied` 或想 isolation → 看 [F5](#f5-pip-install-permission-或-isolation)。
+```bash
+python -m pip install research-hub-pipeline
+```
 
 ```bash
 # verify
@@ -475,33 +467,32 @@ curl -v http://localhost:23119/api/users/0
 - 確認 library 不是空的 — Zotero 桌面版裡至少加一筆 item。
 - 用 Zotero Web API 替代 local API → 確認 API key 有設好，看 [zotero-skills README](https://github.com/WenyuChiou/zotero-skills#readme)。
 
-### F5. `pip install` permission 或 isolation
+<a id="hub-venv"></a>
 
-`pip install research-hub-pipeline` 出現 **`Permission denied`** 或 **`error: externally-managed-environment`**：
+### F5. 啟用 Python 虛擬環境
 
-**最好**（isolation、不需要 system pip）：
+請使用 Python 3.10 以上版本，依作業系統選一段指令。將 Hub 裝在虛擬環境中，
+可避開系統 Python 的 `externally-managed-environment` 限制。
+若 Debian 或 Ubuntu 缺少建立虛擬環境的工具，請先安裝對應的 `python3-venv` 套件。
 
-```bash
-pip install --user pipx
-python -m pipx ensurepath   # 把 pipx 的 bin 加到 PATH；裝完開新 terminal
-python -m pipx install research-hub-pipeline
-```
-
-`python -m pipx`（不是直接 `pipx`）規避剛 `pip install --user` 完
-user-scripts 資料夾還沒進 PATH 的情況。
-
-**替代**（venv）：
+**macOS / Linux**
 
 ```bash
-python -m venv ~/.venvs/research-hub
-source ~/.venvs/research-hub/bin/activate   # macOS / Linux
-# 或 Windows：
-~/.venvs/research-hub/Scripts/Activate.ps1
-pip install research-hub-pipeline
+python3 -m venv "$HOME/.venvs/research-hub"
+source "$HOME/.venvs/research-hub/bin/activate"
 ```
 
-裝完 `research-hub --version` 應該 work。用 venv 的話、每個要用 research-hub 的新 terminal 都要先 activate
-（或把 venv 的 `bin/` 永久加到 PATH）。
+**Windows PowerShell**
+
+```powershell
+py -3 -m venv "$HOME\.venvs\research-hub"
+& "$HOME\.venvs\research-hub\Scripts\Activate.ps1"
+```
+
+若 PowerShell 阻擋啟用指令，請改在命令提示字元中執行
+`"%USERPROFILE%\.venvs\research-hub\Scripts\activate.bat"`。
+
+請回到原本的安裝步驟，在同一個終端機繼續。日後開啟新終端機時，只需重跑第二行來啟用既有環境。
 
 ### F6. `research-hub doctor` 顯示紅色錯誤
 

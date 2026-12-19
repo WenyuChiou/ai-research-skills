@@ -31,10 +31,10 @@ For Claude Code, add the marketplace once with `claude plugin marketplace add We
 
 ## If You Use Zotero + Obsidian
 
-Install:
+[Activate a Python 3.10+ virtual environment](setup-guide.md#hub-venv) before installing the CLI.
 
 ```bash
-pip install research-hub-pipeline
+python -m pip install research-hub-pipeline
 research-hub setup --persona researcher
 research-hub doctor
 ```

@@ -34,7 +34,7 @@
 <details>
 <summary>오프라인 예제 두 개로 Research Hub 체험하기</summary>
 
-Python 3.10 이상에서 `pip install -U research-hub-pipeline`을 실행하세요. `research-hub open --help`에 `--demo`와 `--root`가 있는지 확인하고 예제를 저장할 새 폴더를 지정하세요.
+[Python 3.10 이상의 가상 환경을 활성화](docs/setup-guide.md#hub-venv)한 뒤 `python -m pip install -U research-hub-pipeline`을 실행하세요. `research-hub open --help`에 `--demo`와 `--root`가 있는지 확인하고 예제를 저장할 새 폴더를 지정하세요.
 
 ```bash
 research-hub open --demo --root ./research-hub-demo
@@ -64,7 +64,7 @@ powershell -ExecutionPolicy Bypass -File .\ai-research-skills\scripts\deploy.ps1
 | 선택 옵션 | 명령어 | 참고 문서 |
 |---|---|---|
 | **Claude Code 마켓플레이스** (13/18) | `claude plugin marketplace add WenyuChiou/ai-research-skills` · `claude plugin install research-workspace@ai-research-skills` | [설치 가이드](docs/install.md) |
-| **외부 서비스 연동(선택)** | `research-hub setup` (**Zotero** · **Obsidian** · **NotebookLM**) | [설정 가이드](docs/setup-guide.md) |
+| **외부 서비스 연동(선택)** | [Python 3.10 이상 가상 환경 활성화](docs/setup-guide.md#hub-venv) → `python -m pip install -U research-hub-pipeline` → `research-hub setup` (**Zotero** · **Obsidian** · **NotebookLM**) | [설정 가이드](docs/setup-guide.md) |
 
 </details>
 

@@ -34,7 +34,7 @@
 <details>
 <summary>用兩個離線範例試用 Research Hub</summary>
 
-用 Python 3.10 以上版本執行 `pip install -U research-hub-pipeline`。確認 `research-hub open --help` 列出 `--demo` 和 `--root`。請用新資料夾存放範例。
+先[啟用 Python 3.10 以上的虛擬環境](docs/setup-guide.zh-TW.md#hub-venv)，再執行 `python -m pip install -U research-hub-pipeline`。確認 `research-hub open --help` 列出 `--demo` 和 `--root`。請用新資料夾存放範例。
 
 ```bash
 research-hub open --demo --root ./research-hub-demo
@@ -64,7 +64,7 @@ powershell -ExecutionPolicy Bypass -File .\ai-research-skills\scripts\deploy.ps1
 | 選項 | 指令 | 參考文件 |
 |---|---|---|
 | **Claude Code 外掛市集** (13/18) | `claude plugin marketplace add WenyuChiou/ai-research-skills` · `claude plugin install research-workspace@ai-research-skills` | [安裝指南](docs/install.zh-TW.md) |
-| **選用整合** | `research-hub setup`（串接 **Zotero** · **Obsidian** · **NotebookLM**） | [環境教學](docs/setup-guide.zh-TW.md) |
+| **選用整合** | [啟用 Python 3.10+ 虛擬環境](docs/setup-guide.zh-TW.md#hub-venv) → `python -m pip install -U research-hub-pipeline` → `research-hub setup`（串接 **Zotero** · **Obsidian** · **NotebookLM**） | [環境教學](docs/setup-guide.zh-TW.md) |
 
 </details>
 

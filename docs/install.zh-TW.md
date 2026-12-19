@@ -30,8 +30,8 @@ Research Hub；請記錄存取情況與實際閱讀證據。若選擇 Hub pipeli
 
 ## 試用 Research Hub 離線工作台
 
-只想看工作台，可以跳過技能安裝與帳號設定。先用 Python 3.10 以上版本執行
-`pip install -U research-hub-pipeline`。下載套件需要網路。
+只想看工作台，可以跳過技能安裝與帳號設定。先[啟用 Python 3.10 以上的虛擬環境](setup-guide.zh-TW.md#hub-venv)，
+再執行 `python -m pip install -U research-hub-pipeline`。下載套件需要網路。
 執行 `research-hub open --help`，若未列出 `--demo` 與 `--root`，
 請確認終端機使用的是剛更新的 Python 環境。第一次請在可寫入的目錄下，
 選一個全新的資料夾存放範例。
@@ -52,7 +52,7 @@ research-hub open --demo --root ./research-hub-demo
 | 使用情境 | 建議路徑 | 驗證方式 |
 |---|---|---|
 | Claude Code | `claude plugin marketplace add` + `claude plugin install` | `claude plugin list` |
-| Claude Code 加 literature pipeline 自動化 | Marketplace install 加 `pip install research-hub-pipeline` 與 `research-hub setup` | `claude plugin list` 加 `research-hub doctor` |
+| Claude Code 加 literature pipeline 自動化 | Marketplace install 加 [虛擬環境](setup-guide.zh-TW.md#hub-venv) → `python -m pip install research-hub-pipeline` 與 `research-hub setup` | `claude plugin list` 加 `research-hub doctor` |
 | Codex CLI / Cursor / Windsurf | Clone canonical skill repo，將 `SKILL.md` 放入 host 的 skills / rules 目錄，或 inline 到 prompt | Host 自己的 discovery 檢查，或明確 prompt smoke test |
 | Gemini CLI / 通用 API client | 把 `SKILL.md` inline 成 prompt 或 system context | Prompt smoke test |
 | Hermes | `hermes skills install <raw-SKILL.md-url>` | `hermes skills list`；本 repo 目前只有 `literature-triage-matrix` 在 Hermes 0.13.0 驗證 |
@@ -120,10 +120,10 @@ powershell -ExecutionPolicy Bypass -File .\scripts\deploy.ps1 -Platform codex -S
 
 ## 路徑 B — research-hub Python CLI（要 literature pipeline 自動化時加）
 
-使用 Zotero、Obsidian、NotebookLM 或這 3 個任一兩個的組合時用：
+安裝 CLI 前，請先[啟用 Python 3.10 以上的虛擬環境](setup-guide.zh-TW.md#hub-venv)。
 
 ```bash
-pip install research-hub-pipeline
+python -m pip install research-hub-pipeline
 research-hub setup --persona researcher
 research-hub doctor
 ```
@@ -277,6 +277,9 @@ git clone https://github.com/WenyuChiou/antigravity-delegate
 ```
 
 手動安裝時，請複製整個 `skills/<skill-name>/` 資料夾，保留 `SKILL.md` 用到的參考資料與委派腳本。
+若有引用同層的其他技能，也要一併複製並維持相對路徑。例如，`gap-to-topic` 需要同層的 `skills/research-hub/`，
+才能讀取 `../research-hub/references/research-protocol.md` 與 `../research-hub/references/source-claim-audit.md`。
+
 安裝 `zotero-skills` 時，還要把儲存庫根目錄的 `scripts/` 與 `config.example.json` 複製到該技能資料夾內。
 使用前確認其中有 `scripts/zotero_client.py`。
 

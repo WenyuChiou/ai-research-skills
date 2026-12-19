@@ -264,9 +264,13 @@ manifest 的 `research_question` 逐字鏡像了 [`example-design-brief.md`](exa
 
 若 Hub 版本提供「證據 → 匯入研究檔案」，請選擇尚無論文資料夾的專案。在 `docs/` 一次選取 `example-paper-memory-claims.yml`、`example-paper-memory-figures.yml` 和 `example-topic-dossier.bib`。預覽應顯示 5 筆主張、4 個缺口、1 筆草稿。核對專案和檔名後再按「確認匯入」。Hub 會保留原檔，在專案內建立副本、調整引用路徑並核對版本。投稿檢查應列出 C2–C5，匯入不會建立工作區主張或代替研究者判讀。
 
-只想核對檔案時，可以在預覽時取消。沒有匯入功能的版本也能執行下列指令。
+只想核對檔案時，可在預覽時取消，或使用命令列。
+先確認 `research-hub-check-claims --help` 列出 `--strict` 和 `--figures-file`，
+`research-hub-check-figures --help` 列出 `--strict` 和 `--claims-file`。
+若缺少指令或選項，請[啟用虛擬環境](setup-guide.zh-TW.md#hub-venv)，
+執行 `python -m pip install -U research-hub-pipeline` 後再確認一次。
 
-安裝 Research Hub 後，從目錄專案根目錄執行以下檢查。證據檔預設從 YAML 所在的 `docs/` 讀取。
+請從目錄專案根目錄執行以下檢查。證據檔預設從 YAML 所在的 `docs/` 讀取。
 這兩個指令會檢查檔案和連結。標記為「有證據支持」前，仍須讀過原文。
 若書目檔的 SHA-256 與 C1 記錄的值不符，請先檢視書目差異並重新核對篇名，再更新 `artifact_digests`。
 
