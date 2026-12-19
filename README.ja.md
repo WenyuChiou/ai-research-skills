@@ -6,7 +6,9 @@
 
 # AI Research Skills
 
-**大学院生・ポスドク・研究支援スタッフのために設計された、AI アシスタントを根拠に基づく研究パートナーへ変える 18 のオープン `SKILL.md` モジュール。**
+**大学院生・ポスドク・研究支援スタッフ向けに、18 のオープンな `SKILL.md` モジュールをまとめたカタログです。**
+
+このページの図は研究の流れを示しています。別途インストールするローカル作業環境の画面は [Research Hub のスクリーンショット（開発ブランチ、英語）](https://github.com/WenyuChiou/research-hub/blob/codex/research-workflow-review/README.md#workspace-preview)で確認できます。
 
 [![Claude Code](docs/img/logos/claude-code.svg)](docs/install.md)
 [![OpenAI Codex](docs/img/logos/codex.svg)](docs/install.md)
@@ -27,7 +29,7 @@
 
 > この 2 件の抄録だけを読み、何が言えるか、見解の相違や不確かな点、次に読むべき節を 3 項目以内で示してください。各知見に出典 A または B を付け、本文の確認が必要な点を明記してください。
 
-[詳しい比較例を見る](docs/example-literature-review-deliverable.md)
+[架空の論文 6 本を使った文献選別のテンプレートを見る（英語）](docs/example-literature-review-deliverable.md)
 
 <details>
 <summary>2 件のオフライン例で Research Hub を試す</summary>
@@ -68,7 +70,9 @@ powershell -ExecutionPolicy Bypass -File .\ai-research-skills\scripts\deploy.ps1
 
 ## 研究ワークフロー
 
-各工程はプレーンテキストの `.research/`・`.paper/` で文脈を引き継ぎ、ツールやモデルを変えても中断せず、重要判断では人間承認ゲートで停止します：
+`.research/` と `.paper/` はプロジェクト内に保存します。各主張を原文が裏付けているかは、ご自身で判断してください。
+
+[3 ファイルの例（英語）](docs/examples.md#hub-file-check)で試せます。Hub の開発ブランチでは、新規プロジェクトで **Evidence → Import research files** を選びます。インストール済みの版に項目がなければ、例にあるコマンドを使ってください。どちらもファイルとリンクのみを確認します。
 
 [![AI Research Skills — 8 ステージ研究ロードマップ＆Skills・MCP・ツール全体図](docs/img/pipeline-overview.ja.png)](docs/pipeline.md)
 
@@ -82,7 +86,7 @@ powershell -ExecutionPolicy Bypass -File .\ai-research-skills\scripts\deploy.ps1
 | **研究ギャップの妥当性査定** | `gap-to-topic` | 未解決性・貢献・実行可能性の 3 関門審査 → [トピック評価書 (.docx)](docs/example-topic-dossier.docx) |
 | **研究・実験設計対話** | `research-design-helper` | 実装前に RQ → 機構 → 検証基準 → リスクを整理 → [設計書 (.md)](docs/example-design-brief.md) |
 | **データ・統計・図表の検証** | `research-analysis-verifier` | 執筆前に Stage 4–6 の決定的ゲートで分割リーク・統計値範囲・実行履歴・図表数値の整合性を検査 |
-| **主張と図表根拠の固定** | `paper-memory-builder` | 本文主張と数値を [`claims.yml`](docs/example-paper-memory-claims.yml)・[`figures.yml`](docs/example-paper-memory-figures.yml) へ固定（未検証は `status: gap`） |
+| **主張と図表根拠の固定** | `paper-memory-builder` | [`claims.yml`](docs/example-paper-memory-claims.yml) と [`figures.yml`](docs/example-paper-memory-figures.yml) に根拠を記録します。例の C1 は題名に基づく草稿で、C2–C5 は根拠が不足しています。 |
 | **執筆・推敲・査読返答** | `academic-writing-skills` · `paper-review` | 構成案展開、用語一貫性・AI 臭除去、査読反論書＆分野別模擬査読メモ |
 | **セッション記憶維持と再開** | `research-context-compressor` · `research-project-orienter` | `.research/` マニフェスト生成で新セッションでも再走査なしに即時把握 |
 | **工程制御とマルチ AI 委譲** | `research-workflow-orchestrator` · `research-hub-multi-ai` · `codex-delegate` · `antigravity-delegate` | 読取工程の自動化・承認ゲート停止と、Codex / Antigravity CLI への境界明確な実装委譲 |

@@ -254,6 +254,10 @@ manifest 的 `research_question` 逐字鏡像了 [`example-design-brief.md`](exa
 | `figures.yml` | 圖表清單，包含 `file`, `panels`, `key_numbers`, `supports_claims` 交叉引用。`file:` 接受 sentinel 值，如 `embedded-in-manuscript` (v0.3.16+)，用於沒有可分離圖表來源檔案的基於 Word 的工作流程。 |
 | `revision_history.yml` | 僅供附加的 audit trail，記錄每個修訂回合中哪些 claim 被新增 / 更改 / 刪除。 |
 
+<a id="hub-file-check"></a>
+
+### 用 Research Hub 核對三個範例檔案
+
 以 *Toward HydroLLM* 為例，先看[書目](example-topic-dossier.bib)中的 `kizilkaya2025hydrollm`。
 [主張清單](example-paper-memory-claims.yml)的 C1 只根據篇名描述主題，保留為草稿。C2–C5 是要查閱全文才能回答的問題。
 尚未看到原圖時，[圖表清單](example-paper-memory-figures.yml)保持空白。確認圖表能支持主張後，在 `supports_claims` 與 `figure_or_table` 雙向記錄。

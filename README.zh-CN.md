@@ -6,7 +6,9 @@
 
 # AI Research Skills
 
-**18 个开放 `SKILL.md` 模块，把你的 AI 助手变成懂学术规范的科研搭档——专为研究生、博士后与科研支持人员打造。**
+**本目录收录 18 个开放的 `SKILL.md` 模块，供研究生、博士后和科研支持人员使用。**
+
+本页的图解说明研究流程。另行安装的本地工作台可参考 [Research Hub 实际界面（开发分支，英文）](https://github.com/WenyuChiou/research-hub/blob/codex/research-workflow-review/README.md#workspace-preview)。
 
 [![Claude Code](docs/img/logos/claude-code.svg)](docs/install.md)
 [![OpenAI Codex](docs/img/logos/codex.svg)](docs/install.md)
@@ -27,7 +29,7 @@
 
 > 仅根据这两篇摘要，用最多 3 点说明证据支持什么、哪里有分歧或仍不确定，以及下一步最该读哪个章节。每项发现都标明来源 A 或 B，需要查全文的地方请注明。
 
-[查看完整对比示例](docs/example-literature-review-deliverable.md)
+[查看用六篇虚构论文演示的文献初筛模板（英文）](docs/example-literature-review-deliverable.md)
 
 <details>
 <summary>用两个离线示例试用 Research Hub</summary>
@@ -68,7 +70,9 @@ powershell -ExecutionPolicy Bypass -File .\ai-research-skills\scripts\deploy.ps1
 
 ## 科研工作流架构
 
-各阶段通过纯文本 `.research/` 与 `.paper/` 接力上下文，跨对话或切换模型都不丢状态，并在关键节点暂停等待研究者拍板：
+把 `.research/` 和 `.paper/` 保存在项目中。每项主张是否有原文支持，仍需你判断。
+
+试试[三个文件的示例（英文）](docs/examples.md#hub-file-check)。Hub 开发分支可在新项目中选择“证据 → 导入研究文件”。若安装的版本没有此选项，请改用示例中的命令。两种方式都只核对文件和链接。
 
 [![AI Research Skills — 8 阶段科研路线图与 Skills・MCP・工具全景图](docs/img/pipeline-overview.zh-CN.png)](docs/pipeline.md)
 
@@ -82,7 +86,7 @@ powershell -ExecutionPolicy Bypass -File .\ai-research-skills\scripts\deploy.ps1
 | **验证选题与缺口** | `gap-to-topic` | 三关检验（缺口真开放？有贡献？能落地？）→ [选题评估书 (.docx)](docs/example-topic-dossier.docx) |
 | **研究设计与实验对话** | `research-design-helper` | 编码前厘清 RQ → 机制 → 验证基线 → 风险清单 → [研究设计书 (.md)](docs/example-design-brief.md) |
 | **数据、统计与图表核验** | `research-analysis-verifier` | 写稿前运行 Stage 4–6 确定性闸门检查数据泄漏、统计上下界、实验记录与图表数值一致性 |
-| **锁定主张与图表账本** | `paper-memory-builder` | 将正文主张与图表数值锚定至 [`claims.yml`](docs/example-paper-memory-claims.yml) 与 [`figures.yml`](docs/example-paper-memory-figures.yml)（无依据标 `status: gap`） |
+| **锁定主张与图表账本** | `paper-memory-builder` | 用 [`claims.yml`](docs/example-paper-memory-claims.yml) 和 [`figures.yml`](docs/example-paper-memory-figures.yml) 记录依据。示例的 C1 只根据标题，仍是草稿，C2–C5 则缺少证据。 |
 | **起草、去 AI 味与返修** | `academic-writing-skills` · `paper-review` | 扩写提纲、术语审查、去 AI 腔、审稿回复信与多领域模拟同行评审备忘录 |
 | **跨会话保存与接手脉络** | `research-context-compressor` · `research-project-orienter` | 写入 `.research/` 项目清单，新对话免重扫仓库即可快速接手 |
 | **流程编排与跨模型分工** | `research-workflow-orchestrator` · `research-hub-multi-ai` · `codex-delegate` · `antigravity-delegate` | 只读步骤自动推进、关键闸门暂停审批，并将受控代码或编辑任务委派 Codex / Antigravity CLI |

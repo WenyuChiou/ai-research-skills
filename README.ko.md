@@ -6,7 +6,9 @@
 
 # AI Research Skills
 
-**대학원생, 박사후연구원 및 연구 지원 인력을 위해 AI 어시스턴트를 근거 기반 연구 파트너로 전환하는 18개의 오픈 `SKILL.md` 모듈.**
+**대학원생, 박사후연구원 및 연구 지원 인력을 위한 오픈 `SKILL.md` 모듈 18개를 모은 카탈로그입니다.**
+
+이 페이지의 그림은 연구 절차를 보여 줍니다. 별도로 설치하는 로컬 작업 공간은 [Research Hub 실제 화면(개발 브랜치, 영문)](https://github.com/WenyuChiou/research-hub/blob/codex/research-workflow-review/README.md#workspace-preview)에서 확인하세요.
 
 [![Claude Code](docs/img/logos/claude-code.svg)](docs/install.md)
 [![OpenAI Codex](docs/img/logos/codex.svg)](docs/install.md)
@@ -27,7 +29,7 @@
 
 > 이 두 초록만 근거로 어떤 결론을 뒷받침하는지, 결과가 서로 다르거나 불확실한 부분은 무엇인지, 다음에 어느 절을 읽어야 하는지 최대 3개 항목으로 알려 주세요. 각 결과에 출처 A 또는 B를 표시하고 전문 확인이 필요한 부분을 밝혀 주세요.
 
-[전체 비교 예시 보기](docs/example-literature-review-deliverable.md)
+[가상 논문 6편으로 만든 문헌 선별 양식 보기(영문)](docs/example-literature-review-deliverable.md)
 
 <details>
 <summary>오프라인 예제 두 개로 Research Hub 체험하기</summary>
@@ -68,7 +70,9 @@ powershell -ExecutionPolicy Bypass -File .\ai-research-skills\scripts\deploy.ps1
 
 ## 연구 워크플로우
 
-모든 단계는 일반 텍스트 `.research/` 및 `.paper/` 파일로 맥락을 이어가며, 중요 결정 지점에서는 인간 승인 게이트에서 멈춥니다:
+`.research/`와 `.paper/`는 프로젝트에 보관하세요. 원문이 각 주장을 뒷받침하는지는 직접 판단해야 합니다.
+
+[파일 3개를 사용한 예시(영문)](docs/examples.md#hub-file-check)로 연습해 보세요. Hub 개발 브랜치에서는 새 프로젝트에서 **Evidence → Import research files**를 선택하세요. 설치한 버전에 이 항목이 없으면 예시의 명령어를 사용하세요. 두 방법 모두 파일과 링크만 확인합니다.
 
 [![AI Research Skills — 8단계 연구 로드맵 및 Skills·MCP·도구 전체 맵](docs/img/pipeline-overview.ko.png)](docs/pipeline.md)
 
@@ -82,7 +86,7 @@ powershell -ExecutionPolicy Bypass -File .\ai-research-skills\scripts\deploy.ps1
 | **논문·주제 갭 타당성 평가** | `gap-to-topic` | 미개척 여부·기여도·실현 가능성 3관문 검증 → [주제 평가서 (.docx)](docs/example-topic-dossier.docx) |
 | **연구·실험 설계 대화** | `research-design-helper` | 구현 전 RQ → 메커니즘 → 검증 기준 → 리스크 점검 → [연구 설계서 (.md)](docs/example-design-brief.md) |
 | **데이터·통계·그림 검증** | `research-analysis-verifier` | 집필 전 Stage 4–6 결정론적 게이트로 분할 누수·통계 범위·실행 이력·그림 수치 정합성 검사 |
-| **주장 및 그림·수치 고정** | `paper-memory-builder` | 원고 주장과 수치를 [`claims.yml`](docs/example-paper-memory-claims.yml)·[`figures.yml`](docs/example-paper-memory-figures.yml)에 연결 (미검증은 `status: gap`) |
+| **주장 및 그림·수치 고정** | `paper-memory-builder` | [`claims.yml`](docs/example-paper-memory-claims.yml)과 [`figures.yml`](docs/example-paper-memory-figures.yml)에 근거를 기록하세요. 예시에서 C1은 제목만을 바탕으로 한 초안이고 C2–C5는 근거가 부족합니다. |
 | **집필·윤문·리뷰 답변** | `academic-writing-skills` · `paper-review` | 확장 개요, 용어 일관성·AI 투 제거, 리뷰어 답변서 및 분야별 모의 심사 메모 |
 | **세션 맥락 보존 및 재개** | `research-context-compressor` · `research-project-orienter` | `.research/` 매니페스트 작성으로 새 대화에서도 재스캔 없이 즉시 맥락 복원 |
 | **공정 제어 및 멀티 AI 위임** | `research-workflow-orchestrator` · `research-hub-multi-ai` · `codex-delegate` · `antigravity-delegate` | 읽기 작업 자동화·승인 게이트 정지 및 Codex / Antigravity CLI로의 범위 제한 작업 위임 |

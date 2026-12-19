@@ -302,6 +302,10 @@ re-reading the manuscript each time.
 | `figures.yml` | Figure inventory with `file`, `panels`, `key_numbers`, `supports_claims` cross-references. `file:` accepts sentinel values like `embedded-in-manuscript` (v0.3.16+) for Word-based workflows with no separable figure source files. |
 | `revision_history.yml` | Append-only audit trail of which claims were added / changed / dropped each revision round. |
 
+<a id="hub-file-check"></a>
+
+### Check the three example files in Research Hub
+
 For *Toward HydroLLM*, start with the [catalog record](example-topic-dossier.bib)
 (`kizilkaya2025hydrollm`). In [claims](example-paper-memory-claims.yml), C1 is
 a draft about the title. C2–C5 are questions to check against the full paper.

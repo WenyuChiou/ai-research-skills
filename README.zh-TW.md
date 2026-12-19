@@ -6,7 +6,9 @@
 
 # AI Research Skills
 
-**18 顆開放 `SKILL.md` 模組，把你的 AI 助理變成懂學術規矩的研究搭檔——專為研究生、博士後與研究支援人員打造。**
+**這份目錄收錄 18 個開放的 `SKILL.md` 模組，供研究生、博士後與研究支援人員使用。**
+
+本頁的圖解說明研究流程。另行安裝的本機工作臺可參考 [Research Hub 實際畫面（開發分支）](https://github.com/WenyuChiou/research-hub/blob/codex/research-workflow-review/README.zh-TW.md#workspace-preview)。
 
 [![Claude Code](docs/img/logos/claude-code.svg)](docs/install.zh-TW.md)
 [![OpenAI Codex](docs/img/logos/codex.svg)](docs/install.zh-TW.md)
@@ -27,7 +29,7 @@
 
 > 只根據這兩篇摘要，用最多 3 點說明證據支持什麼、哪裡有分歧或仍不確定，以及下一步最該讀哪個章節。每項發現都標出來源 A 或 B，需要查全文的地方請註明。
 
-[查看完整比較範例](docs/example-literature-review-deliverable.zh-TW.md)
+[查看以六篇虛構論文示範的文獻初篩範本](docs/example-literature-review-deliverable.zh-TW.md)
 
 <details>
 <summary>用兩個離線範例試用 Research Hub</summary>
@@ -68,7 +70,9 @@ powershell -ExecutionPolicy Bypass -File .\ai-research-skills\scripts\deploy.ps1
 
 ## 研究流程架構
 
-各階段以純文字 `.research/` 與 `.paper/` 交接脈絡，跨視窗或換模型皆不中斷，並在關鍵節點停下等待研究者確認：
+將 `.research/` 和 `.paper/` 保存在專案裡。每項主張是否有原文支持，仍由你判讀。
+
+試試[三個檔案的範例](docs/examples.zh-TW.md#hub-file-check)。Hub 開發分支可在新專案中選「證據 → 匯入研究檔案」。若安裝的版本沒有此選項，請改用範例中的指令。兩種方式都只核對檔案與連結。
 
 [![AI Research Skills — 8 階段研究路線圖與 Skills・MCP・工具全景圖](docs/img/pipeline-overview.zh-TW.png)](docs/pipeline.zh-TW.md)
 
@@ -82,7 +86,7 @@ powershell -ExecutionPolicy Bypass -File .\ai-research-skills\scripts\deploy.ps1
 | **評估題目與研究缺口** | `gap-to-topic` | 三關卡檢驗（缺口開否、實質貢獻、資源可行性）→ [選題評估書 (.docx)](docs/example-topic-dossier.zh-TW.docx) |
 | **實驗與方法設計對話** | `research-design-helper` | 寫程式前釐清 RQ → 機制 → 驗證基準 → 風險清單 → [研究設計書 (.md)](docs/example-design-brief.md) |
 | **資料、統計與圖表驗證** | `research-analysis-verifier` | 寫稿前執行 Stage 4–6 決定性閘門檢查資料洩漏、統計上下界、實驗紀錄與圖表數值一致性 |
-| **鎖定論文主張與圖表** | `paper-memory-builder` | 對齊手稿主張與圖表數值至 [`claims.yml`](docs/example-paper-memory-claims.yml) 與 [`figures.yml`](docs/example-paper-memory-figures.yml)（無證據標記 `status: gap`） |
+| **鎖定論文主張與圖表** | `paper-memory-builder` | 用 [`claims.yml`](docs/example-paper-memory-claims.yml) 與 [`figures.yml`](docs/example-paper-memory-figures.yml) 記錄依據。範例的 C1 只根據篇名，仍是草稿，C2–C5 則缺少證據。 |
 | **撰寫、去 AI 味與回覆審稿** | `academic-writing-skills` · `paper-review` | 擴展大綱、術語一致性、去 AI 腔修訂、審稿回覆信與多領域模擬審稿備忘錄 |
 | **跨視窗保存與接手脈絡** | `research-context-compressor` · `research-project-orienter` | 寫入 `.research/` 專案記憶清單，新視窗免重掃專案即可快速接手 |
 | **流程控管與跨模型分工** | `research-workflow-orchestrator` · `research-hub-multi-ai` · `codex-delegate` · `antigravity-delegate` | 唯讀步驟自動推進、關鍵閘門暫停確認，並將明確程式碼／機械編輯委派 Codex 或 Antigravity CLI |

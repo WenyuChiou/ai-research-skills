@@ -6,7 +6,9 @@
 
 # AI Research Skills
 
-**18 open `SKILL.md` modules that turn your AI assistant into an evidence-bound research partner for graduate students, postdocs, and research support staff.**
+**A catalog of 18 open `SKILL.md` modules for graduate students, postdocs, and research support staff.**
+
+The diagrams here map the research workflow. [Research Hub screenshots (development branch)](https://github.com/WenyuChiou/research-hub/blob/codex/research-workflow-review/README.md#workspace-preview) show the separate local workspace.
 
 [![Claude Code](docs/img/logos/claude-code.svg)](docs/install.md)
 [![OpenAI Codex](docs/img/logos/codex.svg)](docs/install.md)
@@ -27,7 +29,7 @@ Paste two public abstracts labeled A and B into your AI assistant. You can try t
 
 > Compare only these two abstracts. Give me up to 3 bullets covering what they support, where the findings conflict or remain uncertain, and which section to read next. Cite A or B for each finding. Flag anything that needs the full text.
 
-[See the full comparison example](docs/example-literature-review-deliverable.md)
+[See a screening template with six fictional papers](docs/example-literature-review-deliverable.md)
 
 <details>
 <summary>Try Research Hub with two offline examples</summary>
@@ -68,7 +70,9 @@ powershell -ExecutionPolicy Bypass -File .\ai-research-skills\scripts\deploy.ps1
 
 ## Research Workflow
 
-Every stage passes plain-text `.research/` and `.paper/` files across sessions or models while pausing at human approval gates:
+Keep `.research/` and `.paper/` with your project. Review each claim against the original passages yourself.
+
+Try the [three-file example](docs/examples.md#hub-file-check). The Hub development branch offers **Evidence → Import research files** in a fresh project. If your installed build lacks that option, run the example’s CLI checks. Both routes check files and links.
 
 [![AI Research Skills — 8-Stage Roadmap, 18 Core Skills, MCP & Connected Tools](docs/img/pipeline-overview.png)](docs/pipeline.md)
 
@@ -82,7 +86,7 @@ Every stage passes plain-text `.research/` and `.paper/` files across sessions o
 | **Vet thesis / paper gaps** | `gap-to-topic` | 3-gate go/no-go check (open gap, contribution, feasibility) → [Topic Dossier (.docx)](docs/example-topic-dossier.docx) |
 | **Design your study** | `research-design-helper` | Socratic walkthrough (RQ → mechanism → validation → risks) → [Design Brief (.md)](docs/example-design-brief.md) |
 | **Verify data, stats & figures** | `research-analysis-verifier` | Deterministic Stage 4–6 gatekeeper for split leakage, stats bounds, run provenance & figure numbers before writing |
-| **Lock claims & figures** | `paper-memory-builder` | Ground claims & numbers in [`claims.yml`](docs/example-paper-memory-claims.yml) & [`figures.yml`](docs/example-paper-memory-figures.yml) (`status: gap` if unverified) |
+| **Lock claims & figures** | `paper-memory-builder` | Record evidence in [`claims.yml`](docs/example-paper-memory-claims.yml) and [`figures.yml`](docs/example-paper-memory-figures.yml). In the example, C1 is a title-based draft and C2–C5 are evidence gaps. |
 | **Draft, polish & rebut** | `academic-writing-skills` · `paper-review` | Extended outlines, terminology/de-AI editing, reviewer rebuttals & domain peer-review memos |
 | **Persist & resume context** | `research-context-compressor` · `research-project-orienter` | Write `.research/` state manifests and orient new sessions without rescanning repos |
 | **Orchestrate & delegate** | `research-workflow-orchestrator` · `research-hub-multi-ai` · `codex-delegate` · `antigravity-delegate` | Checkpoint 8 stages at human gates and route bounded code/edits to Codex or Antigravity CLI |
