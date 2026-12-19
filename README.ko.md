@@ -8,7 +8,7 @@
 
 **대학원생, 박사후연구원 및 연구 지원 인력을 위한 오픈 `SKILL.md` 모듈 18개를 모은 카탈로그입니다.**
 
-이 페이지의 그림은 연구 절차를 보여 줍니다. 별도로 설치하는 로컬 작업 공간은 [Research Hub 실제 화면(개발 브랜치, 영문)](https://github.com/WenyuChiou/research-hub/blob/codex/research-workflow-review/README.md#workspace-preview)에서 확인하세요.
+이 페이지의 그림은 연구 절차를 보여 줍니다. 별도로 설치하는 로컬 작업 공간은 [Research Hub 실제 화면(미리보기 버전, 영문)](https://github.com/WenyuChiou/research-hub/blob/72579de1b148caf0d773bdec61f0f00b6cb0d43d/README.md#workspace-preview)에서 확인하세요.
 
 [![Claude Code](docs/img/logos/claude-code.svg)](docs/install.md)
 [![OpenAI Codex](docs/img/logos/codex.svg)](docs/install.md)
@@ -72,7 +72,7 @@ powershell -ExecutionPolicy Bypass -File .\ai-research-skills\scripts\deploy.ps1
 
 `.research/`와 `.paper/`는 프로젝트에 보관하세요. 원문이 각 주장을 뒷받침하는지는 직접 판단해야 합니다.
 
-[파일 3개를 사용한 예시(영문)](docs/examples.md#hub-file-check)로 연습해 보세요. Hub 개발 브랜치에서는 새 프로젝트에서 **Evidence → Import research files**를 선택하세요. 설치한 버전에 이 항목이 없으면 예시의 명령어를 사용하세요. 두 방법 모두 파일과 링크만 확인합니다.
+[파일 3개를 사용한 예시(영문)](docs/examples.md#hub-file-check)로 연습해 보세요. Hub 미리보기 버전에서는 새 프로젝트에서 **Evidence → Import research files**를 선택하세요. 설치한 버전에 이 항목이 없으면 예시의 명령어를 사용하세요. 두 방법 모두 파일과 링크만 확인합니다.
 
 [![AI Research Skills — 8단계 연구 로드맵 및 Skills·MCP·도구 전체 맵](docs/img/pipeline-overview.ko.png)](docs/pipeline.md)
 

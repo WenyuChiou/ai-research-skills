@@ -8,7 +8,7 @@
 
 **大学院生・ポスドク・研究支援スタッフ向けに、18 のオープンな `SKILL.md` モジュールをまとめたカタログです。**
 
-このページの図は研究の流れを示しています。別途インストールするローカル作業環境の画面は [Research Hub のスクリーンショット（開発ブランチ、英語）](https://github.com/WenyuChiou/research-hub/blob/codex/research-workflow-review/README.md#workspace-preview)で確認できます。
+このページの図は研究の流れを示しています。別途インストールするローカル作業環境の画面は [Research Hub のスクリーンショット（プレビュー版、英語）](https://github.com/WenyuChiou/research-hub/blob/72579de1b148caf0d773bdec61f0f00b6cb0d43d/README.md#workspace-preview)で確認できます。
 
 [![Claude Code](docs/img/logos/claude-code.svg)](docs/install.md)
 [![OpenAI Codex](docs/img/logos/codex.svg)](docs/install.md)
@@ -72,7 +72,7 @@ powershell -ExecutionPolicy Bypass -File .\ai-research-skills\scripts\deploy.ps1
 
 `.research/` と `.paper/` はプロジェクト内に保存します。各主張を原文が裏付けているかは、ご自身で判断してください。
 
-[3 ファイルの例（英語）](docs/examples.md#hub-file-check)で試せます。Hub の開発ブランチでは、新規プロジェクトで **Evidence → Import research files** を選びます。インストール済みの版に項目がなければ、例にあるコマンドを使ってください。どちらもファイルとリンクのみを確認します。
+[3 ファイルの例（英語）](docs/examples.md#hub-file-check)で試せます。Hub のプレビュー版では、新規プロジェクトで **Evidence → Import research files** を選びます。インストール済みの版に項目がなければ、例にあるコマンドを使ってください。どちらもファイルとリンクのみを確認します。
 
 [![AI Research Skills — 8 ステージ研究ロードマップ＆Skills・MCP・ツール全体図](docs/img/pipeline-overview.ja.png)](docs/pipeline.md)
 

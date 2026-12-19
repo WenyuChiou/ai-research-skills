@@ -8,7 +8,7 @@
 
 **A catalog of 18 open `SKILL.md` modules for graduate students, postdocs, and research support staff.**
 
-The diagrams here map the research workflow. [Research Hub screenshots (development branch)](https://github.com/WenyuChiou/research-hub/blob/codex/research-workflow-review/README.md#workspace-preview) show the separate local workspace.
+The diagrams here map the research workflow. [Research Hub screenshots (preview build)](https://github.com/WenyuChiou/research-hub/blob/72579de1b148caf0d773bdec61f0f00b6cb0d43d/README.md#workspace-preview) show the separate local workspace.
 
 [![Claude Code](docs/img/logos/claude-code.svg)](docs/install.md)
 [![OpenAI Codex](docs/img/logos/codex.svg)](docs/install.md)
@@ -72,7 +72,7 @@ powershell -ExecutionPolicy Bypass -File .\ai-research-skills\scripts\deploy.ps1
 
 Keep `.research/` and `.paper/` with your project. Review each claim against the original passages yourself.
 
-Try the [three-file example](docs/examples.md#hub-file-check). The Hub development branch offers **Evidence → Import research files** in a fresh project. If your installed build lacks that option, run the example’s CLI checks. Both routes check files and links.
+Try the [three-file example](docs/examples.md#hub-file-check). The Hub preview build offers **Evidence → Import research files** in a fresh project. If your installed build lacks that option, run the example’s CLI checks. Both routes check files and links.
 
 [![AI Research Skills — 8-Stage Roadmap, 18 Core Skills, MCP & Connected Tools](docs/img/pipeline-overview.png)](docs/pipeline.md)
 

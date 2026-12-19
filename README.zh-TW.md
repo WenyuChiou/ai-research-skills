@@ -8,7 +8,7 @@
 
 **這份目錄收錄 18 個開放的 `SKILL.md` 模組，供研究生、博士後與研究支援人員使用。**
 
-本頁的圖解說明研究流程。另行安裝的本機工作臺可參考 [Research Hub 實際畫面（開發分支）](https://github.com/WenyuChiou/research-hub/blob/codex/research-workflow-review/README.zh-TW.md#workspace-preview)。
+本頁的圖解說明研究流程。另行安裝的本機工作臺可參考 [Research Hub 實際畫面（預覽版）](https://github.com/WenyuChiou/research-hub/blob/72579de1b148caf0d773bdec61f0f00b6cb0d43d/README.zh-TW.md#workspace-preview)。
 
 [![Claude Code](docs/img/logos/claude-code.svg)](docs/install.zh-TW.md)
 [![OpenAI Codex](docs/img/logos/codex.svg)](docs/install.zh-TW.md)
@@ -72,7 +72,7 @@ powershell -ExecutionPolicy Bypass -File .\ai-research-skills\scripts\deploy.ps1
 
 將 `.research/` 和 `.paper/` 保存在專案裡。每項主張是否有原文支持，仍由你判讀。
 
-試試[三個檔案的範例](docs/examples.zh-TW.md#hub-file-check)。Hub 開發分支可在新專案中選「證據 → 匯入研究檔案」。若安裝的版本沒有此選項，請改用範例中的指令。兩種方式都只核對檔案與連結。
+試試[三個檔案的範例](docs/examples.zh-TW.md#hub-file-check)。Hub 預覽版可在新專案中選「證據 → 匯入研究檔案」。若安裝的版本沒有此選項，請改用範例中的指令。兩種方式都只核對檔案與連結。
 
 [![AI Research Skills — 8 階段研究路線圖與 Skills・MCP・工具全景圖](docs/img/pipeline-overview.zh-TW.png)](docs/pipeline.zh-TW.md)
 

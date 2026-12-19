@@ -46,7 +46,7 @@ def test_catalog_distinguishes_hub_preview_and_reproducible_file_check(path):
     suffix = ".zh-TW" if tw else ""
     preview = re.escape(f"/README{suffix}.md#workspace-preview")
     assert re.search(
-        rf"\]\(https://github\.com/WenyuChiou/research-hub/blob/[^)\s]+{preview}\)",
+        rf"\]\(https://github\.com/WenyuChiou/research-hub/blob/[0-9a-f]{{40}}{preview}\)",
         text.split("<details>", 1)[0],
     )
 

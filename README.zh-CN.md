@@ -8,7 +8,7 @@
 
 **本目录收录 18 个开放的 `SKILL.md` 模块，供研究生、博士后和科研支持人员使用。**
 
-本页的图解说明研究流程。另行安装的本地工作台可参考 [Research Hub 实际界面（开发分支，英文）](https://github.com/WenyuChiou/research-hub/blob/codex/research-workflow-review/README.md#workspace-preview)。
+本页的图解说明研究流程。另行安装的本地工作台可参考 [Research Hub 实际界面（预览版，英文）](https://github.com/WenyuChiou/research-hub/blob/72579de1b148caf0d773bdec61f0f00b6cb0d43d/README.md#workspace-preview)。
 
 [![Claude Code](docs/img/logos/claude-code.svg)](docs/install.md)
 [![OpenAI Codex](docs/img/logos/codex.svg)](docs/install.md)
@@ -72,7 +72,7 @@ powershell -ExecutionPolicy Bypass -File .\ai-research-skills\scripts\deploy.ps1
 
 把 `.research/` 和 `.paper/` 保存在项目中。每项主张是否有原文支持，仍需你判断。
 
-试试[三个文件的示例（英文）](docs/examples.md#hub-file-check)。Hub 开发分支可在新项目中选择“证据 → 导入研究文件”。若安装的版本没有此选项，请改用示例中的命令。两种方式都只核对文件和链接。
+试试[三个文件的示例（英文）](docs/examples.md#hub-file-check)。Hub 预览版可在新项目中选择“证据 → 导入研究文件”。若安装的版本没有此选项，请改用示例中的命令。两种方式都只核对文件和链接。
 
 [![AI Research Skills — 8 阶段科研路线图与 Skills・MCP・工具全景图](docs/img/pipeline-overview.zh-CN.png)](docs/pipeline.md)
 
