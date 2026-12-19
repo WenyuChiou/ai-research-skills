@@ -134,3 +134,10 @@ def test_native_discovery_needs_cli_only_for_selected_hub_commands(zh):
             _check_native_hub_route(reflowed.replace(term, "REMOVED"), zh)
     with pytest.raises(AssertionError):
         _check_native_hub_route(text + "\n- " + old, zh)
+
+
+@pytest.mark.parametrize("path", ("docs/install.md", "docs/install.zh-TW.md"))
+def test_install_guides_keep_the_only_live_run_in_a_separate_opt_in_block(path):
+    text = (ROOT / path).read_text(encoding="utf-8")
+    assert text.count(AUTO) == 1
+    _check_entrypoint(text, path)

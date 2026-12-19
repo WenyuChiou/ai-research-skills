@@ -67,7 +67,7 @@ before interpreting an installed plugin as an executable capability.
 | If you use... | Use this path | Verify with... |
 |---|---|---|
 | Claude Code | `claude plugin marketplace add` + `claude plugin install` | `claude plugin list` |
-| Claude Code plus literature-pipeline automation | Marketplace install plus `pip install research-hub-pipeline` and `research-hub setup` | `claude plugin list` and a `research-hub auto ... --no-nlm` smoke test |
+| Claude Code plus literature-pipeline automation | Marketplace install plus `pip install research-hub-pipeline` and `research-hub setup` | `claude plugin list` and `research-hub doctor` |
 | Codex CLI / Cursor / Windsurf | Clone the canonical skill repo and load `SKILL.md` into the host's skills/rules directory, or inline it into the prompt | The host's own skill/rules discovery, or an explicit prompt smoke test |
 | Gemini CLI / generic API client | Inline `SKILL.md` as prompt or system context | A prompt smoke test |
 | Hermes | `hermes skills install <raw-SKILL.md-url>` | `hermes skills list`; only `literature-triage-matrix` is verified here on Hermes 0.13.0 |
@@ -143,7 +143,6 @@ two-tool subset.
 pip install research-hub-pipeline
 research-hub setup --persona researcher   # or: analyst | humanities | internal
 research-hub doctor
-research-hub auto "agent-based modeling" --max-papers 3 --no-nlm
 ```
 
 `setup` is one interactive command that runs `init` + `install`, prompts for
@@ -220,17 +219,16 @@ pip install "research-hub-pipeline[playwright]"
 research-hub notebooklm login --auto-detect
 ```
 
-First **live** smoke test without NotebookLM (only after the
-[live-run preflight](live-run-preflight.md) and authorization for its data/cost):
+**Separate live smoke (not installation)**
+
+You can stop after `research-hub doctor`. To try a live search, complete the
+[live-run preflight](live-run-preflight.md) and confirm authorization for
+data, cost and writes. `--no-nlm` disables NotebookLM only. It does not disable other network calls,
+models or writes.
 
 ```bash
 research-hub auto "agent-based modeling" --max-papers 3 --no-nlm
 ```
-
-Before asking an AI host to run the Hub literature pipeline, use this Hub runtime
-preflight: `research-hub describe --json`, `research-hub doctor`, then the
-small `auto ... --no-nlm` smoke test above. Installing this catalog or
-copying a `SKILL.md` file does not install the Python CLI.
 
 ### Already ran the bare `install` command?
 

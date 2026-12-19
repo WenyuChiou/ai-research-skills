@@ -33,7 +33,7 @@ Research Hub；請記錄存取情況與實際閱讀證據。若選擇 Hub pipeli
 | 使用情境 | 建議路徑 | 驗證方式 |
 |---|---|---|
 | Claude Code | `claude plugin marketplace add` + `claude plugin install` | `claude plugin list` |
-| Claude Code 加 literature pipeline 自動化 | Marketplace install 加 `pip install research-hub-pipeline` 與 `research-hub setup` | `claude plugin list` 加 `research-hub auto ... --no-nlm` smoke test |
+| Claude Code 加 literature pipeline 自動化 | Marketplace install 加 `pip install research-hub-pipeline` 與 `research-hub setup` | `claude plugin list` 加 `research-hub doctor` |
 | Codex CLI / Cursor / Windsurf | Clone canonical skill repo，將 `SKILL.md` 放入 host 的 skills / rules 目錄，或 inline 到 prompt | Host 自己的 discovery 檢查，或明確 prompt smoke test |
 | Gemini CLI / 通用 API client | 把 `SKILL.md` inline 成 prompt 或 system context | Prompt smoke test |
 | Hermes | `hermes skills install <raw-SKILL.md-url>` | `hermes skills list`；本 repo 目前只有 `literature-triage-matrix` 在 Hermes 0.13.0 驗證 |
@@ -107,7 +107,6 @@ powershell -ExecutionPolicy Bypass -File .\scripts\deploy.ps1 -Platform codex -S
 pip install research-hub-pipeline
 research-hub setup --persona researcher
 research-hub doctor
-research-hub auto "agent-based modeling" --max-papers 3 --no-nlm
 ```
 
 `setup` 是一個互動式指令，會問你要連哪些 service（Zotero default
@@ -182,16 +181,15 @@ pip install "research-hub-pipeline[playwright]"
 research-hub notebooklm login --auto-detect
 ```
 
-不靠 NotebookLM 先做煙霧測試：
+**獨立的 live smoke（非安裝步驟）**
+
+`research-hub doctor` 完成後即可停止。若要試跑一次真實檢索，
+請先閱讀[執行前確認](live-run-preflight.zh-TW.md)，確認資料、費用與寫入授權。
+`--no-nlm` 只停用 NotebookLM，不會停用其他網路呼叫、模型或寫入。
 
 ```bash
 research-hub auto "agent-based modeling" --max-papers 3 --no-nlm
 ```
-
-在要求 AI host 執行 Hub 文獻 pipeline 前，先做 Hub runtime preflight：
-`research-hub describe --json`、`research-hub doctor`，再跑上面的
-小型 `auto ... --no-nlm` smoke test。安裝這個 catalog 或複製
-`SKILL.md`，不等於已安裝 Python CLI。
 
 ### 之前只跑了 `install` 沒跑 `setup`？
 
