@@ -8,7 +8,7 @@
 
 **這份目錄收錄 18 個開放的 `SKILL.md` 模組，供研究生、博士後與研究支援人員使用。**
 
-本頁的圖解說明研究流程。另行安裝的本機工作臺可參考 [Research Hub 實際畫面（預覽版）](https://github.com/WenyuChiou/research-hub/blob/72579de1b148caf0d773bdec61f0f00b6cb0d43d/README.zh-TW.md#workspace-preview)。
+本頁的圖解說明研究流程。另行安裝的本機工作臺可參考 [Research Hub 實際畫面（預覽版）](https://github.com/WenyuChiou/research-hub/blob/8e7818ff54fac040dc73cb696657e3599b3ee580/README.zh-TW.md#workspace-preview)。
 
 [![Claude Code](docs/img/logos/claude-code.svg)](docs/install.zh-TW.md)
 [![OpenAI Codex](docs/img/logos/codex.svg)](docs/install.zh-TW.md)

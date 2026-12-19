@@ -8,7 +8,7 @@
 
 **A catalog of 18 open `SKILL.md` modules for graduate students, postdocs, and research support staff.**
 
-The diagrams here map the research workflow. [Research Hub screenshots (preview build)](https://github.com/WenyuChiou/research-hub/blob/72579de1b148caf0d773bdec61f0f00b6cb0d43d/README.md#workspace-preview) show the separate local workspace.
+The diagrams here map the research workflow. [Research Hub screenshots (preview build)](https://github.com/WenyuChiou/research-hub/blob/8e7818ff54fac040dc73cb696657e3599b3ee580/README.md#workspace-preview) show the separate local workspace.
 
 [![Claude Code](docs/img/logos/claude-code.svg)](docs/install.md)
 [![OpenAI Codex](docs/img/logos/codex.svg)](docs/install.md)
