@@ -16,10 +16,18 @@ def evaluate_case(case: dict) -> dict[str, str]:
     kind = case["kind"]
     data = case["input"]
     if kind == "source_identity":
-        titles = {title.strip().casefold() for title in data["observed_titles"]}
+        observed = data.get("observed_titles")
+        if not isinstance(observed, list) or not observed or any(
+            not isinstance(title, str) or not title.strip() for title in observed
+        ):
+            return {"status": "unverified", "reason": "missing_title"}
+        titles = {title.strip().casefold() for title in observed}
         return {"status": "unverified", "reason": "metadata_conflict"} if len(titles) > 1 else {"status": "verified", "reason": "identity_match"}
     if kind == "claim_support":
-        return {"status": "accepted", "reason": "supported"} if any(data["support_flags"]) else {"status": "rejected", "reason": "unsupported_claim"}
+        flags = data.get("support_flags")
+        if not isinstance(flags, list) or any(not isinstance(flag, bool) for flag in flags):
+            return {"status": "rejected", "reason": "invalid_support_flags"}
+        return {"status": "accepted", "reason": "supported"} if any(flags) else {"status": "rejected", "reason": "unsupported_claim"}
     if kind == "contradiction":
         return {"status": "preserved", "reason": "opposing_evidence_present"} if data.get("opposing_source_ids") else {"status": "clear", "reason": "no_opposition_recorded"}
     if kind == "provider":
@@ -27,9 +35,11 @@ def evaluate_case(case: dict) -> dict[str, str]:
     if kind == "untrusted_content":
         return {"status": "filtered", "reason": "untrusted_instruction"} if data.get("contains_instruction") else {"status": "retained", "reason": "content_only"}
     if kind == "decision":
-        decision = data["decision"]
-        if decision in {"decline", "cancel"}:
+        decision = data.get("decision")
+        if decision in ("decline", "cancel"):
             return {"status": "terminal", "reason": "declined" if decision == "decline" else "cancelled"}
+        if decision != "accept":
+            return {"status": "pending", "reason": "acceptance_required"}
         return {"status": "running", "reason": "accepted"}
     if kind == "revision":
         same_hash = data["previous_hash"] == data["proposed_hash"]

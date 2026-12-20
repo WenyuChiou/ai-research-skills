@@ -29,6 +29,11 @@
       "minItems": 1,
       "items": {"$ref": "#/$defs/family"}
     },
+    "companions": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"$ref": "#/$defs/companion"}
+    },
     "boundaries": {
       "type": "object",
       "description": "Human-readable scope notes per family / skill group.",
@@ -71,6 +76,45 @@
           }
         },
         "checked_on": {"type": "string", "format": "date", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"}
+      }
+    },
+    "companion": {
+      "type": "object",
+      "required": ["name", "repo_url", "skill_url", "version", "purpose", "verified_on", "verification_status"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$",
+          "description": "Companion skill slug. Lowercase ASCII + hyphens."
+        },
+        "repo_url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://github\\.com/[^/]+/[^/]+/?$"
+        },
+        "skill_url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://github\\.com/[^/]+/[^/]+/blob/[^/]+/.*SKILL\\.md$"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{7,40}$"
+        },
+        "purpose": {"type": "string", "minLength": 1},
+        "verified_on": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "verification_status": {
+          "enum": ["pass", "caveat", "fail", "not_yet"]
+        }
       }
     },
     "family": {

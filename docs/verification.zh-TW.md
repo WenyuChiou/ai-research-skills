@@ -4,12 +4,15 @@
 > catalog、marketplace、install 或 routing surface。下方 Gemini 指令只保留為歷史
 > 證據。目前 machine-readable 狀態是 catalog v4 與選配 `agent-collab-harness`。
 
-**目前 catalog 同步：** 2026-12-18，對應 catalog 1.9.14 文件。
+**目前 catalog 同步：** 2026-12-19，對應 catalog 1.9.15 文件。
 機器可讀狀態以 [`catalog/skills.yml`](../catalog/skills.yml) 為準：
-5 個 plugin、18 個 active skills；`research-workspace` 有 13 個 skills，
+5 個 plugin、18 個 active skills 另登記 2 個選配伴隨技能（`technical-visual-explainer`
+`v1.1.2`、`research-talk-coach` `v1.0.0`）；`research-workspace` 有 13 個 skills，
 包含 `research-workflow-orchestrator` 與 `research-analysis-verifier`；16 個 skill 是 T1，
-`research-workflow-orchestrator` 與 `antigravity-delegate` 是 T2。這次 2026-12-18 文件同步納入
-`academic-writing-skills`（`2.3.0`，`4ef6aea5`）、`research-hub` / `research-workspace`（`v1.13.0` / `0.5.65`，`cdc9b017`）、`zotero-skills`（`v0.4.0`，`f86213a6`）、`codex-delegate`（`0.1.7`，`70fe6b18`）、`antigravity-delegate`（`0.1.7`，`3c4753b6`）與伴隨技能 `technical-visual-explainer`（`v1.1.1`，`810616ae`）、`research-talk-coach`（`v1.0.0`，`aae018f7`）之上游文件與發佈對齊紀錄，未重跑無關的 live external-service tests。
+`research-workflow-orchestrator` 與 `antigravity-delegate` 是 T2。這次 2026-12-19 同步納入
+`research-hub` / `research-workspace`（`v1.14.0` / `0.5.66`，`8ca7099c`，PR #365）、
+`technical-visual-explainer`（`v1.1.2`，`854b3f8`，PR #6）、`agent-collab-skills` PR #13（`bce24870`）、
+Stage 5–6 對照表、7 大場景工具分工總表與 `yaml.safe_load` frontmatter 漂移檢查。
 
 下方保留 point-in-time 歷史稽核證據，包含 2026-05-09 archived
 `gemini-delegate` checks。
@@ -22,7 +25,14 @@
 
 [`catalog/skills.yml`](../catalog/skills.yml) 的 `verified_on` 欄位是機器可讀的真實來源。
 
-## 2026-12-18 — v1.9.14 Catalog 同步與生態系文件／伴隨技能發佈對齊（T1）
+## 2026-12-19 — v1.9.15 生態系發佈同步、伴隨技能登記、工具分工總表與 Frontmatter 守衛（T1）
+
+- **`research-hub` / `research-workspace`（`v1.14.0` / `0.5.66`，merge commit `8ca7099c`，PR #365，PyPI `research-hub-pipeline==1.14.0`）：** 同步 plugin manifest observation、`.claude-plugin/marketplace.json`、`catalog/skills.yml` 與 5 語系 README 預覽連結至 40 位 merge commit SHA（`8ca7099cd84c934c7e5512d0fde9a4fe80308ddf`）。納入 ClaimReview 工作台、預覽式 3 檔匯入、熱快取 `Workspace.snapshot()`、極速 `--inputs-only`、精簡 MCP `view="summary"` 與 **BREAKING** `sync-citations` 顯式 `--apply` / `apply=True` + `--approve-candidates` 寫入閘門（預設 dry-run）。
+- **伴隨技能與 Schema 登記：** 於 `schema/skills.schema.json` 新增可選 `companions:`（`$defs.companion`，`scripts/catalog_v3_view.py` 自動相容忽略），於 `catalog/skills.yml` 登記 `technical-visual-explainer`（`v1.1.2`，`854b3f8`，修正 PR #6 YAML `description: >-` 並加測）與 `research-talk-coach`（`v1.0.0`，`aae018f7`），並紀錄 `agent-collab-skills` PR #13（`bce24870`）。
+- **工具分工與 Stage 5–6 對齊：** 更新 `docs/pipeline{,.zh-TW}.md` 之 Stage 5–6 技能對應，並在 `docs/skill-directory{,.zh-TW}.md` 嵌入 7 大場景工具分工總表（5 語系 README 皆補上入口連結），明確區分畫圖 4 分流、多 Agent 5 分流、`--apply`／`--human-approvals` 邊界與外部選配工具。
+- **漂移守衛：** 於 `scripts/check_skill_drift.py` 新增 `check_installed_frontmatter`（以 `yaml.safe_load` 檢查 `~/.agents/skills` 與 `~/.codex/skills` 下核心與伴隨技能之 `SKILL.md`）並補齊 `tests/test_skill_health.py` 單元測試。
+
+## 2026-12-18 — v1.9.14 Catalog 同步與生態系文件／伴隨技能發佈對齊（T1)
 
 - **全 5 個市集外掛上游文件與發佈同步（manifest blob 不變）：**
   - `academic-writing-skills`（`2.3.0`，`main` commit `4ef6aea5`，PR #70/#71）：精簡封面 README、於 `docs/USER_GUIDE{,.zh-TW,.zh-CN}.md` 補齊三語章節指南連結表並統一 `Meta Muse Code` 標記（`78 passed`、`64/64` 語系檢查）。

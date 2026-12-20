@@ -6,7 +6,9 @@
 
 # AI Research Skills
 
-**18 个开放 `SKILL.md` 模块，把你的 AI 助手变成懂学术规范的科研搭档——专为研究生、博士后与科研支持人员打造。**
+**本目录收录 18 个开放的 `SKILL.md` 模块，供研究生、博士后和科研支持人员使用。**
+
+本页的图解说明研究流程。另行安装的本地工作台可参考 [Research Hub 实际界面（预览版，英文）](https://github.com/WenyuChiou/research-hub/blob/8ca7099cd84c934c7e5512d0fde9a4fe80308ddf/README.md#workspace-preview)。
 
 [![Claude Code](docs/img/logos/claude-code.svg)](docs/install.md)
 [![OpenAI Codex](docs/img/logos/codex.svg)](docs/install.md)
@@ -23,7 +25,29 @@
 
 ## 快速开始
 
-一条命令自动检测本机 AI 平台（**Claude Code**、**Codex**、**Gemini**、**Antigravity**、**Cursor**）并部署全部 18 个技能；可加 `--check` / `-Check` 检查漂移或 `--with-companions` / `-WithCompanions` 一并部署汇报 PPT 与图解配套技能：
+把两篇公开摘要粘贴到 AI 助手中，标为 A、B。首次试用无需安装任何工具。
+
+> 仅根据这两篇摘要，用最多 3 点说明证据支持什么、哪里有分歧或仍不确定，以及下一步最该读哪个章节。每项发现都标明来源 A 或 B，需要查全文的地方请注明。
+
+[查看用六篇虚构论文演示的文献初筛模板（英文）](docs/example-literature-review-deliverable.md)
+
+<details>
+<summary>用两个离线示例试用 Research Hub</summary>
+
+先[激活 Python 3.10 或更高版本的虚拟环境](docs/setup-guide.md#hub-venv)，再运行 `python -m pip install -U research-hub-pipeline`。确认 `research-hub open --help` 列出 `--demo` 和 `--root`。请用新文件夹存放示例。
+
+```bash
+research-hub open --demo --root ./research-hub-demo
+```
+
+在浏览器中选择标题以 **reading and review outline** 结尾的项目。在「证据」页找出那项关联了两条来源、仍待验证的主张。试用时无需连接外部服务。在终端按 `Ctrl+C` 即可停止。
+
+</details>
+
+<details>
+<summary>可选功能和安装方式</summary>
+
+选择一种安装方式即可。以下命令会在**所有检测到的平台**安装 18 个技能。如果检测不到平台，或只想安装到 Codex，请把 `auto` 改为 `codex`（`--platform codex` 或 `-Platform codex`）。
 
 ```bash
 # macOS / Linux / Git Bash
@@ -37,15 +61,18 @@ git clone --depth 1 https://github.com/WenyuChiou/ai-research-skills.git
 powershell -ExecutionPolicy Bypass -File .\ai-research-skills\scripts\deploy.ps1 -Platform auto
 ```
 
-| 选项 | 命令 / 提示词 | 参考文档 |
+| 选项 | 命令 | 参考文档 |
 |---|---|---|
-| **Claude Code 插件市场** | `claude plugin marketplace add WenyuChiou/ai-research-skills` · `claude plugin install research-workspace@ai-research-skills` | [安装指南](docs/install.md) |
-| **本地工作台与联动** *(可选)* | `pip install -U research-hub-pipeline` · `research-hub setup`（联动 **Zotero** · **Obsidian** · **NotebookLM**） | [配置指南](docs/setup-guide.md) |
-| **第一句提示词** | *“按方法、数据、主张与局限对比这 5 篇论文，保留矛盾结论并指出研究缺口。”* | [矩阵示例](docs/example-literature-review-deliverable.md) |
+| **Claude Code 插件市场** (13/18) | `claude plugin marketplace add WenyuChiou/ai-research-skills` · `claude plugin install research-workspace@ai-research-skills` | [安装指南](docs/install.md) |
+| **可选集成** | [激活 Python 3.10+ 虚拟环境](docs/setup-guide.md#hub-venv) → `python -m pip install -U research-hub-pipeline` → `research-hub setup`（连接 **Zotero** · **Obsidian** · **NotebookLM**） | [配置指南](docs/setup-guide.md) |
+
+</details>
 
 ## 科研工作流架构
 
-各阶段通过纯文本 `.research/` 与 `.paper/` 接力上下文，跨对话或切换模型都不丢状态，并在关键节点暂停等待研究者拍板：
+把 `.research/` 和 `.paper/` 保存在项目中。每项主张是否有原文支持，仍需你判断。
+
+试试[三个文件的示例（英文）](docs/examples.md#hub-file-check)。Hub 预览版可在新项目中选择“证据 → 导入研究文件”。若安装的版本没有此选项，请改用示例中的命令。两种方式都只核对文件和链接。
 
 [![AI Research Skills — 8 阶段科研路线图与 Skills・MCP・工具全景图](docs/img/pipeline-overview.zh-CN.png)](docs/pipeline.md)
 
@@ -59,7 +86,7 @@ powershell -ExecutionPolicy Bypass -File .\ai-research-skills\scripts\deploy.ps1
 | **验证选题与缺口** | `gap-to-topic` | 三关检验（缺口真开放？有贡献？能落地？）→ [选题评估书 (.docx)](docs/example-topic-dossier.docx) |
 | **研究设计与实验对话** | `research-design-helper` | 编码前厘清 RQ → 机制 → 验证基线 → 风险清单 → [研究设计书 (.md)](docs/example-design-brief.md) |
 | **数据、统计与图表核验** | `research-analysis-verifier` | 写稿前运行 Stage 4–6 确定性闸门检查数据泄漏、统计上下界、实验记录与图表数值一致性 |
-| **锁定主张与图表账本** | `paper-memory-builder` | 将正文主张与图表数值锚定至 [`claims.yml`](docs/example-paper-memory-claims.yml) 与 [`figures.yml`](docs/example-paper-memory-figures.yml)（无依据标 `status: gap`） |
+| **锁定主张与图表账本** | `paper-memory-builder` | 用 [`claims.yml`](docs/example-paper-memory-claims.yml) 和 [`figures.yml`](docs/example-paper-memory-figures.yml) 记录依据。示例的 C1 只根据标题，仍是草稿，C2–C5 则缺少证据。 |
 | **起草、去 AI 味与返修** | `academic-writing-skills` · `paper-review` | 扩写提纲、术语审查、去 AI 腔、审稿回复信与多领域模拟同行评审备忘录 |
 | **跨会话保存与接手脉络** | `research-context-compressor` · `research-project-orienter` | 写入 `.research/` 项目清单，新对话免重扫仓库即可快速接手 |
 | **流程编排与跨模型分工** | `research-workflow-orchestrator` · `research-hub-multi-ai` · `codex-delegate` · `antigravity-delegate` | 只读步骤自动推进、关键闸门暂停审批，并将受控代码或编辑任务委派 Codex / Antigravity CLI |
@@ -70,6 +97,6 @@ powershell -ExecutionPolicy Bypass -File .\ai-research-skills\scripts\deploy.ps1
 | 主题 | 说明与链接 |
 |---|---|
 | **流程与示例产出** | 8 阶段交接规范、实测交付物与核对清单 — [Pipeline](docs/pipeline.md) · [Examples](docs/examples.md) · [Checklist](docs/researcher-workflow-checklist.md) |
-| **技能目录与安装** | 全技能索引、部署参数与 Zotero／Obsidian／NotebookLM 配置 — [Skill Directory](docs/skill-directory.md) · [Install Guide](docs/install.md) · [Setup Guide](docs/setup-guide.md) |
+| **技能目录与安装** | 全技能索引、工具分工表、部署参数与 Zotero／Obsidian／NotebookLM 配置 — [Skill Directory](docs/skill-directory.md) · [Which Tool?](docs/skill-directory.md#which-tool-for-which-task) · [Install Guide](docs/install.md) · [Setup Guide](docs/setup-guide.md) |
 | **架构与安全把关** | Zotero 写入、锁定主张与投稿封版均需人工确认 — [Builders Guide](docs/for-agent-harness-builders.md) · [Runtime Contract](docs/runtime-contract.md) · [Changelog](CHANGELOG.md) · [MIT License](LICENSE) |
 | **验证范围与边界** | 本目录收录 18 个 skills（分属 5 个模块）；静态结构检查不代表 live host 运行行为，每月只读健康/漂移检查不会自动续期人工验证日期，未解决的发现仍需人工审查 — [Verification Report](docs/verification.md) |

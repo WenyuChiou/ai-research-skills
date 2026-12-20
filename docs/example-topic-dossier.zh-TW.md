@@ -71,7 +71,7 @@
 **最接近的先期研究。**
 
 - **候選主題 1：** 此領域已被廣泛研究。關鍵項目包括：一個水文學專屬的 LLM 基準資料集 (Kizilkaya et al. 2025, *HydroLLM* — 原創研究)；一篇關於 LLM 在水文學中應用的文獻計量分析 (Sajja et al. 2025 — 綜述)；一篇關於 AI 在水資源規範中應用的系統性綜述 (Wang et al. 2026 — 綜述)；為環境問題微調的 LLM (Zhang et al. 2025 — 原創研究)；以及對話式水質 LLM 代理人 (Ravindran et al. 2025 — 原創研究)。基準與文獻計量研究顯示此廣泛領域已有研究，不能據此證明所有較窄問題都已被研究。
-- **候選主題 2：** 選入的 13 篇文獻中，未辨識出在社會水文學中建立校準過 LLM 代理人的相符實作。領域內最接近的研究是 Batista et al. 2025 (相近類比 — 一個為水資源治理模型進行*情感*分析的 LLM，而非基於代理人的決策模型)。 Schück (2026) 是主要的警示論文。Braga et al. 2025 和 Khaki et al. 2025 是領域外的 LLM 人類行為類比研究。此文獻庫中的直接證據薄弱；更廣泛的文獻涵蓋度與目前的開放性仍未解決。
+- **候選主題 2：** 選入的 13 篇文獻中，未辨識出在社會水文學中建立校準過 LLM 代理人的相符實作。領域內最接近的研究是 Batista et al. 2025 (相近類比 — 一個為水資源治理模型進行*情感*分析的 LLM，而非基於代理人的決策模型)。 Schück (2026) 是主要的警示論文。Braga et al. 2025 和 Mouri Zadeh Khaki et al. 2025 是領域外的 LLM 人類行為類比研究。此文獻庫中的直接證據薄弱；更廣泛的文獻涵蓋度與目前的開放性仍未解決。
 
 ## 5. 逐關卡評估
 
@@ -146,17 +146,9 @@
 
 | 檔案 | 內容 | 提供資訊 |
 |---|---|---|
-| `topic_dossier.md` / `.docx` | 本文件 — 主題決策備忘錄 | 歷史篩選標籤、有限範圍的證據與未決檢核 |
-| `topic_dossier.bib` | 參考文獻清單，BibTeX 格式 | 每篇被引用且有可解析 DOI 的論文 — 支持獨立檢視所引證據 |
-| `literature_matrix.md` | 論文逐篇比較表 | 每篇檢索論文的比較 — 方法、主張、證據類型、限制 |
-| `topic_dossier.gaps.yml` | 機器可讀匯出 | 供下游工具或後續處理使用的結構化資料；閱讀時不需要 |
+| `example-topic-dossier.md` / `example-topic-dossier.docx` | 英文備忘錄 | 歷史篩選結果與待查事項 |
+| `example-topic-dossier.zh-TW.md` / `example-topic-dossier.zh-TW.docx` | 繁體中文備忘錄 | 與英文版相同的證據與限制 |
+| `example-topic-dossier.bib` | BibTeX 參考文獻 | 13 筆書目及其 DOI，供核對來源 |
+| `example-topic-dossier.gaps.yml` | 結構化篩選紀錄 | 兩項歷史結論與待解問題 |
 
-```
-zh-TW/
-├── topic_dossier.zh-TW.md / .docx
-├── topic_dossier.bib
-├── literature_matrix.zh-TW.md
-└── topic_dossier.gaps.yml
-```
-
-此交付成果的英文鏡像版本位於同層的 `en/` 資料夾中。
+六個檔案都在 `docs/` 目錄。本範例未附逐篇文獻比較表。

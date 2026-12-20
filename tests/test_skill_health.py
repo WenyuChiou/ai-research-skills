@@ -328,6 +328,7 @@ def test_drift_checks_handle_permission_error_and_continue_main(monkeypatch, tmp
     monkeypatch.setattr(drift, "SKILLS_DIR", skills_dir)
     monkeypatch.setattr(drift, "INSTALLED_PLUGINS_JSON", absent_registry)
     monkeypatch.setattr(drift, "check_links", lambda report: report.append("[links] OK") or 0)
+    monkeypatch.setattr(drift, "check_installed_frontmatter", lambda report: report.append("[frontmatter] OK") or 0)
     monkeypatch.setattr(drift, "check_verified_on", lambda report, _days: report.append("[verified_on] OK") or 0)
     monkeypatch.setattr(drift, "check_changelog", lambda report: report.append("[changelog] OK") or 0)
     monkeypatch.setattr(drift.sys, "argv", ["check_skill_drift.py"])
@@ -341,3 +342,51 @@ def test_drift_checks_handle_permission_error_and_continue_main(monkeypatch, tmp
     assert "[verified_on] OK" in out
     assert "[changelog] OK" in out
     assert "RESULT: 2 drift item(s) found." in out
+
+
+def test_check_installed_frontmatter_flags_unquoted_colon_and_passes_valid(tmp_path):
+    catalog = tmp_path / "skills.yml"
+    catalog.write_text(
+        "families:\n"
+        "  - skills:\n"
+        "      - name: demo-valid\n"
+        "companions:\n"
+        "  - name: demo-broken\n",
+        encoding="utf-8",
+    )
+    deploy_dir = tmp_path / "skills"
+    (deploy_dir / "demo-valid").mkdir(parents=True)
+    (deploy_dir / "demo-valid" / "SKILL.md").write_text(
+        "---\n"
+        "name: demo-valid\n"
+        "description: >-\n"
+        "  Valid description: with colon folded safely.\n"
+        "---\n# Valid\n",
+        encoding="utf-8",
+    )
+    (deploy_dir / "demo-broken").mkdir(parents=True)
+    (deploy_dir / "demo-broken" / "SKILL.md").write_text(
+        "---\n"
+        "name: demo-broken\n"
+        "description: Invalid description: unquoted colon breaks YAML.\n"
+        "---\n# Broken\n",
+        encoding="utf-8",
+    )
+
+    report = []
+    errors = drift.check_installed_frontmatter(report, skill_dirs=[deploy_dir], catalog_path=catalog)
+    assert errors == 1
+    assert any("demo-broken" in line and "invalid YAML frontmatter" in line for line in report)
+    assert not any("demo-valid" in line for line in report)
+
+    # Fix broken file and re-verify clean pass
+    (deploy_dir / "demo-broken" / "SKILL.md").write_text(
+        "---\n"
+        "name: demo-broken\n"
+        'description: "Fixed description: quoted safely."\n'
+        "---\n# Fixed\n",
+        encoding="utf-8",
+    )
+    clean_report = []
+    assert drift.check_installed_frontmatter(clean_report, skill_dirs=[deploy_dir], catalog_path=catalog) == 0
+    assert any("2 deployed SKILL.md file(s) passed yaml.safe_load" in line for line in clean_report)

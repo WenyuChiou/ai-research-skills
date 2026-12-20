@@ -5,7 +5,7 @@ Languages: [English](setup-guide.md) | [繁中](setup-guide.zh-TW.md)
 Choose a route before installing anything. This guide covers native Stage 1
 research and an optional Claude Code/plugin or Research Hub CLI setup. If you
 already use the Claude Code installation path, [install.md](install.md)
-covers the plugin install only.
+covers plugin and workspace installation.
 
 ## Choose a route before installing
 
@@ -30,6 +30,29 @@ Stop after any phase and use what you've installed.
 **Convention** in this guide: each step ends with a `# verify` block.
 Run that command and check the expected output before moving on. If it
 fails, see [Phase F — Troubleshooting](#phase-f--troubleshooting).
+
+---
+
+## Try the offline Research Hub workspace
+
+You can skip skills and accounts for this demo. [Activate a Python 3.10+ virtual environment](#hub-venv),
+then run `python -m pip install -U research-hub-pipeline`. Downloading the package needs internet access.
+Check `research-hub open --help` for `--demo` and `--root`. If either is missing,
+check that your terminal is using the Python environment you just upgraded.
+Start in a writable directory and choose a new folder for the samples.
+
+```bash
+research-hub open --demo --root ./research-hub-demo
+```
+
+In the browser, choose the project ending in **reading and review outline**.
+Under **Evidence**, find the claim linked to two sources. It remains unverified
+because the example provides bibliographic records without the passages.
+Stop the server with `Ctrl+C` in the terminal. To return, run
+`research-hub open --root ./research-hub-demo` from the same directory.
+
+You can stop here. Use `research-hub setup` only when you want to configure skills
+or integrations such as Zotero, Obsidian or NotebookLM.
 
 ---
 
@@ -65,18 +88,8 @@ If `claude: command not found`, see [F1](#f1-claude-command-not-found).
    checkbox is the #1 setup failure.
 4. macOS / Linux: defaults are fine.
 
-```bash
-# verify
-python --version
-# expected: Python 3.10.x or higher  (3.10, 3.11, 3.12 all work)
-
-pip --version
-# expected: pip 23.x or higher
-```
-
-On macOS / Linux, the command may be `python3` and `pip3` instead of
-`python` and `pip` — both are fine, just substitute through the rest of
-this guide.
+Check for Python 3.10+ with `python3 --version` on macOS or Linux, or
+`py -3 --version` on Windows. The [virtual environment](#hub-venv) supplies pip.
 
 ### A3. Install Git
 
@@ -285,12 +298,11 @@ backfill / dedup operations the curator skill defers to.
 
 ### D1. Install the package
 
-```bash
-pip install research-hub-pipeline
-```
+[Activate a Python 3.10+ virtual environment](#hub-venv) before installing the CLI.
 
-If you get `Permission denied` or want to keep things isolated, see
-[F5](#f5-pip-install-permission-or-isolation).
+```bash
+python -m pip install research-hub-pipeline
+```
 
 ```bash
 # verify
@@ -503,35 +515,33 @@ curl -v http://localhost:23119/api/users/0
 - If using Zotero Web API instead of local: confirm the API key is
   set per [zotero-skills README](https://github.com/WenyuChiou/zotero-skills#readme).
 
-### F5. `pip install` permission or isolation
+<a id="hub-venv"></a>
 
-If `pip install research-hub-pipeline` gives **`Permission denied`** or
-**`error: externally-managed-environment`**:
+### F5. Activate a Python virtual environment
 
-**Best** (isolated, no system pip needed):
+Use Python 3.10+ and choose the block for your system. This keeps Hub separate
+from system Python and avoids `externally-managed-environment` errors.
+On Debian or Ubuntu, install the matching `python3-venv` package if needed.
 
-```bash
-pip install --user pipx
-python -m pipx ensurepath   # adds pipx's bin dir to PATH; reopen terminal after
-python -m pipx install research-hub-pipeline
-```
-
-Using `python -m pipx` (not bare `pipx`) sidesteps the case where the
-user-scripts directory isn't on PATH yet right after `pip install --user`.
-
-**Alternative** (venv):
+**macOS / Linux**
 
 ```bash
-python -m venv ~/.venvs/research-hub
-source ~/.venvs/research-hub/bin/activate   # macOS / Linux
-# OR on Windows:
-~/.venvs/research-hub/Scripts/Activate.ps1
-pip install research-hub-pipeline
+python3 -m venv "$HOME/.venvs/research-hub"
+source "$HOME/.venvs/research-hub/bin/activate"
 ```
 
-After install, `research-hub --version` should work. With venv, you
-need to activate the venv in any new terminal where you want to use it
-(or add the venv's `bin/` to PATH permanently).
+**Windows PowerShell**
+
+```powershell
+py -3 -m venv "$HOME\.venvs\research-hub"
+& "$HOME\.venvs\research-hub\Scripts\Activate.ps1"
+```
+
+If PowerShell blocks activation, open Command Prompt and run
+`"%USERPROFILE%\.venvs\research-hub\Scripts\activate.bat"` there instead.
+
+Return to your install step in the same terminal. In a new terminal, repeat
+only the second line to activate the existing environment.
 
 ### F6. `research-hub doctor` shows red errors
 

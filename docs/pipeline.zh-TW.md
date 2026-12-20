@@ -27,8 +27,8 @@ pipeline 位置。見最下方的 **Cross-cutting tools**。
 | **2. 比較與找 Gap** (篩選、整理、選題) | `discover` -> `synthesize` | `stage2` Screening *（納入篩選）* | `source curate-batch`、`source screen-batch`、`gap-to-topic`、`zotero-library-curator` |
 | **3. 框問題與定計畫** (RQ、manifest、design brief) | `scope` -> `design` | `stage3` Evidence *（證據基礎）* | `research-design-helper`、`project direction-review`、`project research-plan` |
 | **4. 設計與建模** | `design` -> `execute` | `stage3` Evidence *（證據基礎）* | 領域建模 cookbook／實作規格、工作區實驗矩陣 |
-| **5. 執行與驗證** (實驗與檢核) | `execute` | `stage3` Evidence *（證據基礎）* | `project gates`、`task` 執行與 receipts |
-| **6. 視覺化與彙整** (主張與簡報綜整) | `synthesize` | `stage3` Evidence *（證據基礎）* | `paper-memory-builder`、`notebooklm-brief-verifier`、Smart Visual Studio |
+| **5. 執行與驗證** (實驗與檢核) | `execute` | `stage3` Evidence *（證據基礎）* | `project gates`、`task` 執行與 receipts、`research-analysis-verifier`（`check-analysis`） |
+| **6. 視覺化與彙整** (主張與簡報綜整) | `synthesize` | `stage3` Evidence *（證據基礎）* | `paper-memory-builder`、`notebooklm-brief-verifier`、Smart Visual Studio、`technical-visual-explainer`（伴隨技能）、`academic-writing-skills`（草稿 `(a)`/`(b)` 圖） |
 | **7–8. 寫稿／審查／發布** | `write` -> `release` | `stage4` Manuscript *（交付）* | `manuscript` scoped-pass/check、`project submission-readiness`、`academic-writing-skills` |
 
 > **Stage 4 邊界：** `research-design-helper` 負責 Stage 3a 的蘇格拉底式框定（`.research/design_brief.md`），並在 Stage 4 開頭重讀該 brief 以維持設計意圖一致；它不是 Stage 4 建模 cookbook，也不會代為發明模型架構、方程式或程式碼。
@@ -259,3 +259,20 @@ token 重的工作，請用下方 **Cross-cutting tools**——`codex-delegate`
 | [`codex-delegate`](https://github.com/WenyuChiou/codex-delegate/blob/master/skills/codex-delegate/SKILL.md) | token 重的機械性工作 | 把 batch edits、scaffolding、refactor、test 生成、繪圖腳本交給 Codex CLI。 |
 | [`antigravity-delegate`](https://github.com/WenyuChiou/antigravity-delegate/blob/master/skills/antigravity-delegate/SKILL.md) | 有邊界、非誠實性關鍵的機械性工作 | 在 Claude 監督下把範圍明確的機械性 edits 交給 Antigravity CLI。 |
 | [`research-hub-multi-ai`](https://github.com/WenyuChiou/research-hub/blob/master/skills/research-hub-multi-ai/SKILL.md) | 「這件事該交給誰？」 | Stage-agnostic routing，在 Codex 與 Antigravity leaves 之間產出分工計畫與交接 prompt。 |
+
+### 在 Research Hub 核對交接結果
+
+儲存 `.coord/multi_ai_plan.md` 或結果檔都不會自動更新 Hub 專案。若只選兩份來源，請用下列指令取代[可攜式任務指南](https://github.com/WenyuChiou/research-hub/blob/master/docs/workspace-guide.zh-TW.md#準備可攜式任務)中涵蓋整個專案的 `outline` 範例。代入你的工作區和專案，從 `research-hub project show --root ./my-study --project study --json` 的來源紀錄取得 `ID_A` 和 `ID_B`，再將建立任務後回傳的 `id` 填入 `TASK_ID`。
+
+```sh
+research-hub task create --root ./my-study --project study --operation synthesize --mode handoff --selected-source-ids ID_A,ID_B --instructions "列出兩項數值、來源段落、分歧與尚缺的審查。" --json
+research-hub task handoff TASK_ID --root ./my-study --json
+```
+
+**分享前**，先開啟工作區內的 `.research/tasks/TASK_ID/packet.json`。核對 `selected_source_ids` 和 `artifacts` 中的每一項檔案。檢查全部內容，包括專案中繼資料、摘錄和 `records` 中的篩選與整理筆記。確認收件者有權查看整份封包後才能分享。保留原始 `input_hash` 供匯入時使用。
+
+假設兩篇摘要分別報告 **+8** 與 **−3** 個百分點，必要的方法審查也尚未完成。先不下結論。列出兩份來源的版本與段落，核對結果指標的定義並請審查者補審。只在文字摘要中使用 `partial`。
+
+若任務是整理分歧，只將已完成的差異報告標為 `completed`。在「匯入主機產出」載入報告的 JSON 檔，再選「匯入並等待人工審閱」。確認兩項結果都已顯示，狀態從 `awaiting_agent` 轉為 `awaiting_human`（仍在等待人工審閱）。
+
+若要用 CLI 核對，請將任務 ID 和工作區代入 `research-hub task show TASK_ID --root ./my-study --json`。

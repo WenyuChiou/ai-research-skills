@@ -18,6 +18,7 @@ def test_v3_view_preserves_core_and_omits_extensions():
     legacy = build_v3_view(source)
     assert legacy["version"] == 3
     assert "extensions" not in legacy
+    assert "companions" not in legacy
     assert legacy["families"] == current["families"]
     assert sum(len(family["skills"]) for family in legacy["families"]) == 18
 

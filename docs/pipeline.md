@@ -29,8 +29,8 @@ decisions at each existing stage, see [scientific lifecycle and quality gates](s
 | **2. Compare & Gap** (curate, screen, topic) | `discover` -> `synthesize` | `stage2` Screening *(Inclusion)* | `source curate-batch`, `source screen-batch`, `gap-to-topic`, `zotero-library-curator` |
 | **3. Frame & Plan** (RQ, manifest, design brief) | `scope` -> `design` | `stage3` Evidence *(Grounding)* | `research-design-helper`, `project direction-review`, `project research-plan` |
 | **4. Design & Build** | `design` -> `execute` | `stage3` Evidence *(Grounding)* | Domain modeling cookbook / implementation spec, workspace experiment matrix |
-| **5. Validate** (experiments & checks) | `execute` | `stage3` Evidence *(Grounding)* | `project gates`, `task` runs & receipts |
-| **6. Visualize** (synthesize claims & briefs) | `synthesize` | `stage3` Evidence *(Grounding)* | `paper-memory-builder`, `notebooklm-brief-verifier`, Smart Visual Studio |
+| **5. Validate** (experiments & checks) | `execute` | `stage3` Evidence *(Grounding)* | `project gates`, `task` runs & receipts, `research-analysis-verifier` (`check-analysis`) |
+| **6. Visualize** (synthesize claims & briefs) | `synthesize` | `stage3` Evidence *(Grounding)* | `paper-memory-builder`, `notebooklm-brief-verifier`, Smart Visual Studio, `technical-visual-explainer` (`companion`), `academic-writing-skills` (draft `(a)`/`(b)` panels) |
 | **7–8. Draft / Review / Release** | `write` -> `release` | `stage4` Manuscript *(Delivery)* | `manuscript` scoped-pass/check, `project submission-readiness`, `academic-writing-skills` |
 
 > **Stage 4 boundary:** `research-design-helper` owns Stage 3a Socratic framing (`.research/design_brief.md`) and re-reading that brief as design intent at the front of Stage 4. It is not a Stage 4 modeling cookbook and does not invent model architecture, equations, or implementation code.
@@ -320,3 +320,20 @@ Four skills don't belong to a specific stage — they're triggered by
 | [`codex-delegate`](https://github.com/WenyuChiou/codex-delegate/blob/master/skills/codex-delegate/SKILL.md) | Token-heavy mechanical work | Hand batch edits, scaffolding, refactors, test generation, plotting scripts to Codex CLI. |
 | [`antigravity-delegate`](https://github.com/WenyuChiou/antigravity-delegate/blob/master/skills/antigravity-delegate/SKILL.md) | Bounded non-honesty-critical mechanical work | Hand tightly scoped mechanical edits to Antigravity CLI under Claude supervision. |
 | [`research-hub-multi-ai`](https://github.com/WenyuChiou/research-hub/blob/master/skills/research-hub-multi-ai/SKILL.md) | "Who should do this?" | Stage-agnostic routing across Codex and Antigravity leaves — produces a delegation plan + handoff prompts. |
+
+### Check a handoff in Research Hub
+
+Saving `.coord/multi_ai_plan.md` or a result file leaves the Hub project unchanged. For two sources, replace the project-wide `outline` example in the [portable task guide](https://github.com/WenyuChiou/research-hub/blob/master/docs/workspace-guide.md#prepare-a-portable-task) with these commands. Substitute your workspace and project. Find `ID_A` and `ID_B` in the source records from `research-hub project show --root ./my-study --project study --json`. Use the returned task `id` for `TASK_ID`.
+
+```sh
+research-hub task create --root ./my-study --project study --operation synthesize --mode handoff --selected-source-ids ID_A,ID_B --instructions "Report both values, source passages, disagreements and missing reviews." --json
+research-hub task handoff TASK_ID --root ./my-study --json
+```
+
+**Before sharing**, open `.research/tasks/TASK_ID/packet.json` in the workspace. Verify `selected_source_ids` and every entry in `artifacts`. Review all content, including project metadata, excerpts, and screening and curation notes in `records`. Share only if the recipient may see everything in the packet. Keep the original `input_hash` for import.
+
+Suppose two abstracts report **+8** and **−3** percentage points and a required methods review is missing. Leave the claim unresolved. Cite both versions and passages, compare outcome definitions and request the missing review. Use `partial` only in the written summary.
+
+If the task was to document the disagreement, mark only the finished report `completed`. Under **Import host output**, load its JSON file and select **Import for human review**. Check that both findings appear and `awaiting_agent` changes to `awaiting_human` (still pending human review).
+
+For a CLI check, substitute your task ID and workspace in `research-hub task show TASK_ID --root ./my-study --json`.

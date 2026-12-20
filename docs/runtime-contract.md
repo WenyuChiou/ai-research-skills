@@ -69,12 +69,12 @@ the receiving host; do not describe the handoff as completed execution.
 
 Concrete compatibility examples (source observations, not new acceptance):
 
-- Hub at `6381dfa7d474dd27cd4adb33f0f59ea8ec395150` records tested Writing producer
-  `bc15e29e976cd6ade3484aeaa4f1230444697f8a`. The catalog's accepted Writing source
-  `aff90bc8b07f4f38d4ecacb8cd9c138fd9ce753c` is a different identity. Its snapshot
-  check does not certify Hub adapter compatibility or the full writing-reference
-  closure. Do not substitute one producer for the other without separate review.
-- In that Hub implementation, `adapter_version` is a string, not an enforced
+- Compare Hub's tested Writing revision with the catalog's
+  [reviewed snapshot](../test-corpus/integration/upstream-contracts.json)
+  and its [marketplace observation](../test-corpus/integration/manifest-observations.json).
+  These can be three different revisions. A marketplace version alone cannot
+  establish that your bundle matches the one tested with Hub.
+- In the Hub adapter, `adapter_version` is a string, not an enforced
   producer allowlist. An unknown producer is **not assessed**, not necessarily
   rejected. Identical version labels or operation names are insufficient proof
   of semantic compatibility. Hub has six audit handlers: `state`, `consistency`,

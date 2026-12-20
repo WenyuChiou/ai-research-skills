@@ -137,6 +137,37 @@ function Test-PersonalOverrideTarget([string]$TargetPath, [string]$SrcDir) {
   return $false
 }
 
+# Compare only files supplied by the source. Preserve local override handling.
+function Test-SourceFiles([string]$Source, [string]$Target) {
+  $base = (Get-Item -LiteralPath $Source -Force).FullName
+  foreach ($file in (Get-ChildItem -LiteralPath $base -Recurse -File -Force)) {
+    if ($file.Name -eq ".ai-research-skills-receipt.json") { continue }
+    $relative = $file.FullName.Substring($base.Length).TrimStart('\', '/')
+    $dest = Join-Path $Target $relative
+    if (-not (Test-Path -LiteralPath $dest -PathType Leaf)) { return $false }
+    if ((Get-Sha256Hex $file.FullName) -ne (Get-Sha256Hex $dest)) { return $false }
+  }
+  return $true
+}
+
+function Test-BundleMatches([string]$SrcDir, [string]$TargetPath) {
+  if (-not (Test-SourceFiles $SrcDir $TargetPath)) { return $false }
+  $src = Get-Item -LiteralPath $SrcDir -Force
+  if ($src.Name -eq "zotero-skills") {
+    $root = $src.Parent.Parent.FullName
+    $scripts = Join-Path $root "scripts"
+    if (-not (Test-Path -LiteralPath (Join-Path $scripts "zotero_client.py") -PathType Leaf)) { return $false }
+    if (-not (Test-SourceFiles $scripts (Join-Path $TargetPath "scripts"))) { return $false }
+    $example = Join-Path $root "config.example.json"
+    if (Test-Path -LiteralPath $example -PathType Leaf) {
+      $dest = Join-Path $TargetPath "config.example.json"
+      if (-not (Test-Path -LiteralPath $dest -PathType Leaf)) { return $false }
+      if ((Get-Sha256Hex $example) -ne (Get-Sha256Hex $dest)) { return $false }
+    }
+  }
+  return $true
+}
+
 function Get-TargetStatus([string]$TargetPath, [string]$SrcDir) {
   if (-not (Test-Path -LiteralPath $TargetPath)) {
     return "missing"
@@ -147,11 +178,11 @@ function Get-TargetStatus([string]$TargetPath, [string]$SrcDir) {
   if (Test-PersonalOverrideTarget $TargetPath $SrcDir) {
     return "skipped:personal-override"
   }
-  if (-not [string]::IsNullOrEmpty($SrcDir)) {
+  if ($Check -and -not [string]::IsNullOrEmpty($SrcDir)) {
     $srcMd = Join-Path $SrcDir "SKILL.md"
     $dstMd = Join-Path $TargetPath "SKILL.md"
     if ((Test-Path -LiteralPath $srcMd -PathType Leaf) -and (Test-Path -LiteralPath $dstMd -PathType Leaf)) {
-      if ((Get-Sha256Hex $srcMd) -eq (Get-Sha256Hex $dstMd)) {
+      if (Test-BundleMatches $SrcDir $TargetPath) {
         return "up-to-date"
       }
     }
@@ -201,26 +232,26 @@ function Get-AutoPlatforms {
   if ($Scope -ne "user") { $base = Get-ScopeBaseDir }
   $found = @()
   $codexBase = if ($Scope -eq "user" -and $env:CODEX_HOME) { $env:CODEX_HOME } else { [System.IO.Path]::Combine($base, ".codex") }
-  if ((Get-Command claude -ErrorAction SilentlyContinue) -or (Test-Path -LiteralPath ([System.IO.Path]::Combine($base, ".claude")))) { $found += "claude-code" }
-  if ((Get-Command codex -ErrorAction SilentlyContinue) -or (Test-Path -LiteralPath $codexBase)) { $found += "codex" }
-  if ((Get-Command gemini -ErrorAction SilentlyContinue) -or (Test-Path -LiteralPath ([System.IO.Path]::Combine($base, ".gemini")))) { $found += "gemini" }
-  if ((Get-Command agy -ErrorAction SilentlyContinue) -or (Test-Path -LiteralPath ([System.IO.Path]::Combine($base, ".agents")))) { $found += "antigravity" }
-  if ((Get-Command cursor -ErrorAction SilentlyContinue) -or (Test-Path -LiteralPath ([System.IO.Path]::Combine($base, ".cursor")))) { $found += "cursor" }
+  if ((Get-Command claude -ErrorAction SilentlyContinue) -or (Test-Path -PathType Container -LiteralPath ([System.IO.Path]::Combine($base, ".claude")))) { $found += "claude-code" }
+  if ((Get-Command codex -ErrorAction SilentlyContinue) -or (Test-Path -PathType Container -LiteralPath $codexBase)) { $found += "codex" }
+  if ((Get-Command gemini -ErrorAction SilentlyContinue) -or (Test-Path -PathType Container -LiteralPath ([System.IO.Path]::Combine($base, ".gemini")))) { $found += "gemini" }
+  if ((Get-Command agy -ErrorAction SilentlyContinue) -or (Test-Path -PathType Container -LiteralPath ([System.IO.Path]::Combine($base, ".agents")))) { $found += "antigravity" }
+  if ((Get-Command cursor -ErrorAction SilentlyContinue) -or (Test-Path -PathType Container -LiteralPath ([System.IO.Path]::Combine($base, ".cursor")))) { $found += "cursor" }
   if ($found.Count -eq 0) {
-    return $AllPlatforms
+    throw "No AI host detected. Choose a host (e.g. -Platform codex) or use -Platform all."
   }
   return $found
 }
 
 $Targets = switch ($Platform) {
   "auto" { Get-AutoPlatforms }
-  "all"  { @("claude-code", "codex", "gemini", "antigravity", "cursor") }
+  "all"  { $AllPlatforms }
   default { @($Platform) }
 }
 
 if ($Check) {
   Write-Output ("{0,-12} {1,-30} {2}" -f "HOST", "SKILL", "STATUS")
-  $cntOk = 0; $cntUpd = 0; $cntMiss = 0; $cntSkip = 0
+  $cntOk = 0; $cntInstalled = 0; $cntUpd = 0; $cntMiss = 0; $cntSkip = 0
   foreach ($h in $Targets) {
     $destRoot = Get-PlatformRoot $h
     foreach ($spec in $RepoSpecs) {
@@ -232,14 +263,15 @@ if ($Check) {
         }
         $st = Get-TargetStatus (Join-Path $destRoot $sk) $srcDir
         Write-Output ("{0,-12} {1,-30} {2}" -f $h, $sk, $st)
-        if ($st -eq "up-to-date" -or $st -eq "installed") { $cntOk++ }
+        if ($st -eq "up-to-date") { $cntOk++ }
+        elseif ($st -eq "installed") { $cntInstalled++ }
         elseif ($st -eq "update-available") { $cntUpd++ }
         elseif ($st -eq "missing") { $cntMiss++ }
         elseif ($st.StartsWith("skipped:")) { $cntSkip++ }
       }
     }
   }
-  Write-Output "[Check Summary] up-to-date=$cntOk update-available=$cntUpd missing=$cntMiss skipped=$cntSkip"
+  Write-Output "[Check Summary] up-to-date=$cntOk installed=$cntInstalled update-available=$cntUpd missing=$cntMiss skipped=$cntSkip"
   exit 0
 }
 

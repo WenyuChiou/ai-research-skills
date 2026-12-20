@@ -44,7 +44,7 @@ Options:
   --platform <target>   auto|claude-code|codex|gemini|antigravity|cursor|all (default: auto)
   --scope <scope>       user|project|local (default: user)
   --source-root <dir>   Use existing local clones instead of cloning from GitHub
-  --check               Read-only status table (missing|up-to-date|update-available|skipped:*)
+  --check               Read-only status table (installed|missing|up-to-date|update-available|skipped:*)
   --with-companions     Also deploy research-talk-coach and technical-visual-explainer
   --with-workstation    Also install/upgrade research-hub-pipeline and run research-hub doctor
   --force               Overwrite protected git-clone or personal-override targets
@@ -231,6 +231,38 @@ is_personal_override_target() {
   return 1
 }
 
+# Compare the files supplied by the local source. User-only files are
+# handled separately by the existing override and receipt checks.
+source_file_matches() {
+  local expected actual
+  [[ -f "$2" ]] || return 1
+  expected="$(sha256_file "$1")" || return 1
+  actual="$(sha256_file "$2")" || return 1
+  [[ -n "$expected" && "$expected" == "$actual" ]]
+}
+
+source_files_match() {
+  local src="$1" target="$2" file rel
+  "$FIND_BIN" -H "$src" -type f ! -name ".ai-research-skills-receipt.json" -print0 |
+    while IFS= read -r -d '' file; do
+      rel="${file#"$src/"}"
+      source_file_matches "$file" "$target/$rel" || return 1
+    done
+}
+
+bundle_matches() {
+  local src="$1" target="$2" repo
+  source_files_match "$src" "$target" || return 1
+  if [[ "$src" == */skills/zotero-skills ]]; then
+    repo="${src%/skills/zotero-skills}"
+    [[ -f "$repo/scripts/zotero_client.py" ]] || return 1
+    source_files_match "$repo/scripts" "$target/scripts" || return 1
+    if [[ -f "$repo/config.example.json" ]]; then
+      source_file_matches "$repo/config.example.json" "$target/config.example.json" || return 1
+    fi
+  fi
+}
+
 classify_target_status() {
   local target="$1"
   local src_dir="${2:-}"
@@ -246,8 +278,8 @@ classify_target_status() {
     echo "skipped:personal-override"
     return
   fi
-  if [[ -n "$src_dir" && -f "$src_dir/SKILL.md" && -f "$target/SKILL.md" ]]; then
-    if [[ "$(sha256_file "$src_dir/SKILL.md")" == "$(sha256_file "$target/SKILL.md")" ]]; then
+  if ((CHECK_ONLY)) && [[ -n "$src_dir" && -f "$src_dir/SKILL.md" && -f "$target/SKILL.md" ]]; then
+    if bundle_matches "$src_dir" "$target"; then
       echo "up-to-date"
     else
       echo "update-available"
@@ -327,9 +359,7 @@ detect_auto_platforms() {
   if command -v gemini >/dev/null 2>&1 || [[ -d "$base/.gemini" ]]; then found+=("gemini"); fi
   if command -v agy >/dev/null 2>&1 || [[ -d "$base/.agents" ]]; then found+=("antigravity"); fi
   if command -v cursor >/dev/null 2>&1 || [[ -d "$base/.cursor" ]]; then found+=("cursor"); fi
-  if ((${#found[@]} == 0)); then
-    found=("claude-code" "codex" "gemini" "antigravity" "cursor")
-  fi
+  if ((${#found[@]} == 0)); then return 0; fi
   printf '%s\n' "${found[@]}"
 }
 
@@ -338,6 +368,10 @@ if [[ "$PLATFORM" == "auto" ]]; then
   while IFS= read -r line; do
     [[ -n "$line" ]] && TARGETS+=("$line")
   done < <(detect_auto_platforms)
+  if ((${#TARGETS[@]} == 0)); then
+    echo "error: no AI host detected. Choose a host (e.g. --platform codex) or use --platform all." >&2
+    exit 2
+  fi
 elif [[ "$PLATFORM" == "all" ]]; then
   TARGETS=("claude-code" "codex" "gemini" "antigravity" "cursor")
 else
@@ -347,7 +381,7 @@ fi
 # Read-only --check mode: never clones or mutates disk
 if ((CHECK_ONLY)); then
   printf '%-12s %-30s %s\n' "HOST" "SKILL" "STATUS"
-  cnt_ok=0 cnt_upd=0 cnt_miss=0 cnt_skip=0
+  cnt_ok=0 cnt_installed=0 cnt_upd=0 cnt_miss=0 cnt_skip=0
   for host in "${TARGETS[@]}"; do
     dest_root="$(platform_root_dir "$host")"
     for spec in "${REPO_SPECS[@]}"; do
@@ -360,7 +394,8 @@ if ((CHECK_ONLY)); then
         st="$(classify_target_status "$dest_root/$sk" "$src_dir")"
         printf '%-12s %-30s %s\n' "$host" "$sk" "$st"
         case "$st" in
-          up-to-date|installed) cnt_ok=$((cnt_ok + 1)) ;;
+          up-to-date) cnt_ok=$((cnt_ok + 1)) ;;
+          installed) cnt_installed=$((cnt_installed + 1)) ;;
           update-available) cnt_upd=$((cnt_upd + 1)) ;;
           missing) cnt_miss=$((cnt_miss + 1)) ;;
           skipped:*) cnt_skip=$((cnt_skip + 1)) ;;
@@ -368,7 +403,7 @@ if ((CHECK_ONLY)); then
       done
     done
   done
-  echo "[Check Summary] up-to-date=$cnt_ok update-available=$cnt_upd missing=$cnt_miss skipped=$cnt_skip"
+  echo "[Check Summary] up-to-date=$cnt_ok installed=$cnt_installed update-available=$cnt_upd missing=$cnt_miss skipped=$cnt_skip"
   exit 0
 fi
 

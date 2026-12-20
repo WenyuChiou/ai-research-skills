@@ -17,6 +17,18 @@ def test_main_readmes_keep_live_smoke_off_landing_page():
         text = (ROOT / rel).read_text(encoding="utf-8")
         assert "research-hub auto" not in text
         assert "setup-guide" in text
+        prompt, setup = text.split("<details>", 1)
+        assert "git clone" not in prompt
+        assert "example-literature-review-deliverable" in prompt
+        assert "--platform codex" in setup and "-Platform codex" in setup
+
+
+@pytest.mark.parametrize("path", ENTRYPOINTS)
+def test_checklists_include_workspace_for_paper_memory_and_multi_ai_routing(path):
+    sections = (ROOT / path).read_text(encoding="utf-8").split("\n## ")
+    for skill in ("paper-memory-builder", "research-hub-multi-ai"):
+        section = next(s for s in sections if f"[{skill}]" in s)
+        assert "claude plugin install research-workspace@ai-research-skills" in section
 
 
 def _check_entrypoint(text, path):
@@ -122,3 +134,10 @@ def test_native_discovery_needs_cli_only_for_selected_hub_commands(zh):
             _check_native_hub_route(reflowed.replace(term, "REMOVED"), zh)
     with pytest.raises(AssertionError):
         _check_native_hub_route(text + "\n- " + old, zh)
+
+
+@pytest.mark.parametrize("path", ("docs/install.md", "docs/install.zh-TW.md"))
+def test_install_guides_keep_the_only_live_run_in_a_separate_opt_in_block(path):
+    text = (ROOT / path).read_text(encoding="utf-8")
+    assert text.count(AUTO) == 1
+    _check_entrypoint(text, path)

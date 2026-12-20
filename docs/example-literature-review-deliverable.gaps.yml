@@ -11,51 +11,53 @@ corpus_size: 6
 evidence_grade: screening-grade-triage   # NOT a systematic review
 synthetic: true
 
+# "open" means unresolved in the six abstracts. Check full texts and wider
+# literature before treating a question as a new research opportunity.
 gaps:
   - id: G1
-    statement: "No standardized free-response effect size for LLM anchoring."
-    evidence: "S1 uses numeric-estimation tasks; S3 uses multiple-choice; neither reports a free-response effect size."
-    closes_via: "A free-response anchoring pilot reporting a standardized effect size."
+    statement: "None of the six abstracts reports a standardized anchoring effect for free responses."
+    evidence: "S1 describes numeric estimates and S3 describes multiple-choice answers."
+    closes_via: "Check full texts for effect sizes, then pilot free responses if needed."
     linked_claim: null    # no .paper/claims.yml ships for this synthetic deliverable; set once a paper memory exists
     status: open
 
   - id: G2
-    statement: "The anchor effect's dependence on anchor plausibility is untested."
-    evidence: "No corpus paper grades anchor plausibility; all use fixed anchors."
-    closes_via: "A graded-anchor pilot testing a monotonic dose-response."
+    statement: "Does anchor plausibility change the effect?"
+    evidence: "The abstracts do not say whether S1 or S5 varied plausibility."
+    closes_via: "Check their protocols for graded anchors before designing a dose-response test."
     linked_claim: null    # no .paper/claims.yml ships for this synthetic deliverable; set once a paper memory exists
     status: open
 
   - id: G3
-    statement: "Cross-paper results are not comparable — each study uses its own benchmark."
-    evidence: "S1, S3, and S5 each use a different task set and metric; no shared benchmark exists."
-    closes_via: "A shared public benchmark with a common severity metric."
+    statement: "Can the reported effects be compared?"
+    evidence: "The S1, S3 and S5 abstracts identify no common task and metric."
+    closes_via: "Compare task definitions and scoring rules in the full texts."
     linked_claim: null
     status: open
 
   - id: G4
-    statement: "Multiple-choice to free-response generalization is unverified."
-    evidence: "S3's prevalence numbers are all multiple-choice; open-ended behaviour is untested."
-    closes_via: "A free-response replication of a benchmark subset."
+    statement: "Does the S3 result extend to free responses?"
+    evidence: "The S3 abstract reports rates only for multiple-choice items."
+    closes_via: "Check for a free-response replication on matched items."
     linked_claim: null
     status: open
 
   - id: G5
-    statement: "Bias-mitigation efficacy has no head-to-head evaluation."
-    evidence: "S1 (simple prompts fail) and S5 (self-audit works) are not comparable across their differing setups."
-    closes_via: "A controlled bake-off of mitigation methods on one benchmark."
+    statement: "Which prompt reduces anchoring more?"
+    evidence: "The S1 and S5 abstracts describe different tasks and metrics."
+    closes_via: "Compare both methods on the same tasks with a common metric."
     linked_claim: null
     status: open
 
   - id: G6
-    statement: "Persona / moderator effects rest on an opaque operationalization."
-    evidence: "Only S4 conditions on persona, and its definition of 'persona' is not specified."
-    closes_via: "A full-text read of S4 plus an independent persona-conditioning replication."
+    statement: "How did S4 define a persona?"
+    evidence: "The S4 abstract names personas but omits the exact instructions."
+    closes_via: "Check the full text and supplement for the prompts."
     linked_claim: null
     status: open
 
 open_questions:
   - id: Q1
-    text: "Do S1's estimation tasks and S3's 600 benchmark items share any scenarios? If not, their apparent agreement on prevalence is two non-overlapping samples agreeing by construction."
+    text: "Do S1 and S3 share scenarios? Compare item lists before treating the results as independent replications."
   - id: Q2
-    text: "Should a pilot be powered for S3's full range (22-61%) or its high end? The choice changes the required sample size; a power analysis is outstanding."
+    text: "What effect would matter in free responses? Estimate variability from relevant data before choosing a sample size. S3 reports multiple-choice rates."

@@ -1,0 +1,2 @@
+# Preserve the exact bytes pinned by the HydroLLM example claim.
+docs/example-topic-dossier.bib text eol=lf

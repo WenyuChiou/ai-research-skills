@@ -10,7 +10,7 @@ budget 與 data destination，沿用有效 explicit choices；重要選擇缺資
 OpenClaw、Windsurf 或通用 API client 也可以載入同一批 `SKILL.md`。
 英文版：[install.md](install.md)。
 
-前置條件：至少有一個能讀 Markdown context 的 AI host。Claude Code
+使用技能需要能讀 Markdown 的 AI 助理。Claude Code
 使用者可以透過 marketplace 安裝並保留自動觸發；其他 host 則需要明確
 指定要載入哪一份 `SKILL.md`。
 
@@ -28,12 +28,31 @@ Research Hub；請記錄存取情況與實際閱讀證據。若選擇 Hub pipeli
 確認所選操作的 Hub runtime 與相關整合。詳見[原生文獻路線](pipeline.zh-TW.md#1-找文獻)，
 包括可選閱讀頁工具的前提與文字 fallback。
 
+## 試用 Research Hub 離線工作台
+
+只想看工作台，可以跳過技能安裝與帳號設定。先[啟用 Python 3.10 以上的虛擬環境](setup-guide.zh-TW.md#hub-venv)，
+再執行 `python -m pip install -U research-hub-pipeline`。下載套件需要網路。
+執行 `research-hub open --help`，若未列出 `--demo` 與 `--root`，
+請確認終端機使用的是剛更新的 Python 環境。第一次請在可寫入的目錄下，
+選一個全新的資料夾存放範例。
+
+```bash
+research-hub open --demo --root ./research-hub-demo
+```
+
+在瀏覽器選取標題結尾為 **reading and review outline** 的專案，
+到「證據」頁查看連結了兩筆來源的主張。
+範例只有書目資料，仍需要閱讀原文才能判斷證據是否支持主張。
+在終端機按 `Ctrl+C` 停止服務。下次在相同目錄執行 `research-hub open --root ./research-hub-demo` 即可重開。
+
+到這裡就能結束試用。需要設定技能或串接 Zotero、Obsidian 或 NotebookLM 時，才執行 `research-hub setup`。
+
 ## 先選安裝路徑
 
 | 使用情境 | 建議路徑 | 驗證方式 |
 |---|---|---|
 | Claude Code | `claude plugin marketplace add` + `claude plugin install` | `claude plugin list` |
-| Claude Code 加 literature pipeline 自動化 | Marketplace install 加 `pip install research-hub-pipeline` 與 `research-hub setup` | `claude plugin list` 加 `research-hub auto ... --no-nlm` smoke test |
+| Claude Code 加 literature pipeline 自動化 | Marketplace install 加 [虛擬環境](setup-guide.zh-TW.md#hub-venv) → `python -m pip install research-hub-pipeline` 與 `research-hub setup` | `claude plugin list` 加 `research-hub doctor` |
 | Codex CLI / Cursor / Windsurf | Clone canonical skill repo，將 `SKILL.md` 放入 host 的 skills / rules 目錄，或 inline 到 prompt | Host 自己的 discovery 檢查，或明確 prompt smoke test |
 | Gemini CLI / 通用 API client | 把 `SKILL.md` inline 成 prompt 或 system context | Prompt smoke test |
 | Hermes | `hermes skills install <raw-SKILL.md-url>` | `hermes skills list`；本 repo 目前只有 `literature-triage-matrix` 在 Hermes 0.13.0 驗證 |
@@ -74,6 +93,10 @@ idempotence 已驗證。實際安裝在第一個 CLI failure 停止；scope 可�
 
 ### 跨平台一鍵部署（`deploy.sh` / `deploy.ps1`）
 
+`auto` 會選取所有在 PATH 中有執行指令或已有設定目錄的平台。若偵測不到平台，腳本會在下載或安裝前停止。可以用 `--platform codex` 或 `-Platform codex` 指定單一平台。只有需要五個平台時才選 `all`。
+
+唯讀檢查中的 `installed` 表示找到安裝紀錄或來源標記，尚未比對來源。使用 `--source-root` 或 `-SourceRoot` 指定本機來源後，`up-to-date` 表示本機來源提供的檔案相符，包括參考資料、腳本與 Zotero 輔助程式。`update-available` 也可能是因為缺少檔案或內容不同。檢查無法確認上游最新版或平台是否已載入技能。
+
 若需同時在 **Claude Code**、**Codex**、**Gemini CLI**、**Antigravity** 與 **Cursor** 之間部署全數 18 顆技能，`deploy.sh`／`deploy.ps1` 會先檢查本機環境（`git`、`python`、已安裝 AI 平台、可選 `:23119` Zotero 埠），再連同 `zotero-skills` 輔助腳本與 `config.example.json` 一併安全複製就位：
 
 ```bash
@@ -97,13 +120,12 @@ powershell -ExecutionPolicy Bypass -File .\scripts\deploy.ps1 -Platform codex -S
 
 ## 路徑 B — research-hub Python CLI（要 literature pipeline 自動化時加）
 
-使用 Zotero、Obsidian、NotebookLM 或這 3 個任一兩個的組合時用：
+安裝 CLI 前，請先[啟用 Python 3.10 以上的虛擬環境](setup-guide.zh-TW.md#hub-venv)。
 
 ```bash
-pip install research-hub-pipeline
+python -m pip install research-hub-pipeline
 research-hub setup --persona researcher
 research-hub doctor
-research-hub auto "agent-based modeling" --max-papers 3 --no-nlm
 ```
 
 `setup` 是一個互動式指令，會問你要連哪些 service（Zotero default
@@ -178,16 +200,15 @@ pip install "research-hub-pipeline[playwright]"
 research-hub notebooklm login --auto-detect
 ```
 
-不靠 NotebookLM 先做煙霧測試：
+**獨立的 live smoke（非安裝步驟）**
+
+`research-hub doctor` 完成後即可停止。若要試跑一次真實檢索，
+請先閱讀[執行前確認](live-run-preflight.zh-TW.md)，確認資料、費用與寫入授權。
+`--no-nlm` 只停用 NotebookLM，不會停用其他網路呼叫、模型或寫入。
 
 ```bash
 research-hub auto "agent-based modeling" --max-papers 3 --no-nlm
 ```
-
-在要求 AI host 執行 Hub 文獻 pipeline 前，先做 Hub runtime preflight：
-`research-hub describe --json`、`research-hub doctor`，再跑上面的
-小型 `auto ... --no-nlm` smoke test。安裝這個 catalog 或複製
-`SKILL.md`，不等於已安裝 Python CLI。
 
 ### 之前只跑了 `install` 沒跑 `setup`？
 
@@ -255,9 +276,16 @@ git clone https://github.com/WenyuChiou/codex-delegate
 git clone https://github.com/WenyuChiou/antigravity-delegate
 ```
 
-每個 repo 的 `SKILL.md` 都在 `skills/<skill-name>/` 底下。`research-hub`
-有 13 份 skill；`academic-writing-skills` 有 2 份；`zotero-skills`、
-`codex-delegate`、`antigravity-delegate` 各 1 份。
+手動安裝時，請複製整個 `skills/<skill-name>/` 資料夾，保留 `SKILL.md` 用到的參考資料與委派腳本。
+若有引用同層的其他技能，也要一併複製並維持相對路徑。例如，`gap-to-topic` 需要同層的 `skills/research-hub/`，
+才能讀取 `../research-hub/references/research-protocol.md` 與 `../research-hub/references/source-claim-audit.md`。
+
+安裝 `zotero-skills` 時，還要把儲存庫根目錄的 `scripts/` 與 `config.example.json` 複製到該技能資料夾內。
+使用前確認其中有 `scripts/zotero_client.py`。
+
+目錄的 18 個技能包含 13 個 Hub 技能和兩個核心寫作技能。
+寫作儲存庫另附四個繁簡中文版本。若要用 Hub 查核手稿，
+請依照[執行環境說明](runtime-contract.zh-TW.md#本機視覺工作區)設定完整且可信任的寫作套件。
 
 ### 2. 各 host 載入方式
 

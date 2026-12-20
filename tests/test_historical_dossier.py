@@ -100,3 +100,55 @@ def test_markdown_and_docx_have_complete_text_parity():
         markdown = _markdown_text((DOCS / f'{stem}.md').read_text())
         docx = ''.join(_docx_text(DOCS / f'{stem}.docx').split())
         assert docx == markdown, f'{stem}: DOCX must mirror every source paragraph and table'
+
+
+def test_dossier_appendix_lists_only_the_actual_catalog_files():
+    expected = {f'example-topic-dossier.{suffix}' for suffix in
+                ('md', 'docx', 'zh-TW.md', 'zh-TW.docx', 'bib', 'gaps.yml')}
+    for name in expected:
+        assert (DOCS / name).is_file(), name
+    for suffix, heading, missing in (
+        ('md', '## Appendix B.', 'comparison matrix is not included'),
+        ('zh-TW.md', '## 附錄 B.', '未附逐篇文獻比較表'),
+    ):
+        source = (DOCS / f'example-topic-dossier.{suffix}').read_text(encoding='utf-8')
+        appendix = source.split(heading, 1)[1]
+        assert set(re.findall(r'`([^`]+\.(?:md|docx|bib|yml))`', appendix)) == expected
+        assert 'docs/' in appendix and missing in appendix
+        assert 'zh-TW/' not in appendix and 'en/' not in appendix
+
+
+def test_dossier_bibliography_does_not_claim_an_excluded_work_is_cited():
+    bib = (DOCS / 'example-topic-dossier.bib').read_text(encoding='utf-8')
+    # The historical run retrieved Zeng, but neither dossier cites it.
+    for suffix in ('md', 'zh-TW.md'):
+        assert 'Zeng' not in (DOCS / f'example-topic-dossier.{suffix}').read_text(encoding='utf-8')
+    comment, _, entries = bib.partition('@')
+    assert 'Zeng' not in entries
+    assert not re.search(r'Zeng[^@]+cited in the dossier', comment)
+    # The file list now reports 13 records with DOIs. Check local identifiers,
+    # without inferring that a resolver or the papers were consulted.
+    identifiers = re.findall(r'^  doi\s*=\s*\{(10\.\d+/[^}]+)\}', entries, re.M)
+    assert len(identifiers) == len(set(identifiers)) == 13
+
+
+def test_dossier_author_names_match_the_doi_records():
+    # Offline regression for the author fields corrected against Crossref.
+    bib = (DOCS / 'example-topic-dossier.bib').read_text(encoding='utf-8')
+    entries = {entry.split(',', 1)[0]: entry for entry in re.split(r'@\w+\{', bib)[1:]}
+    for key, doi, expected in (
+        ('khaki2025negotiator', '10.1080/10447318.2025.2495117',
+         {0: 'Mouri Zadeh Khaki, Ahmad'}),
+        ('ravindran2025conversational', '10.2166/wpt.2025.129', {5: 'Cwiertny, David'}),
+        ('christenson2026groundwater', '10.1111/gwat.70067', {1: 'McCoy, Kurt'}),
+        ('sajja2025bibliometric', '10.31223/x5sm61', {1: 'Xiong, Shirley'}),
+        ('lei2025disaster', '10.18653/v1/2025.findings-acl.750',
+         {2: 'Li, Weiyu', 4: 'Wang, Qi R.'}),
+    ):
+        assert '{' + doi + '}' in entries[key]
+        authors = re.search(r'author\s*=\s*\{(.+)\}', entries[key]).group(1).split(' and ')
+        for index, name in expected.items():
+            assert authors[index] == name, key
+    for suffix in ('md', 'zh-TW.md'):
+        text = (DOCS / f'example-topic-dossier.{suffix}').read_text(encoding='utf-8')
+        assert 'Mouri Zadeh Khaki et al. 2025' in text

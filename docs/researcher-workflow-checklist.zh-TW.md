@@ -21,16 +21,16 @@ checklist 對應這個 setup。
 - [ ] Word / LaTeX / Markdown：論文草稿。
 - [ ] Claude / Codex / Antigravity：AI 輔助研究工作。
 
-然後對照下面安裝對應的 skill。
+只想找文獻時，可先用 Codex 或 Claude Code 已有的工具，依[第一階段的證據紀錄方式](pipeline.zh-TW.md#1-找文獻)保留來源版本、實際閱讀範圍與未解決的問題。以下整合都可選用。
+
+若使用 Claude Code，以 `claude plugin marketplace add WenyuChiou/ai-research-skills` 加入市集一次。下方的文獻流程會用到 `research-workspace` 中的技能，可用 `claude plugin install research-workspace@ai-research-skills` 安裝。Python 套件另提供 CLI。已有的技能可略過，其他平台請見[安裝指南](install.zh-TW.md)。
 
 ## Zotero + Obsidian
 
-安裝：
+安裝 CLI 前，請先[啟用 Python 3.10 以上的虛擬環境](setup-guide.zh-TW.md#hub-venv)。
 
 ```bash
-claude plugin marketplace add WenyuChiou/ai-research-skills
-claude plugin install research-workspace@ai-research-skills
-pip install research-hub-pipeline
+python -m pip install research-hub-pipeline
 research-hub setup --persona researcher
 research-hub doctor
 ```
@@ -65,8 +65,6 @@ claude plugin install zotero-skills@ai-research-skills
 安裝：
 
 ```bash
-claude plugin marketplace add WenyuChiou/ai-research-skills
-claude plugin install research-workspace@ai-research-skills
 pip install "research-hub-pipeline[playwright]"
 research-hub setup        # 互動時選 analyst persona（無 Zotero）
 research-hub notebooklm login --auto-detect
@@ -92,8 +90,6 @@ verified sources -> literature-triage-matrix
 安裝：
 
 ```bash
-claude plugin marketplace add WenyuChiou/ai-research-skills
-claude plugin install research-workspace@ai-research-skills
 pip install "research-hub-pipeline[playwright]"
 research-hub setup        # researcher persona
 research-hub notebooklm login --auto-detect
@@ -110,8 +106,6 @@ research-hub notebooklm login --auto-detect
 先裝 `research-hub`：
 
 ```bash
-claude plugin marketplace add WenyuChiou/ai-research-skills
-claude plugin install research-workspace@ai-research-skills
 pip install "research-hub-pipeline[playwright]"
 research-hub setup        # researcher persona
 research-hub notebooklm login --auto-detect
@@ -133,14 +127,15 @@ Zotero collection -> Obsidian 論文筆記
 Obsidian cluster -> NotebookLM source bundle
 NotebookLM brief -> verifier
 verified sources -> literature matrix
-literature matrix -> 論文 claim
+文獻比較表 -> 逐項核對實際讀過的來源版本與章節 -> 起草有證據支持的主張
 ```
 
 ## 寫論文中
 
-安裝：
+下方流程會用到 `research-workspace` 中的 `paper-memory-builder`，寫作與審稿則由寫作外掛提供。只需安裝會用到的外掛。
 
 ```bash
+claude plugin install research-workspace@ai-research-skills
 claude plugin install academic-writing-skills@ai-research-skills
 ```
 
@@ -161,7 +156,7 @@ manuscript + figures -> paper-memory-builder
 
 ## 多 AI assistant
 
-裝其中一個或兩個：
+若要用 `research-hub-multi-ai` 分配工作，請先用 `claude plugin install research-workspace@ai-research-skills` 安裝 `research-workspace`。直接委派只需要選定的委派外掛與對應 CLI。依需要安裝其中一個或兩個。
 
 ```bash
 claude plugin install codex-delegate@ai-research-skills
@@ -176,7 +171,7 @@ claude plugin install antigravity-delegate@ai-research-skills
 
 ## 最小建議
 
-- [ ] 大部分研究者：裝 `research-workspace`（含 13 個）+ `academic-writing-skills`。
+- [ ] 從文獻整理到起草論文可用 `research-workspace` 和 `academic-writing-skills`。
 - [ ] Zotero 重度使用者：再加 `zotero-skills`。
 - [ ] Coding 重度使用者：再加 `codex-delegate`。
 - [ ] 有邊界的機械性 Antigravity 使用者：再加 `antigravity-delegate`。

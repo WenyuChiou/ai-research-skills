@@ -302,22 +302,35 @@ re-reading the manuscript each time.
 | `figures.yml` | Figure inventory with `file`, `panels`, `key_numbers`, `supports_claims` cross-references. `file:` accepts sentinel values like `embedded-in-manuscript` (v0.3.16+) for Word-based workflows with no separable figure source files. |
 | `revision_history.yml` | Append-only audit trail of which claims were added / changed / dropped each revision round. |
 
-An abstract-level example built around Kizilkaya et al. 2025
-(*"Toward HydroLLM"*) — cross-linked to the
-[`example-topic-dossier.bib`](example-topic-dossier.bib) entry — ships
-as:
+<a id="hub-file-check"></a>
 
-- [`example-paper-memory-claims.yml`](example-paper-memory-claims.yml)
-- [`example-paper-memory-figures.yml`](example-paper-memory-figures.yml)
+### Check the three example files in Research Hub
 
-The claims file demonstrates the `gap` status + `gap_reason` pattern
-(claim C5 — scope limitation that the abstract alone cannot back).
-The figures file demonstrates the `embedded-in-manuscript` sentinel.
+For *Toward HydroLLM*, start with the [catalog record](example-topic-dossier.bib)
+(`kizilkaya2025hydrollm`). In [claims](example-paper-memory-claims.yml), C1 is
+a draft about the title. C2–C5 are questions to check against the full paper.
+The [figure inventory](example-paper-memory-figures.yml) stays empty until
+you inspect the manuscript. If a figure supports a claim, record the link in
+both `supports_claims` and `figure_or_table`.
 
-A real `paper-memory-builder` run against the full Kizilkaya 2025
-manuscript (not just the abstract) would replace these abstract-level
-claims with more granular Methods / Results claims and populate
-`figures[].file` with concrete paths from a `figures/` directory.
+If your Hub build offers **Evidence → Import research files**, start in a project with no existing paper folder. In `docs/`, select `example-paper-memory-claims.yml`, `example-paper-memory-figures.yml` and `example-topic-dossier.bib` together. Expect 5 claims, 4 gaps and 1 draft. Check the project and filenames before **Confirm import**. The original files stay in place. Hub keeps copies in the selected project, rewrites file references in the working copies and checks their versions. Submission readiness should flag C2–C5. This does not evaluate the paper or create workspace claims.
+
+To inspect files without importing them, cancel at the preview or use the CLI.
+First check that `research-hub-check-claims --help` lists `--strict` and `--figures-file`,
+and `research-hub-check-figures --help` lists `--strict` and `--claims-file`.
+If a command or flag is missing, [activate a virtual environment](setup-guide.md#hub-venv),
+run `python -m pip install -U research-hub-pipeline` and check again.
+
+Run both checks from the catalog root.
+The evidence root defaults to the YAML directory (`docs/`). These commands
+check files and links. Read the source before marking a claim supported.
+If the bibliography’s SHA-256 differs from C1’s, review the changes and recheck the title
+before updating `artifact_digests`.
+
+```sh
+research-hub-check-claims --strict --figures-file docs/example-paper-memory-figures.yml docs/example-paper-memory-claims.yml
+research-hub-check-figures --strict --claims-file docs/example-paper-memory-claims.yml docs/example-paper-memory-figures.yml
+```
 
 ---
 
