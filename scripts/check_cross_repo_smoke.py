@@ -153,9 +153,26 @@ def run_installed_probe() -> list[str]:
             encoding="utf-8",
         )
         ms_p = root / "manuscript.md"
-        ms_p.write_text("# Smoke Test\n\nObserved AUC of 0.9 on holdout split.\n", encoding="utf-8")
+        ms_p.write_text("# Smoke Test\n\nOur evaluation observed AUC of 0.9 on the holdout split. Figure 1 summarizes the workflow.\n", encoding="utf-8")
         state_p = root / "manuscript_state.json"
-        state_p.write_text(json.dumps({"schema_version": "1.1", "project": {"id": "smoke-proj", "title": "Smoke"}, "artifacts": [], "authority_sources": [], "contract": {"questions": []}, "alignment": [], "issues": [], "release": {"status": "WORKING"}}), encoding="utf-8")
+        state_p.write_text(
+            json.dumps({
+                "schema_version": "1.1",
+                "project": {"id": "smoke-proj", "title": "Smoke", "archetype": "empirical"},
+                "artifacts": [{"id": "main", "path": "manuscript.md", "role": "main_manuscript", "status": "ACTIVE", "required_for_release": True}],
+                "authority_sources": [{"id": "s1", "kind": "verified_primary_evidence", "path_or_reference": "results/main.json", "scope": ["results"], "status": "VERIFIED", "last_verified": "2026-12-20"}],
+                "contract": {"gap": "g", "task": "t", "outcomes": [], "questions": [{"id": "Q1", "text": "Does coupling improve AUC?", "lock": "SEMANTIC"}], "contribution": "c", "nonclaims": []},
+                "semantic_locks": [],
+                "terminology": [],
+                "facts": [],
+                "alignment": [{"question_id": "Q1", "method": "ABM", "evidence": "results/main.json", "result": "AUC=0.9", "interpretation": "gain", "limitation": "pilot", "contribution": "demo", "status": "VERIFIED"}],
+                "dimensions": [],
+                "decisions": [],
+                "issues": [],
+                "release": {"status": "WORKING", "candidate_artifact_ids": ["main"], "required_checks": []},
+            }),
+            encoding="utf-8",
+        )
 
         ca = subprocess.run(["research-hub", "context", "check-analysis", "--project", str(root), "--write-report", ".research/analysis_audit.json", "--json"], env=env, capture_output=True, text=True, encoding="utf-8", timeout=30)
         if ca.returncode != 0:
