@@ -8,7 +8,7 @@
 
 **本目录收录 18 个开放的 `SKILL.md` 模块，供研究生、博士后和科研支持人员使用。**
 
-本页的图解说明研究流程。另行安装的本地工作台可参考 [Research Hub 实际界面（预览版，英文）](https://github.com/WenyuChiou/research-hub/blob/8ce9488995c3a98477457d6ea16aef08785268fb/README.md#workspace-preview)。
+本页的图解说明研究流程。另行安装的本地工作台可参考 [Research Hub 实际界面（预览版，英文）](https://github.com/WenyuChiou/research-hub/blob/917ecfd25c7753d03f25d2dd67860fceac6bd497/README.md#workspace-preview)。
 
 [![Claude Code](docs/img/logos/claude-code.svg)](docs/install.md)
 [![OpenAI Codex](docs/img/logos/codex.svg)](docs/install.md)
