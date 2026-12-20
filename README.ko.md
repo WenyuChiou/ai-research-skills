@@ -8,7 +8,7 @@
 
 **대학원생, 박사후연구원 및 연구 지원 인력을 위한 오픈 `SKILL.md` 모듈 18개를 모은 카탈로그입니다.**
 
-이 페이지의 그림은 연구 절차를 보여 줍니다. 별도로 설치하는 로컬 작업 공간은 [Research Hub 실제 화면(미리보기 버전, 영문)](https://github.com/WenyuChiou/research-hub/blob/8ca7099cd84c934c7e5512d0fde9a4fe80308ddf/README.md#workspace-preview)에서 확인하세요.
+이 페이지의 그림은 연구 절차를 보여 줍니다. 별도로 설치하는 로컬 작업 공간은 [Research Hub 실제 화면(미리보기 버전, 영문)](https://github.com/WenyuChiou/research-hub/blob/009c280394965ef9655b4abbf09c7b2d2febecf3/README.md#workspace-preview)에서 확인하세요.
 
 [![Claude Code](docs/img/logos/claude-code.svg)](docs/install.md)
 [![OpenAI Codex](docs/img/logos/codex.svg)](docs/install.md)

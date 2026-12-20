@@ -118,14 +118,14 @@ claude plugin install antigravity-delegate@ai-research-skills
 ### Companion skills (optional)
 
 Repos: [research-talk-coach](https://github.com/WenyuChiou/research-talk-coach) (`v1.0.0`),
-[technical-visual-explainer](https://github.com/WenyuChiou/technical-visual-explainer) (`v1.1.2`)
+[technical-visual-explainer](https://github.com/WenyuChiou/technical-visual-explainer) (`v1.2.0`)
 
 Install with `--with-companions` (`-WithCompanions` on Windows) via `scripts/deploy.sh` / `scripts/deploy.ps1` (see [install.md](install.md)):
 
 | Skill | Use when | Direct skill link |
 |---|---|---|
 | `research-talk-coach` | You need to turn a research paper into audience-ready slides, full speaking scripts, and rehearsal/Q&A coaching. | [SKILL.md](https://github.com/WenyuChiou/research-talk-coach/blob/main/skills/research-talk-coach/SKILL.md) |
-| `technical-visual-explainer` | You need 4-step hybrid concept/architecture diagrams (`SVG`/`.drawio`), progressive talk sequences, or domain-routed paper plots and tables. | [SKILL.md](https://github.com/WenyuChiou/technical-visual-explainer/blob/main/skills/technical-visual-explainer/SKILL.md) |
+| `technical-visual-explainer` | You need 4-step hybrid concept/architecture diagrams (`SVG`/`.drawio`), progressive talk sequences, domain-routed paper plots/tables, or read-only `.paper/figures.yml` batch visual & CVD preflight (`audit_figures_manifest.py`). | [SKILL.md](https://github.com/WenyuChiou/technical-visual-explainer/blob/main/skills/technical-visual-explainer/SKILL.md) |
 
 ## Which Tool for Which Task?
 
@@ -157,6 +157,8 @@ Each task has one primary owner so handoffs do not overlap. External optional to
 | `research-analysis-verifier` (`check-analysis`) | Stage 4–6 checks for split leakage, impossible statistics, run provenance, and figure numbers → `.research/analysis_audit.json` | Edit manuscript prose |
 | `paper-memory-builder` | Lock `.paper/claims.yml` and `.paper/figures.yml` before drafting | Verify raw data or experiment code |
 
+*Cross-OS SHA-256 note: add `* text=auto eol=lf` in `.gitattributes` for shared empirical projects so Windows/macOS/Linux compute identical input hashes across `.research/analysis_audit.json` and `.paper/figures.yml`.*
+
 ### 4. Figures & tables (4-way split)
 
 | Tool | Use when | Typical output | Don't use it to |
@@ -172,7 +174,7 @@ Each task has one primary owner so handoffs do not overlap. External optional to
 
 | Tool | Use when |
 |---|---|
-| `academic-writing-skills` (`v2.4.0`) | Extended outlines, drafting/revising paragraphs, terminology and flow checks, and reviewer response letters |
+| `academic-writing-skills` (`v2.5.0`) | Extended outlines, drafting/revising paragraphs, terminology and flow checks, empirical submission gating (`--require-analysis-audit` / `.research/analysis_audit.json`), and reviewer response letters |
 | `paper-review` | Review-only scientific critique memo (no direct manuscript edits), with discipline overlays and round checks |
 | `manuscript-delegate-pass` *(external optional)* | Delegate a scoped block edit/check to another model with SHA-256 prepare → verify |
 | Hub `project submission-readiness` | Read-only 5-pillar pre-submission readiness check (waivers bound to current snapshot) |

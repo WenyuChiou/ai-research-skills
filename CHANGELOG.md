@@ -15,6 +15,20 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.10.0] - 2026-12-20
+
+### Added
+
+- Added cross-repo closed-loop contract smoke checker (`scripts/check_cross_repo_smoke.py`), shared 14-vector unsafe path fixture (`tests/fixtures/unsafe_paths_vectors.json`), and unit suite (`tests/test_cross_repo_smoke.py`) supporting offline CI checks and `--installed` isolated temp-dir probes (`RESEARCH_HUB_NO_ZOTERO=1`).
+- Added a cross-OS `.gitattributes` (`* text=auto eol=lf`) SHA-256 reproducibility note in `docs/skill-directory{,.zh-TW}.md`.
+
+### Changed
+
+- Synchronized `.claude-plugin/marketplace.json` (`1.10.0`), `catalog/skills.yml` (`research-hub-pipeline>=1.15.0`, updated `technical-visual-explainer` companion `1.2.0` @ `3b88776270f09665a0bf17198e3e69086bdc6714`), `test-corpus/integration/manifest-observations.json`, `tests/test_hub_source_acceptance.py`, `tests/test_install_contract.py`, `tests/test_academic_manifest_observation.py`, all 5 localized README preview links, `docs/accepted-source-verification.md`, `docs/skill-directory{,.zh-TW}.md`, `docs/glossary{,.zh-TW}.md`, and `docs/verification{,.zh-TW}.md` for the Phase 2 closed-loop releases:
+  - `research-hub` / `research-workspace` `v1.15.0` / `0.5.67` (`009c2803`, PR #367, PyPI `research-hub-pipeline==1.15.0`)
+  - `academic-writing-skills` `v2.5.0` (`c9ea3309`, PR #73)
+  - `technical-visual-explainer` `v1.2.0` (`3b887762`, PR #7)
+
 ## [1.9.15] - 2026-12-19
 
 ### Added
@@ -2644,7 +2658,8 @@ Pinning `marketplace.json` plugin `ref` to `v0.1.0` is deferred — see
   matching, default-branch ↔ marketplace `ref` matching.
 - `LICENSE` — MIT.
 
-[Unreleased]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.9.15...HEAD
+[Unreleased]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.10.0...HEAD
+[1.10.0]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.9.15...v1.10.0
 [1.9.15]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.9.14...v1.9.15
 [1.9.14]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.9.13...v1.9.14
 [1.9.13]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.9.12...v1.9.13

@@ -4,15 +4,15 @@
 > catalog、marketplace、install 或 routing surface。下方 Gemini 指令只保留為歷史
 > 證據。目前 machine-readable 狀態是 catalog v4 與選配 `agent-collab-harness`。
 
-**目前 catalog 同步：** 2026-12-19，對應 catalog 1.9.15 文件。
+**目前 catalog 同步：** 2026-12-20，對應 catalog 1.10.0 文件。
 機器可讀狀態以 [`catalog/skills.yml`](../catalog/skills.yml) 為準：
 5 個 plugin、18 個 active skills 另登記 2 個選配伴隨技能（`technical-visual-explainer`
-`v1.1.2`、`research-talk-coach` `v1.0.0`）；`research-workspace` 有 13 個 skills，
+`v1.2.0`、`research-talk-coach` `v1.0.0`）；`research-workspace` 有 13 個 skills，
 包含 `research-workflow-orchestrator` 與 `research-analysis-verifier`；16 個 skill 是 T1，
-`research-workflow-orchestrator` 與 `antigravity-delegate` 是 T2。這次 2026-12-19 同步納入
-`research-hub` / `research-workspace`（`v1.14.0` / `0.5.66`，`8ca7099c`，PR #365）、
-`technical-visual-explainer`（`v1.1.2`，`854b3f8`，PR #6）、`agent-collab-skills` PR #13（`bce24870`）、
-Stage 5–6 對照表、7 大場景工具分工總表與 `yaml.safe_load` frontmatter 漂移檢查。
+`research-workflow-orchestrator` 與 `antigravity-delegate` 是 T2。這次 2026-12-20 同步納入
+Phase 2 閉環接線：`research-hub` / `research-workspace`（`v1.15.0` / `0.5.67`，`009c2803`，PR #367）、
+`academic-writing-skills`（`v2.5.0`，`c9ea3309`，PR #73）、`technical-visual-explainer`
+（`v1.2.0`，`3b887762`，PR #7），以及跨倉合約冒煙腳本（`scripts/check_cross_repo_smoke.py`）。
 
 下方保留 point-in-time 歷史稽核證據，包含 2026-05-09 archived
 `gemini-delegate` checks。
@@ -24,6 +24,13 @@ Stage 5–6 對照表、7 大場景工具分工總表與 `yaml.safe_load` frontm
 完整逐項命令、預期、實際輸出與證據路徑見英文版 [verification.md](verification.md)。本檔提供中文使用者的快速摘要與本次 pass 變更紀錄。
 
 [`catalog/skills.yml`](../catalog/skills.yml) 的 `verified_on` 欄位是機器可讀的真實來源。
+
+## 2026-12-20 — v1.10.0 Phase 2 閉環接線與跨倉冒煙守衛（T1）
+
+- **`research-hub` / `research-workspace`（`v1.15.0` / `0.5.67`，commit `009c2803`，PR #367，PyPI `research-hub-pipeline==1.15.0`）：** 保留 `schema_version = "analysis_verifier.v1"` 並新增快照溯源欄位（`project_id`、`project_scopes`、1 MiB 流式 SHA-256 + `size` 之 `inputs_manifest`、`inputs_digest`、`discovery`），強化 `FIGURES.HASH_MISMATCH` 與缺失／越界引用 fail-closed、同步雙份 schema、提供相容 AWS `<2.5.0` 與 `>=2.5.0` 的 `WritingAdapter.manuscript_check` 及 `workspace manuscript check` 審計參數（`31/31` 跨平台 CI + Greptile Review 全綠）。
+- **`academic-writing-skills`（`v2.5.0`，commit `c9ea3309`，PR #73）：** 新增純標準函式庫 `audit_analysis_report.py`（`ANALYSIS001`–`ANALYSIS006`）並接入三語系位元組一致的 `manuscript_check.py` 與平鋪 shim（`install_flat_host_shims.py`），嚴格阻斷空審計／SKIP／空快照、支援逐碼 `--analysis-accept-warn`、要求顯式 `--project-root` 與有效 `project_scopes`（`192` 檔 adapter、`64` 語系檢查、Greptile `4/5`）。
+- **`technical-visual-explainer`（`v1.2.0`，commit `3b887762`，PR #7）：** 新增只讀 `audit_figures_manifest.py`，支援缺 PyYAML exit 2、不安全路徑／Windows junction 拒絕、流式 SHA-256 核驗、全內嵌／不支援副檔名 `NO_CHECKS` exit 1 與顯式 `palette` 色盲檢測（`PAL001`，`12/12` 單元 + `55/55` evals）。
+- **目錄驗證：** 新增 `scripts/check_cross_repo_smoke.py`、`tests/fixtures/unsafe_paths_vectors.json` 與 `tests/test_cross_repo_smoke.py`；通過 10 場景 Phase 2 E2E（`10/10 PASS`）與 CloudCoFable Round 2 **`GO`**。
 
 ## 2026-12-19 — v1.9.15 生態系發佈同步、伴隨技能登記、工具分工總表與 Frontmatter 守衛（T1）
 

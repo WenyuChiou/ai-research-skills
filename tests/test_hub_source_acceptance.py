@@ -67,10 +67,10 @@ def test_hub_cache_observation_is_exact_and_fail_closed():
     marketplace = read('.claude-plugin/marketplace.json')
     observations = read('test-corpus/integration/manifest-observations.json')
     hub = next(r for r in observations['observations'] if r['repo_url'].endswith('/research-hub'))
-    assert hub['plugin'] == {'name': 'research-workspace', 'version': '0.5.66'}
-    assert hub['commit'] == '8ca7099cd84c934c7e5512d0fde9a4fe80308ddf'
-    assert hub['tree'] == 'e98ef6a985709c646c09ba191cc93ddb9058fd02'
-    assert hub['manifest_blob'] == 'da16268536b8c4ec9e2da1363bca60f9dad34ad1'
+    assert hub['plugin'] == {'name': 'research-workspace', 'version': '0.5.67'}
+    assert hub['commit'] == '009c280394965ef9655b4abbf09c7b2d2febecf3'
+    assert hub['tree'] == 'd5f825d63bf8d08ebc29eb019fc13028725c2bd5'
+    assert hub['manifest_blob'] == '02ec554210590db7249a9b17072c418bc6987ba4'
     plugin = next(p for p in marketplace['plugins'] if p['name'] == 'research-workspace')
     assert plugin['version'] == hub['plugin']['version']
     assert plugin['source']['ref'] == hub['ref'] == 'master'

@@ -1,0 +1,19 @@
+{
+  "description": "Shared unsafe relative path vectors exercised identically across research-hub, technical-visual-explainer, academic-writing-skills, and ai-research-skills.",
+  "unsafe_paths": [
+    "../outside.csv",
+    "data/../../outside.csv",
+    "/etc/passwd",
+    "C:/Windows/win.ini",
+    "C:\\Windows\\win.ini",
+    "data\\train.csv",
+    "data//train.csv",
+    "data/./train.csv",
+    "data/CON.csv",
+    "data/nul.json",
+    "data/file.csv.",
+    "data/file.csv:stream",
+    "data/file\n.csv",
+    ""
+  ]
+}

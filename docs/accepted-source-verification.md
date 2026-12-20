@@ -128,19 +128,24 @@ lineage from the canonical source before adding a real observation. The Zotero
 `eaabcb7b42c437f8cf052b4079d44001f2228a60`; GitHub Release `v0.4.0` published on
 2026-12-18; historical accepted baseline remains `0.3.1`). The earlier Hub
 0.5.10 observation and accepted source reviews through 0.5.20 are preserved in
-the Hub source history. The active Hub 0.5.66 record (`research-hub` `v1.14.0`,
-PR #365, PyPI `research-hub-pipeline==1.14.0`) is a manifest-only
-observation at commit `8ca7099cd84c934c7e5512d0fde9a4fe80308ddf`, with tree
-`e98ef6a985709c646c09ba191cc93ddb9058fd02` and plugin manifest blob
-`da16268536b8c4ec9e2da1363bca60f9dad34ad1`, not a renewed accepted-source
+the Hub source history. The active Hub 0.5.67 record (`research-hub` `v1.15.0`,
+PR #367, PyPI `research-hub-pipeline==1.15.0`) is a manifest-only
+observation at commit `009c280394965ef9655b4abbf09c7b2d2febecf3`, with tree
+`d5f825d63bf8d08ebc29eb019fc13028725c2bd5` and plugin manifest blob
+`02ec554210590db7249a9b17072c418bc6987ba4`, not a renewed accepted-source
 review. The accepted Hub baseline remains 0.5.20, and the floating installation
 ref remains `master`. No source-content or host-loading acceptance is renewed.
 
-The current academic-writing-skills 2.4.0 cache observation follows `main`
+The current academic-writing-skills 2.5.0 cache observation follows `main`
+at commit `c9ea3309848952de686d35ae8d4f27f178399932`, tree
+`fe741908a7710c80c1fe1a6c93624e806ca67703` and plugin manifest blob
+`b9975d9d7c3b6ca39d494eb6af345db507f78b89`. The accepted snapshot remains
+1.3.24. This refresh covers only the manifest.
+
+The previous academic-writing-skills 2.4.0 cache observation followed `main`
 at commit `b2252a859affb15ffb4bf3a86b6e077a2ebb82ef`, tree
 `d0ea5a46e4a14679891326ff23e50b8490a8b68f` and plugin manifest blob
-`5126babf9a95fee6523b2f4e76458abcc2dcb929`. The accepted snapshot remains
-1.3.24. This refresh covers only the manifest.
+`5126babf9a95fee6523b2f4e76458abcc2dcb929`.
 
 The previous academic-writing-skills 2.3.0 cache observation was bound to commit
 `4ef6aea5486633ff0883f6116700d4df5ff0865a`, tree
