@@ -18,13 +18,13 @@
       "repo_url": "https://github.com/WenyuChiou/research-hub",
       "plugin": {
         "name": "research-workspace",
-        "version": "0.5.65"
+        "version": "0.5.66"
       },
       "ref": "master",
-      "commit": "cdc9b017690f3c18318e22e38986e952de273cf6",
-      "tree": "79f84e4566e25740a7d26fc36a3af0ebd614b968",
-      "manifest_blob": "ee361a6dd70c83b47ea99956332511fc3b326deb",
-      "manifest_text": "{\n  \"name\": \"research-workspace\",\n  \"description\": \"13 research-hub skills, including empirical data/model/figure verification, a resumable human-in-the-loop workflow orchestrator, literature triage, context compression, project orientation, research design, verified multi-agent routing, NotebookLM brief verification, paper memory and summaries, Zotero curation, gap-to-topic decisions, and the research-hub CLI operator. Auto-discovered from skills/<name>/SKILL.md.\",\n  \"version\": \"0.5.65\",\n  \"author\": {\n    \"name\": \"Wenyu Chiou\"\n  },\n  \"homepage\": \"https://github.com/WenyuChiou/research-hub\",\n  \"repository\": \"https://github.com/WenyuChiou/research-hub\",\n  \"license\": \"MIT\",\n  \"keywords\": [\"research\", \"zotero\", \"obsidian\", \"notebooklm\", \"literature-review\", \"academic\"]\n}\n",
+      "commit": "8ca7099cd84c934c7e5512d0fde9a4fe80308ddf",
+      "tree": "e98ef6a985709c646c09ba191cc93ddb9058fd02",
+      "manifest_blob": "da16268536b8c4ec9e2da1363bca60f9dad34ad1",
+      "manifest_text": "{\n  \"name\": \"research-workspace\",\n  \"description\": \"13 research-hub skills, including empirical data/model/figure verification, a resumable human-in-the-loop workflow orchestrator, literature triage, context compression, project orientation, research design, verified multi-agent routing, NotebookLM brief verification, paper memory and summaries, Zotero curation, gap-to-topic decisions, and the research-hub CLI operator. Auto-discovered from skills/<name>/SKILL.md.\",\n  \"version\": \"0.5.66\",\n  \"author\": {\n    \"name\": \"Wenyu Chiou\"\n  },\n  \"homepage\": \"https://github.com/WenyuChiou/research-hub\",\n  \"repository\": \"https://github.com/WenyuChiou/research-hub\",\n  \"license\": \"MIT\",\n  \"keywords\": [\"research\", \"zotero\", \"obsidian\", \"notebooklm\", \"literature-review\", \"academic\"]\n}\n",
       "scope": "manifest-only; not accepted-source or published-release verification"
     },
     {

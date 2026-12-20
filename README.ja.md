@@ -8,7 +8,7 @@
 
 **大学院生・ポスドク・研究支援スタッフ向けに、18 のオープンな `SKILL.md` モジュールをまとめたカタログです。**
 
-このページの図は研究の流れを示しています。別途インストールするローカル作業環境の画面は [Research Hub のスクリーンショット（プレビュー版、英語）](https://github.com/WenyuChiou/research-hub/blob/917ecfd25c7753d03f25d2dd67860fceac6bd497/README.md#workspace-preview)で確認できます。
+このページの図は研究の流れを示しています。別途インストールするローカル作業環境の画面は [Research Hub のスクリーンショット（プレビュー版、英語）](https://github.com/WenyuChiou/research-hub/blob/8ca7099cd84c934c7e5512d0fde9a4fe80308ddf/README.md#workspace-preview)で確認できます。
 
 [![Claude Code](docs/img/logos/claude-code.svg)](docs/install.md)
 [![OpenAI Codex](docs/img/logos/codex.svg)](docs/install.md)
@@ -97,6 +97,6 @@ powershell -ExecutionPolicy Bypass -File .\ai-research-skills\scripts\deploy.ps1
 | 分野 | 概要とリンク |
 |---|---|
 | **ワークフローと実例** | 8 段階の入出力仕様・実例・チェックリスト — [Pipeline](docs/pipeline.md) · [Examples](docs/examples.md) · [Checklist](docs/researcher-workflow-checklist.md) |
-| **スキル一覧と導入手順** | 全スキル詳細・CLI オプション・Zotero/Obsidian/NotebookLM 設定 — [Skill Directory](docs/skill-directory.md) · [Install Guide](docs/install.md) · [Setup Guide](docs/setup-guide.md) |
+| **スキル一覧と導入手順** | 全スキル詳細・ツール使い分け・CLI オプション・Zotero/Obsidian/NotebookLM 設定 — [Skill Directory](docs/skill-directory.md) · [Which Tool?](docs/skill-directory.md#which-tool-for-which-task) · [Install Guide](docs/install.md) · [Setup Guide](docs/setup-guide.md) |
 | **設計思想と安全ゲート** | Zotero 書込・主張確定・投稿前は研究者が承認 — [Builders Guide](docs/for-agent-harness-builders.md) · [Runtime Contract](docs/runtime-contract.md) · [Changelog](CHANGELOG.md) · [MIT License](LICENSE) |
 | **検証範囲と限界** | 全 5 プラグイン・18 スキルを収録。静的検査はライブホスト動作を保証せず、月次の読み取り専用チェックで人手検証日は更新されません。未解決事項は人手確認が必要です — [Verification Report](docs/verification.md) |

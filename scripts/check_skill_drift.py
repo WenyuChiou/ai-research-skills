@@ -51,6 +51,10 @@ CHANGELOG = ROOT / "CHANGELOG.md"
 CACHE_ROOT = Path.home() / ".claude" / "plugins" / "cache" / "ai-research-skills"
 INSTALLED_PLUGINS_JSON = Path.home() / ".claude" / "plugins" / "installed_plugins.json"
 SKILLS_DIR = Path.home() / ".claude" / "skills"
+DEPLOYED_SKILL_DIRS = (
+    Path.home() / ".agents" / "skills",
+    Path.home() / ".codex" / "skills",
+)
 _UNSET = object()
 
 _HEADING = re.compile(r"^## \[(\d+\.\d+\.\d+)\]", re.MULTILINE)
@@ -430,6 +434,65 @@ def check_changelog(report):
     return 0
 
 
+def _parse_frontmatter(path: Path) -> tuple[dict | None, str | None]:
+    text = path.read_text(encoding="utf-8")
+    if not text.startswith("---\n") and not text.startswith("---\r\n"):
+        return None, "missing opening YAML frontmatter delimiter"
+    parts = re.split(r"^---\s*$", text, maxsplit=2, flags=re.MULTILINE)
+    if len(parts) < 3:
+        return None, "missing closing YAML frontmatter delimiter"
+    try:
+        data = yaml.safe_load(parts[1])
+    except yaml.YAMLError as exc:
+        first_line = str(exc).splitlines()[0] if str(exc) else type(exc).__name__
+        return None, f"invalid YAML frontmatter ({first_line})"
+    if not isinstance(data, dict):
+        return None, "frontmatter must be a YAML mapping"
+    for field in ("name", "description"):
+        val = data.get(field)
+        if not isinstance(val, str) or not val.strip():
+            return None, f"frontmatter missing non-empty '{field}'"
+    return data, None
+
+
+def check_installed_frontmatter(report, skill_dirs=None, catalog_path: Path = CATALOG):
+    """Validate YAML frontmatter for deployed core + companion SKILL.md files."""
+    if skill_dirs is None:
+        skill_dirs = DEPLOYED_SKILL_DIRS
+    catalog = _load_yaml(catalog_path)
+    expected_names = {skill["name"] for _, skill in _iter_skills(catalog)}
+    for companion in catalog.get("companions") or []:
+        if isinstance(companion, dict) and companion.get("name"):
+            expected_names.add(companion["name"])
+
+    existing_dirs = [Path(d) for d in skill_dirs if Path(d).is_dir()]
+    if not existing_dirs:
+        report.append("[frontmatter] skipped — no deployed skill directories found.")
+        return 0
+
+    checked = 0
+    errors = []
+    for base in existing_dirs:
+        for name in sorted(expected_names):
+            skill_md = base / name / "SKILL.md"
+            if not skill_md.is_file():
+                continue
+            checked += 1
+            try:
+                _, err = _parse_frontmatter(skill_md)
+            except OSError as exc:
+                err = f"unreadable ({type(exc).__name__})"
+            if err:
+                errors.append(f"{skill_md}: {err}")
+
+    if errors:
+        report.append(f"[frontmatter] {len(errors)} invalid SKILL.md frontmatter file(s):")
+        report.extend(f"          {e}" for e in errors)
+        return len(errors)
+    report.append(f"[frontmatter] OK — {checked} deployed SKILL.md file(s) passed yaml.safe_load.")
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser(description="Monthly drift sweep for ai-research-skills (report-only).")
     ap.add_argument("--strict", action="store_true", help="exit 1 if any drift is found")
@@ -442,6 +505,7 @@ def main():
     drift += check_cache_versions(report)
     drift += check_installed_plugins_json(report)
     drift += check_skills_dir_layout(report)
+    drift += check_installed_frontmatter(report)
     drift += check_verified_on(report, args.max_age_days)
     drift += check_changelog(report)
 

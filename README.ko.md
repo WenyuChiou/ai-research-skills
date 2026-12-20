@@ -8,7 +8,7 @@
 
 **대학원생, 박사후연구원 및 연구 지원 인력을 위한 오픈 `SKILL.md` 모듈 18개를 모은 카탈로그입니다.**
 
-이 페이지의 그림은 연구 절차를 보여 줍니다. 별도로 설치하는 로컬 작업 공간은 [Research Hub 실제 화면(미리보기 버전, 영문)](https://github.com/WenyuChiou/research-hub/blob/917ecfd25c7753d03f25d2dd67860fceac6bd497/README.md#workspace-preview)에서 확인하세요.
+이 페이지의 그림은 연구 절차를 보여 줍니다. 별도로 설치하는 로컬 작업 공간은 [Research Hub 실제 화면(미리보기 버전, 영문)](https://github.com/WenyuChiou/research-hub/blob/8ca7099cd84c934c7e5512d0fde9a4fe80308ddf/README.md#workspace-preview)에서 확인하세요.
 
 [![Claude Code](docs/img/logos/claude-code.svg)](docs/install.md)
 [![OpenAI Codex](docs/img/logos/codex.svg)](docs/install.md)
@@ -97,6 +97,6 @@ powershell -ExecutionPolicy Bypass -File .\ai-research-skills\scripts\deploy.ps1
 | 영역 | 요약 및 링크 |
 |---|---|
 | **워크플로우 및 예시** | 8단계 산출물 규격, 실전 예시 및 체크리스트 — [Pipeline](docs/pipeline.md) · [Examples](docs/examples.md) · [Checklist](docs/researcher-workflow-checklist.md) |
-| **스킬 목록 및 설치** | 전체 스킬 디렉터리, CLI 옵션 및 Zotero/Obsidian/NotebookLM 설정 — [Skill Directory](docs/skill-directory.md) · [Install Guide](docs/install.md) · [Setup Guide](docs/setup-guide.md) |
+| **스킬 목록 및 설치** | 전체 스킬 디렉터리, 도구 선택 가이드, CLI 옵션 및 Zotero/Obsidian/NotebookLM 설정 — [Skill Directory](docs/skill-directory.md) · [Which Tool?](docs/skill-directory.md#which-tool-for-which-task) · [Install Guide](docs/install.md) · [Setup Guide](docs/setup-guide.md) |
 | **아키텍처 및 안전 게이트** | Zotero 쓰기, 주장 확정 및 투고 전 인간 승인 필수 — [Builders Guide](docs/for-agent-harness-builders.md) · [Runtime Contract](docs/runtime-contract.md) · [Changelog](CHANGELOG.md) · [MIT License](LICENSE) |
 | **검증 범위 및 한계** | 5개 플러그인·18개 스킬 수록. 정적 스키마 검사는 라이브 호스트 동작을 증명하지 않으며, 월간 읽기 전용 점검은 인적 검증 날짜를 자동 갱신하지 않습니다. 미해결 항목은 사람 검토가 필요합니다 — [Verification Report](docs/verification.md) |

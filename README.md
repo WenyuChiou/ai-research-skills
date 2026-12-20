@@ -8,7 +8,7 @@
 
 **A catalog of 18 open `SKILL.md` modules for graduate students, postdocs, and research support staff.**
 
-The diagrams here map the research workflow. [Research Hub screenshots (preview build)](https://github.com/WenyuChiou/research-hub/blob/917ecfd25c7753d03f25d2dd67860fceac6bd497/README.md#workspace-preview) show the separate local workspace.
+The diagrams here map the research workflow. [Research Hub screenshots (preview build)](https://github.com/WenyuChiou/research-hub/blob/8ca7099cd84c934c7e5512d0fde9a4fe80308ddf/README.md#workspace-preview) show the separate local workspace.
 
 [![Claude Code](docs/img/logos/claude-code.svg)](docs/install.md)
 [![OpenAI Codex](docs/img/logos/codex.svg)](docs/install.md)
@@ -97,6 +97,6 @@ Try the [three-file example](docs/examples.md#hub-file-check). The Hub preview b
 | Area | Summary & Links |
 |---|---|
 | **Workflow & Examples** | 8-stage handoffs, worked deliverables & checklist — [Pipeline](docs/pipeline.md) · [Examples](docs/examples.md) · [Checklist](docs/researcher-workflow-checklist.md) |
-| **Catalog & Setup** | Per-skill catalog, CLI flags & Zotero/Obsidian/NotebookLM setup — [Skill Directory](docs/skill-directory.md) · [Install Guide](docs/install.md) · [Setup Guide](docs/setup-guide.md) |
+| **Catalog & Setup** | Per-skill catalog, tool routing, CLI flags & Zotero/Obsidian/NotebookLM setup — [Skill Directory](docs/skill-directory.md) · [Which Tool?](docs/skill-directory.md#which-tool-for-which-task) · [Install Guide](docs/install.md) · [Setup Guide](docs/setup-guide.md) |
 | **Architecture & Safety** | Human gates pause before Zotero writes, claim lock & submission — [Builders Guide](docs/for-agent-harness-builders.md) · [Runtime Contract](docs/runtime-contract.md) · [Changelog](CHANGELOG.md) · [MIT License](LICENSE) |
 | **Verification Scope** | 18 catalogued skills across 5 plugins; static schema checks do not establish live host behavior, Report-only monthly health/drift checks never renew a human verification date, and unresolved findings need human review — [Verification Report](docs/verification.md) |

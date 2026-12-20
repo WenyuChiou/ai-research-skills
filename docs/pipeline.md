@@ -29,8 +29,8 @@ decisions at each existing stage, see [scientific lifecycle and quality gates](s
 | **2. Compare & Gap** (curate, screen, topic) | `discover` -> `synthesize` | `stage2` Screening *(Inclusion)* | `source curate-batch`, `source screen-batch`, `gap-to-topic`, `zotero-library-curator` |
 | **3. Frame & Plan** (RQ, manifest, design brief) | `scope` -> `design` | `stage3` Evidence *(Grounding)* | `research-design-helper`, `project direction-review`, `project research-plan` |
 | **4. Design & Build** | `design` -> `execute` | `stage3` Evidence *(Grounding)* | Domain modeling cookbook / implementation spec, workspace experiment matrix |
-| **5. Validate** (experiments & checks) | `execute` | `stage3` Evidence *(Grounding)* | `project gates`, `task` runs & receipts |
-| **6. Visualize** (synthesize claims & briefs) | `synthesize` | `stage3` Evidence *(Grounding)* | `paper-memory-builder`, `notebooklm-brief-verifier`, Smart Visual Studio |
+| **5. Validate** (experiments & checks) | `execute` | `stage3` Evidence *(Grounding)* | `project gates`, `task` runs & receipts, `research-analysis-verifier` (`check-analysis`) |
+| **6. Visualize** (synthesize claims & briefs) | `synthesize` | `stage3` Evidence *(Grounding)* | `paper-memory-builder`, `notebooklm-brief-verifier`, Smart Visual Studio, `technical-visual-explainer` (`companion`), `academic-writing-skills` (draft `(a)`/`(b)` panels) |
 | **7–8. Draft / Review / Release** | `write` -> `release` | `stage4` Manuscript *(Delivery)* | `manuscript` scoped-pass/check, `project submission-readiness`, `academic-writing-skills` |
 
 > **Stage 4 boundary:** `research-design-helper` owns Stage 3a Socratic framing (`.research/design_brief.md`) and re-reading that brief as design intent at the front of Stage 4. It is not a Stage 4 modeling cookbook and does not invent model architecture, equations, or implementation code.

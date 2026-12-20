@@ -5,13 +5,17 @@
 > Gemini commands below are preserved historical evidence only. Current machine
 > status is catalog v4 plus the optional `agent-collab-harness` extension.
 
-**Current catalog sync:** 2026-12-18 for catalog 1.9.14 docs.
+**Current catalog sync:** 2026-12-19 for catalog 1.9.15 docs.
 Current machine-readable status lives in
 [`catalog/skills.yml`](../catalog/skills.yml): 18 active skills across
-5 plugins; `research-workspace` contains 13 skills including
+5 plugins plus 2 registered optional companions (`technical-visual-explainer`
+`v1.1.2`, `research-talk-coach` `v1.0.0`); `research-workspace` contains 13 skills including
 `research-workflow-orchestrator` and `research-analysis-verifier`; 16 skills are T1 and
-`research-workflow-orchestrator` plus `antigravity-delegate` are T2. This 2026-12-18 doc sync
-incorporates upstream doc/release updates across `academic-writing-skills` (`2.3.0`, `4ef6aea5`), `research-hub` / `research-workspace` (`v1.13.0` / `0.5.65`, `cdc9b017`), `zotero-skills` (`v0.4.0`, `f86213a6`), `codex-delegate` (`0.1.7`, `70fe6b18`), `antigravity-delegate` (`0.1.7`, `3c4753b6`), and companions `technical-visual-explainer` (`v1.1.1`, `810616ae`) and `research-talk-coach` (`v1.0.0`, `aae018f7`) without re-running unrelated live external-service tests.
+`research-workflow-orchestrator` plus `antigravity-delegate` are T2. This 2026-12-19 sync
+incorporates `research-hub` / `research-workspace` (`v1.14.0` / `0.5.66`, `8ca7099c`, PR #365),
+`technical-visual-explainer` (`v1.1.2`, `854b3f8`, PR #6), `agent-collab-skills` PR #13 (`bce24870`),
+the Stage 5–6 crosswalk, the 7-category Tool-Routing Decision Matrix, and `yaml.safe_load` frontmatter
+drift checking.
 
 Historical audit sections below preserve point-in-time evidence, including
 the 2026-05-09 archived `gemini-delegate` checks.
@@ -22,6 +26,13 @@ the 2026-05-09 archived `gemini-delegate` checks.
 **Tester:** Claude (Opus 4.7) against the user's real workspace (1100+
 papers in `knowledge-base`, active Zotero library, live NotebookLM
 session).
+
+## 2026-12-19 — v1.9.15 Ecosystem Release Sync, Companion Registration, Tool-Routing Matrix & Frontmatter Guard (T1)
+
+- **`research-hub` / `research-workspace` (`v1.14.0` / `0.5.66`, merge commit `8ca7099c`, PR #365, PyPI `research-hub-pipeline==1.14.0`):** Synchronized plugin manifest observations, `.claude-plugin/marketplace.json`, `catalog/skills.yml`, and all 5 localized README preview links to the exact 40-hex merge commit SHA (`8ca7099cd84c934c7e5512d0fde9a4fe80308ddf`). Ships ClaimReview desk, preview-first 3-file paper import, warm-cached `Workspace.snapshot()`, fast `--inputs-only`, compact MCP `view="summary"`, and **BREAKING** explicit `--apply` / `apply=True` + `--approve-candidates` gating for `sync-citations`.
+- **Companion releases & schema registration:** Added optional `companions:` (`$defs.companion`) to `schema/skills.schema.json` (dropped cleanly by `scripts/catalog_v3_view.py`), registered `technical-visual-explainer` (`v1.1.2`, commit `854b3f8`, PR #6 YAML `description: >-` fix + `test_skill_frontmatter_valid_yaml`) and `research-talk-coach` (`v1.0.0`, `aae018f7`) in `catalog/skills.yml`, and recorded `agent-collab-skills` PR #13 (`bce24870`).
+- **Tool-routing & Stage 5–6 alignment:** Updated Stage 5–6 crosswalk in `docs/pipeline{,.zh-TW}.md` and embedded the calibrated 7-category Tool-Routing Decision Matrix in `docs/skill-directory{,.zh-TW}.md` (linked from all 5 READMEs), covering the 4-way figure split, 5-way multi-agent split, `--apply` / `--human-approvals` precision, and external/optional labels.
+- **Drift guard:** Added `check_installed_frontmatter` (`yaml.safe_load` check across deployed `~/.agents/skills` and `~/.codex/skills` core + companion `SKILL.md` files) to `scripts/check_skill_drift.py` with unit coverage in `tests/test_skill_health.py`.
 
 ## 2026-12-18 — v1.9.14 Catalog Sync & Ecosystem Documentation / Companion Release Alignment (T1)
 

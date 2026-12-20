@@ -1,5 +1,5 @@
 version: 4
-updated: "2026-12-18"
+updated: "2026-12-19"
 catalog_name: ai-research-skills
 description: Curated AI skills for research workflows, literature management, academic writing, and multi-agent delegation.
 
@@ -30,7 +30,7 @@ families:
     install:
       summary: Install all packaged research-hub skills through the research-hub CLI; `setup` is the recommended onboarding (init + install + persona + optional NotebookLM login in one command), and `open` (in `research-hub-pipeline>=1.3.0` or source install; check `research-hub open --help` first) launches the local SQLite visual workstation.
       commands:
-        - pip install -U "research-hub-pipeline>=1.13.0"
+        - pip install -U "research-hub-pipeline>=1.14.0"
         - research-hub setup --persona researcher  # or: analyst | humanities | internal
       optional_commands:
         - pip install "research-hub-pipeline[playwright]"
@@ -129,6 +129,13 @@ families:
           Obsidian modes (CLI defaults to `Path.cwd()` without `--project`),
           building on `v1.12.10` (`f0563fd2`, PR #362) and `v1.12.9`
           (`93e7c9ec`, PR #361)..`v1.12.1` (`b494d187`, PR #353).
+          Sync note (`research-hub` `v1.14.0` / `0.5.66`, 2026-12-19): PyPI
+          `research-hub-pipeline==1.14.0` at `master` merge commit `8ca7099c`
+          (PR #365) adds paragraph-bound ClaimReview desk, preview-first 3-file
+          paper import with local receipts, warm-cached `Workspace.snapshot()`,
+          fast `--inputs-only` verification, compact MCP `view="summary"`
+          output, and **BREAKING** `sync-citations` explicit `--apply` /
+          `apply=True` + `--approve-candidates` gating (dry-run by default).
         lifecycle_status: active
         workflow_stages: [discover, synthesize, cross-cutting]
         runtime_mode: hybrid
@@ -430,6 +437,11 @@ families:
           `raw/` managed blocks + `dedup_index.json`), and Zotero
           (`Manuscripts/<slug>`, `rh:*`, single replaceable
           `research-hub:citation-audit:<slug>:v1` child note + `--clean`).
+          Sync note (`research-hub` `v1.14.0` / `0.5.66`, 2026-12-19): adds
+          `--inputs-only` fast check on `context verify-citations`, compact MCP
+          `view="summary"` default output, ClaimReview desk, preview-first
+          3-file paper import, and **BREAKING** explicit `--apply` /
+          `apply=True` + `--approve-candidates` gating for `sync-citations`.
         lifecycle_status: active
         workflow_stages: [synthesize, write]
         runtime_mode: instructions
@@ -986,6 +998,24 @@ families:
         mutation_class: local-reversible
         human_gates: [release_authorization]
         integrations: [agy-cli, git, filesystem]
+
+companions:
+  - name: technical-visual-explainer
+    repo_url: https://github.com/WenyuChiou/technical-visual-explainer
+    skill_url: https://github.com/WenyuChiou/technical-visual-explainer/blob/main/skills/technical-visual-explainer/SKILL.md
+    version: "1.1.2"
+    commit: "854b3f8e28f5ccc92094d89c343a0cfcef04ef27"
+    purpose: Progressive talk/README diagram sequences (Mode 1), 4-step hybrid concept/architecture diagrams in SVG + editable .drawio (Mode 2), and domain-routed publication plots and tables (Mode 3).
+    verified_on: "2026-12-19"
+    verification_status: pass
+  - name: research-talk-coach
+    repo_url: https://github.com/WenyuChiou/research-talk-coach
+    skill_url: https://github.com/WenyuChiou/research-talk-coach/blob/main/skills/research-talk-coach/SKILL.md
+    version: "1.0.0"
+    commit: "aae018f7"
+    purpose: Audience-appropriate research presentations, full speaking scripts, rehearsal diagnostics, and Q&A prep.
+    verified_on: "2026-12-18"
+    verification_status: pass
 
 boundaries:
   research-hub: Zotero, Obsidian, NotebookLM, local research workspace, .research, .paper handoff files.

@@ -8,7 +8,7 @@
 
 **這份目錄收錄 18 個開放的 `SKILL.md` 模組，供研究生、博士後與研究支援人員使用。**
 
-本頁的圖解說明研究流程。另行安裝的本機工作臺可參考 [Research Hub 實際畫面（預覽版）](https://github.com/WenyuChiou/research-hub/blob/917ecfd25c7753d03f25d2dd67860fceac6bd497/README.zh-TW.md#workspace-preview)。
+本頁的圖解說明研究流程。另行安裝的本機工作臺可參考 [Research Hub 實際畫面（預覽版）](https://github.com/WenyuChiou/research-hub/blob/8ca7099cd84c934c7e5512d0fde9a4fe80308ddf/README.zh-TW.md#workspace-preview)。
 
 [![Claude Code](docs/img/logos/claude-code.svg)](docs/install.zh-TW.md)
 [![OpenAI Codex](docs/img/logos/codex.svg)](docs/install.zh-TW.md)
@@ -97,6 +97,6 @@ powershell -ExecutionPolicy Bypass -File .\ai-research-skills\scripts\deploy.ps1
 | 主題 | 說明與連結 |
 |---|---|
 | **流程與範例產出** | 8 階段交接規格、實戰範例與檢核表 — [流程說明](docs/pipeline.zh-TW.md) · [範例展示](docs/examples.zh-TW.md) · [工作流檢核表](docs/researcher-workflow-checklist.zh-TW.md) |
-| **技能目錄與安裝** | 完整技能索引、部署參數與 Zotero／Obsidian／NotebookLM 設定 — [Skills 詳細目錄](docs/skill-directory.zh-TW.md) · [安裝指南](docs/install.zh-TW.md) · [環境教學](docs/setup-guide.zh-TW.md) |
+| **技能目錄與安裝** | 完整技能索引、工具分工表、部署參數與 Zotero／Obsidian／NotebookLM 設定 — [Skills 詳細目錄](docs/skill-directory.zh-TW.md) · [做研究用哪個？](docs/skill-directory.zh-TW.md#做研究到底用哪個) · [安裝指南](docs/install.zh-TW.md) · [環境教學](docs/setup-guide.zh-TW.md) |
 | **架構與人工把關** | Zotero 寫入、鎖定主張與投稿皆須研究者拍板 — [建構者指南](docs/for-agent-harness-builders.zh-TW.md) · [Runtime Contract](docs/runtime-contract.zh-TW.md) · [更新日誌](CHANGELOG.md) · [MIT License](LICENSE) |
 | **驗證範圍與邊界** | 本目錄共收錄 18 個 skills（橫跨 5 個外掛包）；靜態結構檢查不代表 live host 行為已驗證，每月 report-only health／drift 檢查不會更新人工驗證日期，未解決的發現仍需人工審查 — [驗證報告](docs/verification.zh-TW.md) |

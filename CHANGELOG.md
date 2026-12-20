@@ -15,6 +15,20 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.9.15] - 2026-12-19
+
+### Added
+
+- Registered optional `companions:` (`$defs.companion`) in `schema/skills.schema.json` and `catalog/skills.yml` for `technical-visual-explainer` (`v1.1.2`, commit `854b3f8`) and `research-talk-coach` (`v1.0.0`, commit `aae018f7`), omitting `companions` automatically in `scripts/catalog_v3_view.py`.
+- Embedded the calibrated 7-category Tool-Routing Decision Matrix in `docs/skill-directory{,.zh-TW}.md` (4-way figure split, 5-way multi-agent split, explicit `--apply` / `--human-approvals` rules, and external/optional labels), linked from all 5 localized READMEs.
+- Added `check_installed_frontmatter` (`yaml.safe_load` across deployed core + companion `SKILL.md` files) to `scripts/check_skill_drift.py` with unit coverage in `tests/test_skill_health.py`.
+
+### Changed
+
+- Synchronized `.claude-plugin/marketplace.json` (`1.9.15`), `catalog/skills.yml` (`research-hub-pipeline>=1.14.0`), `test-corpus/integration/manifest-observations.json`, `tests/test_hub_source_acceptance.py`, `tests/test_install_contract.py`, `docs/accepted-source-verification.md`, `docs/glossary{,.zh-TW}.md`, `docs/verification{,.zh-TW}.md`, and all 5 localized README preview links to `research-hub` `v1.14.0` / plugin `0.5.66` (merge commit `8ca7099cd84c934c7e5512d0fde9a4fe80308ddf`, PR #365).
+- Updated Stage 5–6 crosswalk in `docs/pipeline{,.zh-TW}.md` to include `research-analysis-verifier`, `technical-visual-explainer`, and `academic-writing-skills`.
+- Recorded `technical-visual-explainer` `v1.1.2` (`854b3f8`, YAML frontmatter fix) and `agent-collab-skills` PR #13 (`bce24870`).
+
 ## [1.9.14] - 2026-12-18
 
 ### Changed
@@ -2630,7 +2644,8 @@ Pinning `marketplace.json` plugin `ref` to `v0.1.0` is deferred — see
   matching, default-branch ↔ marketplace `ref` matching.
 - `LICENSE` — MIT.
 
-[Unreleased]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.9.14...HEAD
+[Unreleased]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.9.15...HEAD
+[1.9.15]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.9.14...v1.9.15
 [1.9.14]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.9.13...v1.9.14
 [1.9.13]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.9.12...v1.9.13
 [1.9.12]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.9.11...v1.9.12

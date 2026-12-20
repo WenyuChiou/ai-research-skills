@@ -27,8 +27,8 @@ pipeline 位置。見最下方的 **Cross-cutting tools**。
 | **2. 比較與找 Gap** (篩選、整理、選題) | `discover` -> `synthesize` | `stage2` Screening *（納入篩選）* | `source curate-batch`、`source screen-batch`、`gap-to-topic`、`zotero-library-curator` |
 | **3. 框問題與定計畫** (RQ、manifest、design brief) | `scope` -> `design` | `stage3` Evidence *（證據基礎）* | `research-design-helper`、`project direction-review`、`project research-plan` |
 | **4. 設計與建模** | `design` -> `execute` | `stage3` Evidence *（證據基礎）* | 領域建模 cookbook／實作規格、工作區實驗矩陣 |
-| **5. 執行與驗證** (實驗與檢核) | `execute` | `stage3` Evidence *（證據基礎）* | `project gates`、`task` 執行與 receipts |
-| **6. 視覺化與彙整** (主張與簡報綜整) | `synthesize` | `stage3` Evidence *（證據基礎）* | `paper-memory-builder`、`notebooklm-brief-verifier`、Smart Visual Studio |
+| **5. 執行與驗證** (實驗與檢核) | `execute` | `stage3` Evidence *（證據基礎）* | `project gates`、`task` 執行與 receipts、`research-analysis-verifier`（`check-analysis`） |
+| **6. 視覺化與彙整** (主張與簡報綜整) | `synthesize` | `stage3` Evidence *（證據基礎）* | `paper-memory-builder`、`notebooklm-brief-verifier`、Smart Visual Studio、`technical-visual-explainer`（伴隨技能）、`academic-writing-skills`（草稿 `(a)`/`(b)` 圖） |
 | **7–8. 寫稿／審查／發布** | `write` -> `release` | `stage4` Manuscript *（交付）* | `manuscript` scoped-pass/check、`project submission-readiness`、`academic-writing-skills` |
 
 > **Stage 4 邊界：** `research-design-helper` 負責 Stage 3a 的蘇格拉底式框定（`.research/design_brief.md`），並在 Stage 4 開頭重讀該 brief 以維持設計意圖一致；它不是 Stage 4 建模 cookbook，也不會代為發明模型架構、方程式或程式碼。

@@ -36,6 +36,7 @@ def build_v3_view(source: Path) -> dict:
     view = dict(data)
     view["version"] = 3
     view.pop("extensions", None)
+    view.pop("companions", None)
     _validate(view, V3_SCHEMA, "v3 compatibility")
     return view
 

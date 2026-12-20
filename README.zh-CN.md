@@ -8,7 +8,7 @@
 
 **本目录收录 18 个开放的 `SKILL.md` 模块，供研究生、博士后和科研支持人员使用。**
 
-本页的图解说明研究流程。另行安装的本地工作台可参考 [Research Hub 实际界面（预览版，英文）](https://github.com/WenyuChiou/research-hub/blob/917ecfd25c7753d03f25d2dd67860fceac6bd497/README.md#workspace-preview)。
+本页的图解说明研究流程。另行安装的本地工作台可参考 [Research Hub 实际界面（预览版，英文）](https://github.com/WenyuChiou/research-hub/blob/8ca7099cd84c934c7e5512d0fde9a4fe80308ddf/README.md#workspace-preview)。
 
 [![Claude Code](docs/img/logos/claude-code.svg)](docs/install.md)
 [![OpenAI Codex](docs/img/logos/codex.svg)](docs/install.md)
@@ -97,6 +97,6 @@ powershell -ExecutionPolicy Bypass -File .\ai-research-skills\scripts\deploy.ps1
 | 主题 | 说明与链接 |
 |---|---|
 | **流程与示例产出** | 8 阶段交接规范、实测交付物与核对清单 — [Pipeline](docs/pipeline.md) · [Examples](docs/examples.md) · [Checklist](docs/researcher-workflow-checklist.md) |
-| **技能目录与安装** | 全技能索引、部署参数与 Zotero／Obsidian／NotebookLM 配置 — [Skill Directory](docs/skill-directory.md) · [Install Guide](docs/install.md) · [Setup Guide](docs/setup-guide.md) |
+| **技能目录与安装** | 全技能索引、工具分工表、部署参数与 Zotero／Obsidian／NotebookLM 配置 — [Skill Directory](docs/skill-directory.md) · [Which Tool?](docs/skill-directory.md#which-tool-for-which-task) · [Install Guide](docs/install.md) · [Setup Guide](docs/setup-guide.md) |
 | **架构与安全把关** | Zotero 写入、锁定主张与投稿封版均需人工确认 — [Builders Guide](docs/for-agent-harness-builders.md) · [Runtime Contract](docs/runtime-contract.md) · [Changelog](CHANGELOG.md) · [MIT License](LICENSE) |
 | **验证范围与边界** | 本目录收录 18 个 skills（分属 5 个模块）；静态结构检查不代表 live host 运行行为，每月只读健康/漂移检查不会自动续期人工验证日期，未解决的发现仍需人工审查 — [Verification Report](docs/verification.md) |
