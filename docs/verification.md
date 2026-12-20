@@ -5,17 +5,17 @@
 > Gemini commands below are preserved historical evidence only. Current machine
 > status is catalog v4 plus the optional `agent-collab-harness` extension.
 
-**Current catalog sync:** 2026-12-19 for catalog 1.9.15 docs.
+**Current catalog sync:** 2026-12-20 for catalog 1.10.0 docs.
 Current machine-readable status lives in
 [`catalog/skills.yml`](../catalog/skills.yml): 18 active skills across
 5 plugins plus 2 registered optional companions (`technical-visual-explainer`
-`v1.1.2`, `research-talk-coach` `v1.0.0`); `research-workspace` contains 13 skills including
+`v1.2.0`, `research-talk-coach` `v1.0.0`); `research-workspace` contains 13 skills including
 `research-workflow-orchestrator` and `research-analysis-verifier`; 16 skills are T1 and
-`research-workflow-orchestrator` plus `antigravity-delegate` are T2. This 2026-12-19 sync
-incorporates `research-hub` / `research-workspace` (`v1.14.0` / `0.5.66`, `8ca7099c`, PR #365),
-`technical-visual-explainer` (`v1.1.2`, `854b3f8`, PR #6), `agent-collab-skills` PR #13 (`bce24870`),
-the Stage 5–6 crosswalk, the 7-category Tool-Routing Decision Matrix, and `yaml.safe_load` frontmatter
-drift checking.
+`research-workflow-orchestrator` plus `antigravity-delegate` are T2. This 2026-12-20 sync
+incorporates the Phase 2 closed-loop wiring across `research-hub` / `research-workspace`
+(`v1.15.0` / `0.5.67`, `009c2803`, PR #367), `academic-writing-skills` (`v2.5.0`,
+`c9ea3309`, PR #73), and `technical-visual-explainer` (`v1.2.0`, `3b887762`, PR #7),
+plus the cross-repo contract smoke checker (`scripts/check_cross_repo_smoke.py`).
 
 Historical audit sections below preserve point-in-time evidence, including
 the 2026-05-09 archived `gemini-delegate` checks.
@@ -26,6 +26,13 @@ the 2026-05-09 archived `gemini-delegate` checks.
 **Tester:** Claude (Opus 4.7) against the user's real workspace (1100+
 papers in `knowledge-base`, active Zotero library, live NotebookLM
 session).
+
+## 2026-12-20 — v1.10.0 Phase 2 Closed-Loop Wiring & Cross-Repo Smoke Gate (T1)
+
+- **`research-hub` / `research-workspace` (`v1.15.0` / `0.5.67`, commit `009c2803`, PR #367, PyPI `research-hub-pipeline==1.15.0`):** Preserves `schema_version = "analysis_verifier.v1"` and adds additive snapshot provenance (`project_id`, `project_scopes`, 1 MiB streamed SHA-256 + size `inputs_manifest` covering completed experiments, supported empirical claims, and run receipt inputs/outputs/script/brief, `inputs_digest`, `discovery` including declared `data_dictionary.yml` dirs and `projects/*` wildcards), authoritative `FIGURES.HASH_MISMATCH` / fail-closed missing or unsafe hashed figure references, synced dual schemas, version-aware `WritingAdapter.manuscript_check` for AWS `<2.5.0` vs `>=2.5.0`, and `workspace manuscript check` analysis-audit CLI flags (`31/31` cross-OS CI matrix + Greptile Review PASS).
+- **`academic-writing-skills` (`v2.5.0`, commit `c9ea3309`, PR #73):** Adds pure-stdlib `audit_analysis_report.py` (`ANALYSIS001`–`ANALYSIS006`) wired into `manuscript_check.py` (byte-identical EN/zh-TW/zh-CN scripts) and bundled in flat delegate shims (`install_flat_host_shims.py`), enforcing strict empty/SKIP/empty-manifest rejection, per-code `--analysis-accept-warn`, explicit `--project-root`, stateless `project_scopes` validation, and `discovery` replay (`adapter_version: 1.0.0`, `verified_files: 192`, `64` localization checks, Greptile `4/5`).
+- **`technical-visual-explainer` (`v1.2.0`, commit `3b887762`, PR #7):** Adds read-only `audit_figures_manifest.py` covering PyYAML fail-closed exit 2, unsafe path & Windows junction rejection, streamed SHA-256 (`FIG_HASH_MISMATCH`), embedded sentinel / unsupported-extension `NO_CHECKS` exit 1, and explicit `palette` CVD gating (`PAL001`, `12/12` unit + `55/55` evals).
+- **Catalog verification:** Added `scripts/check_cross_repo_smoke.py` + `tests/fixtures/unsafe_paths_vectors.json` + `tests/test_cross_repo_smoke.py`; verified 10-scenario Phase 2 E2E (`10/10 PASS`) and CloudCoFable Round 2 **`GO`**.
 
 ## 2026-12-19 — v1.9.15 Ecosystem Release Sync, Companion Registration, Tool-Routing Matrix & Frontmatter Guard (T1)
 

@@ -112,14 +112,14 @@ claude plugin install antigravity-delegate@ai-research-skills
 ### 伴隨技能（選配）
 
 Repo：[research-talk-coach](https://github.com/WenyuChiou/research-talk-coach)（`v1.0.0`）、
-[technical-visual-explainer](https://github.com/WenyuChiou/technical-visual-explainer)（`v1.1.2`）
+[technical-visual-explainer](https://github.com/WenyuChiou/technical-visual-explainer)（`v1.2.0`）
 
 使用 `scripts/deploy.sh --with-companions` 或 `scripts/deploy.ps1 -WithCompanions` 一併部署（詳見 [install.zh-TW.md](install.zh-TW.md)）：
 
 | Skill | 何時用 | SKILL.md |
 |---|---|---|
 | `research-talk-coach` | 需要將研究論文轉為適合跨領域聽眾的簡報、完整逐字講稿與試講／Q&A 教練。 | [SKILL.md](https://github.com/WenyuChiou/research-talk-coach/blob/main/skills/research-talk-coach/SKILL.md) |
-| `technical-visual-explainer` | 需要 4 步混合式系統架構圖（`SVG`／`.drawio`）、漸進式簡報圖組，或依期刊領域分流的定量數據圖與表格。 | [SKILL.md](https://github.com/WenyuChiou/technical-visual-explainer/blob/main/skills/technical-visual-explainer/SKILL.md) |
+| `technical-visual-explainer` | 需要 4 步混合式系統架構圖（`SVG`／`.drawio`）、漸進式簡報圖組、依期刊領域分流的定量數據圖與表格，或 `.paper/figures.yml` 批次只讀視覺與色盲體檢（`audit_figures_manifest.py`）。 | [SKILL.md](https://github.com/WenyuChiou/technical-visual-explainer/blob/main/skills/technical-visual-explainer/SKILL.md) |
 
 ## 做研究到底用哪個？
 
@@ -151,6 +151,8 @@ Repo：[research-talk-coach](https://github.com/WenyuChiou/research-talk-coach)�
 | `research-analysis-verifier`（`check-analysis`） | Stage 4–6 資料洩漏、不合理統計值、實驗溯源與圖表數值核驗 → `.research/analysis_audit.json` | 改寫論文文字 |
 | `paper-memory-builder` | 寫稿前鎖定 `.paper/claims.yml` 與 `.paper/figures.yml` 帳本 | 校驗原始資料／程式碼正確性 |
 
+*跨平台 SHA-256 提示：建議在協作實證專案的 `.gitattributes` 加入 `* text=auto eol=lf`，避免 Windows／macOS／Linux 換行差異造成 `.research/analysis_audit.json` 與 `.paper/figures.yml` 雜湊值不一致。*
+
 ### 4. 畫圖與做表（清晰 4 分流）
 
 | 用什麼 | 什麼時候用 | 典型產出 | 不要用它來 |
@@ -166,7 +168,7 @@ Repo：[research-talk-coach](https://github.com/WenyuChiou/research-talk-coach)�
 
 | 用什麼 | 什麼時候用 |
 |---|---|
-| `academic-writing-skills`（`v2.4.0`） | 搭提綱、寫／改段落、術語與流程連續性檢查、審稿回覆信 |
+| `academic-writing-skills`（`v2.5.0`） | 搭提綱、寫／改段落、術語與流程連續性檢查、實證投稿審計閘門（`--require-analysis-audit`／`.research/analysis_audit.json`）、審稿回覆信 |
 | `paper-review` | 純審稿批評備忘錄（不直接改稿），支援多學科疊加與跨輪回歸 |
 | `manuscript-delegate-pass` *（外部選配）* | 把限定區塊交給另一模型改稿／核對（強制 SHA-256 prepare → verify） |
 | Hub `project submission-readiness` | 投稿前 5 支柱只讀就緒檢查（豁免綁定當前快照） |

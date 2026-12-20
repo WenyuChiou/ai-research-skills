@@ -8,7 +8,7 @@
 
 **大学院生・ポスドク・研究支援スタッフ向けに、18 のオープンな `SKILL.md` モジュールをまとめたカタログです。**
 
-このページの図は研究の流れを示しています。別途インストールするローカル作業環境の画面は [Research Hub のスクリーンショット（プレビュー版、英語）](https://github.com/WenyuChiou/research-hub/blob/8ca7099cd84c934c7e5512d0fde9a4fe80308ddf/README.md#workspace-preview)で確認できます。
+このページの図は研究の流れを示しています。別途インストールするローカル作業環境の画面は [Research Hub のスクリーンショット（プレビュー版、英語）](https://github.com/WenyuChiou/research-hub/blob/009c280394965ef9655b4abbf09c7b2d2febecf3/README.md#workspace-preview)で確認できます。
 
 [![Claude Code](docs/img/logos/claude-code.svg)](docs/install.md)
 [![OpenAI Codex](docs/img/logos/codex.svg)](docs/install.md)
