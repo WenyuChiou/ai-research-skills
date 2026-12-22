@@ -168,7 +168,7 @@ Repo：[research-talk-coach](https://github.com/WenyuChiou/research-talk-coach)�
 
 | 用什麼 | 什麼時候用 |
 |---|---|
-| `academic-writing-skills`（`v2.5.0`） | 搭提綱、寫／改段落、術語與流程連續性檢查、實證投稿審計閘門（`--require-analysis-audit`／`.research/analysis_audit.json`）、審稿回覆信 |
+| `academic-writing-skills`（`v2.6.0`） | 搭提綱、寫／改段落、術語與流程連續性檢查、實證投稿審計閘門（`--require-analysis-audit`／`.research/analysis_audit.json`）、審稿回覆信 |
 | `paper-review` | 純審稿批評備忘錄（不直接改稿），支援多學科疊加與跨輪回歸 |
 | `manuscript-delegate-pass` *（外部選配）* | 把限定區塊交給另一模型改稿／核對（強制 SHA-256 prepare → verify） |
 | Hub `project submission-readiness` | 投稿前 5 支柱只讀就緒檢查（豁免綁定當前快照） |

@@ -214,6 +214,24 @@ def run_installed_probe() -> list[str]:
         if aws_new.returncode != 1 or "ANALYSIS006" not in new_codes:
             errors.append(f"AWS failed to block new file in declared raw/ dir with ANALYSIS006: rc={aws_new.returncode} codes={new_codes}")
 
+        # Phase 3 probes: audit_epistemic_diff.py + research-hub context revision-impact
+        ep_script = aws_mc.parent / "audit_epistemic_diff.py"
+        if ep_script.is_file():
+            ep_p = subprocess.run([sys.executable, str(ep_script), "--before", "Floods were associated with relocation.", "--after", "Floods caused relocation.", "--json"], env=env, capture_output=True, text=True, encoding="utf-8", timeout=20)
+            ep_codes = {f.get("code") for f in json.loads(ep_p.stdout).get("findings", [])} if ep_p.stdout.strip().startswith("{") else set()
+            if ep_p.returncode != 1 or "EPIST001" not in ep_codes:
+                errors.append(f"audit_epistemic_diff.py failed to catch EPIST001 causal escalation: rc={ep_p.returncode} codes={ep_codes}")
+        else:
+            errors.append(f"missing deployed audit_epistemic_diff.py at {ep_script}")
+
+        ri_p = subprocess.run(["research-hub", "context", "revision-impact", "--project", str(root), "--json"], env=env, capture_output=True, text=True, encoding="utf-8", timeout=30)
+        if ri_p.returncode != 0 or not ri_p.stdout.strip().startswith("{"):
+            errors.append(f"research-hub revision-impact failed: rc={ri_p.returncode} out={ri_p.stdout} err={ri_p.stderr}")
+        else:
+            ri_doc = json.loads(ri_p.stdout)
+            if ri_doc.get("schema_version") != "revision_impact.v1" or "raw/added.csv" not in ri_doc.get("added_untracked_inputs", []):
+                errors.append(f"unexpected revision-impact payload: {ri_doc}")
+
     z_after = (zotero_db.stat().st_mtime_ns, zotero_db.stat().st_size) if zotero_db.exists() else None
     if z_before != z_after:
         errors.append("live Zotero sqlite mutated during smoke probe!")

@@ -5,7 +5,7 @@
 > Gemini commands below are preserved historical evidence only. Current machine
 > status is catalog v4 plus the optional `agent-collab-harness` extension.
 
-**Current catalog sync:** 2026-12-20 for catalog 1.10.0 docs.
+**Current catalog sync:** 2026-12-22 for catalog 1.11.0 docs.
 Current machine-readable status lives in
 [`catalog/skills.yml`](../catalog/skills.yml): 18 active skills across
 5 plugins plus 2 registered optional companions (`technical-visual-explainer`
@@ -26,6 +26,12 @@ the 2026-05-09 archived `gemini-delegate` checks.
 **Tester:** Claude (Opus 4.7) against the user's real workspace (1100+
 papers in `knowledge-base`, active Zotero library, live NotebookLM
 session).
+
+## 2026-12-22 — v1.11.0 Layer 1 Contracts, Optional Connectors & Phase 3 Sync (T1)
+
+- **`research-hub` / `research-workspace` (`v1.16.0` / `0.5.68`, commit `d07b9a4f`, PR #368, PyPI `research-hub-pipeline==1.16.0`):** Adds read-only `context revision-impact` (`revision_impact.v1`), `supp_file` + `figure_sha256` (`FIGURES.UNHASHED_SUPP_SENTINEL`), qualitative domain pack, and Progressive Disclosure skill UX updates (`31/31` CI + Greptile Review PASS).
+- **`academic-writing-skills` (`v2.6.0`, commit `2be81289`, PR #74):** Adds `PROSE023`–`PROSE027` structural de-AI diagnostics, CJK sentence splitting, `PROSE017` demotion, `audit_epistemic_diff.py` (`EPIST001`–`EPIST004`), `audience-contract.md`, `paper-review` `READER:` + reporting guidelines, and `ANALYSIS007` (`201` adapter files, `68/68` localization checks, Greptile Review PASS).
+- **`ai-research-skills` (`v1.11.0`):** Adds `scripts/check_layer1_contracts_and_routing.py` (`63/63` trilingual & hard-negative routing), `docs/optional-connectors.md`, `scripts/project_citation_audit_to_viewer.py`, and extended `--installed` cross-repo smoke probes.
 
 ## 2026-12-20 — v1.10.0 Phase 2 Closed-Loop Wiring & Cross-Repo Smoke Gate (T1)
 

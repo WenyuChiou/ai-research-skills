@@ -128,18 +128,18 @@ lineage from the canonical source before adding a real observation. The Zotero
 `eaabcb7b42c437f8cf052b4079d44001f2228a60`; GitHub Release `v0.4.0` published on
 2026-12-18; historical accepted baseline remains `0.3.1`). The earlier Hub
 0.5.10 observation and accepted source reviews through 0.5.20 are preserved in
-the Hub source history. The active Hub 0.5.67 record (`research-hub` `v1.15.0`,
-PR #367, PyPI `research-hub-pipeline==1.15.0`) is a manifest-only
-observation at commit `009c280394965ef9655b4abbf09c7b2d2febecf3`, with tree
-`d5f825d63bf8d08ebc29eb019fc13028725c2bd5` and plugin manifest blob
-`02ec554210590db7249a9b17072c418bc6987ba4`, not a renewed accepted-source
+the Hub source history. The active Hub 0.5.68 record (`research-hub` `v1.16.0`,
+PR #368, PyPI `research-hub-pipeline==1.16.0`) is a manifest-only
+observation at commit `d07b9a4f97cac0e708be366bcc1711df716443bb`, with tree
+`98301937395e02e6a13560e5873404c4764b67cc` and plugin manifest blob
+`bf505578409d40c4aa2967be033be356c854ad08`, not a renewed accepted-source
 review. The accepted Hub baseline remains 0.5.20, and the floating installation
 ref remains `master`. No source-content or host-loading acceptance is renewed.
 
-The current academic-writing-skills 2.5.0 cache observation follows `main`
-at commit `c9ea3309848952de686d35ae8d4f27f178399932`, tree
-`fe741908a7710c80c1fe1a6c93624e806ca67703` and plugin manifest blob
-`b9975d9d7c3b6ca39d494eb6af345db507f78b89`. The accepted snapshot remains
+The current academic-writing-skills 2.6.0 cache observation follows `main`
+at commit `2be81289bd7ccf2b23ff4f4d246bcadbd10fe65e`, tree
+`0d18f6aa3447ad0103a4aeedef7430c3c3145cf3` and plugin manifest blob
+`cfca7756d7e9a1ef9716b0cc273e3b7fefcf8cc7`. The accepted snapshot remains
 1.3.24. This refresh covers only the manifest.
 
 The previous academic-writing-skills 2.4.0 cache observation followed `main`

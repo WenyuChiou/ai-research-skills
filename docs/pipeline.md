@@ -29,11 +29,12 @@ decisions at each existing stage, see [scientific lifecycle and quality gates](s
 | **2. Compare & Gap** (curate, screen, topic) | `discover` -> `synthesize` | `stage2` Screening *(Inclusion)* | `source curate-batch`, `source screen-batch`, `gap-to-topic`, `zotero-library-curator` |
 | **3. Frame & Plan** (RQ, manifest, design brief) | `scope` -> `design` | `stage3` Evidence *(Grounding)* | `research-design-helper`, `project direction-review`, `project research-plan` |
 | **4. Design & Build** | `design` -> `execute` | `stage3` Evidence *(Grounding)* | Domain modeling cookbook / implementation spec, workspace experiment matrix |
-| **5. Validate** (experiments & checks) | `execute` | `stage3` Evidence *(Grounding)* | `project gates`, `task` runs & receipts, `research-analysis-verifier` (`check-analysis`) |
+| **5. Validate** (experiments & checks) | `execute` | `stage3` Evidence *(Grounding)* | `project gates`, `task` runs & receipts, `research-analysis-verifier` Pass 1 (`DATA`/`STATS`/`RUNS`) |
 | **6. Visualize** (synthesize claims & briefs) | `synthesize` | `stage3` Evidence *(Grounding)* | `paper-memory-builder`, `notebooklm-brief-verifier`, Smart Visual Studio, `technical-visual-explainer` (`companion`), `academic-writing-skills` (draft `(a)`/`(b)` panels) |
-| **7–8. Draft / Review / Release** | `write` -> `release` | `stage4` Manuscript *(Delivery)* | `manuscript` scoped-pass/check, `project submission-readiness`, `academic-writing-skills` |
+| **7–8. Draft / Review / Release** | `write` -> `release` *(re-enter via `context revision-impact` on R1→R2)* | `stage4` Manuscript *(Delivery)* | `research-analysis-verifier` Pass 2 (`--write-report .research/analysis_audit.json`), `manuscript` scoped-pass/check, `project submission-readiness`, `academic-writing-skills` |
 
 > **Stage 4 boundary:** `research-design-helper` owns Stage 3a Socratic framing (`.research/design_brief.md`) and re-reading that brief as design intent at the front of Stage 4. It is not a Stage 4 modeling cookbook and does not invent model architecture, equations, or implementation code.
+> **Progressive Disclosure & Two-Pass Ordering:** New users start in **Tier 0** (zero-file chat output, no mandatory installs), save a lightweight single `.md` in **Tier 1**, and enable full fail-closed SHA-256 gates in **Tier 2** for submission/R1→R2 revisions. Empirical verification runs in **Two Passes** (`research-analysis-verifier` Pass 1 before `paper-memory-builder`, then Pass 2 `--write-report` after `.paper/figures.yml` exists). For optional host connectors (`undermind`, `paper_processing`, `citations_viewer_mcp`, `gdrive`), see [Optional Connectors](optional-connectors.md).
 
 ## 1. Discover literature
 

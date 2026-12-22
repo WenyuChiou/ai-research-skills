@@ -15,6 +15,20 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.11.0] - 2026-12-22
+
+### Added
+
+- Added Layer 1 catalog contract and trilingual routing gate (`scripts/check_layer1_contracts_and_routing.py`, `tests/test_layer1_contracts_and_routing.py`, `63/63` prompts including `do not merge` hard negatives).
+- Added zero-lock-in optional connectors guide (`docs/optional-connectors.md`) and citation viewer projection script (`scripts/project_citation_audit_to_viewer.py`).
+- Extended `scripts/check_cross_repo_smoke.py --installed` to also probe `audit_epistemic_diff.py` (`EPIST001`) and `research-hub context revision-impact --json` (`revision_impact.v1`).
+
+### Changed
+
+- Synchronized `.claude-plugin/marketplace.json` (`1.11.0`), `catalog/skills.yml` (`research-hub-pipeline>=1.16.0`, updated `paper-memory-builder` and `zotero-library-curator` mutation/gate contracts), `test-corpus/integration/manifest-observations.json`, pinned manifest/install tests, docs, and README preview links to:
+  - `research-hub` / `research-workspace` `v1.16.0` / `0.5.68` (`d07b9a4f`, PR #368, PyPI `research-hub-pipeline==1.16.0`)
+  - `academic-writing-skills` `v2.6.0` (`2be81289`, PR #74)
+
 ## [1.10.0] - 2026-12-20
 
 ### Added
@@ -2659,6 +2673,7 @@ Pinning `marketplace.json` plugin `ref` to `v0.1.0` is deferred — see
 - `LICENSE` — MIT.
 
 [Unreleased]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.10.0...HEAD
+[1.11.0]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.10.0...v1.11.0
 [1.10.0]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.9.15...v1.10.0
 [1.9.15]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.9.14...v1.9.15
 [1.9.14]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.9.13...v1.9.14

@@ -4,7 +4,7 @@
 > catalog、marketplace、install 或 routing surface。下方 Gemini 指令只保留為歷史
 > 證據。目前 machine-readable 狀態是 catalog v4 與選配 `agent-collab-harness`。
 
-**目前 catalog 同步：** 2026-12-20，對應 catalog 1.10.0 文件。
+**目前 catalog 同步：** 2026-12-22，對應 catalog 1.11.0 文件。
 機器可讀狀態以 [`catalog/skills.yml`](../catalog/skills.yml) 為準：
 5 個 plugin、18 個 active skills 另登記 2 個選配伴隨技能（`technical-visual-explainer`
 `v1.2.0`、`research-talk-coach` `v1.0.0`）；`research-workspace` 有 13 個 skills，
@@ -24,6 +24,12 @@ Phase 2 閉環接線：`research-hub` / `research-workspace`（`v1.15.0` / `0.5.
 完整逐項命令、預期、實際輸出與證據路徑見英文版 [verification.md](verification.md)。本檔提供中文使用者的快速摘要與本次 pass 變更紀錄。
 
 [`catalog/skills.yml`](../catalog/skills.yml) 的 `verified_on` 欄位是機器可讀的真實來源。
+
+## 2026-12-22 — v1.11.0 Layer 1 契約、選用連接器與 Phase 3 同步（T1）
+
+- **`research-hub` / `research-workspace`（`v1.16.0` / `0.5.68`，commit `d07b9a4f`，PR #368，PyPI `research-hub-pipeline==1.16.0`）：** 新增唯讀 `context revision-impact`（`revision_impact.v1`）、`supp_file` + `figure_sha256`（`FIGURES.UNHASHED_SUPP_SENTINEL`）、質性領域包與漸進式披露 SKILL 更新（`31/31` CI + Greptile Review 全綠）。
+- **`academic-writing-skills`（`v2.6.0`，commit `2be81289`，PR #74）：** 新增 `PROSE023`–`PROSE027` 結構化去 AI 診斷、CJK 斷句、`PROSE017` 降級、`audit_epistemic_diff.py`（`EPIST001`–`EPIST004`）、`audience-contract.md`、`paper-review` `READER:` 與報告指引，以及 `ANALYSIS007`（`201` 檔 adapter、`68/68` 語系檢查、Greptile Review 全綠）。
+- **`ai-research-skills`（`v1.11.0`）：** 新增 `scripts/check_layer1_contracts_and_routing.py`（`63/63` 三語系與反例路由）、`docs/optional-connectors.md`、`scripts/project_citation_audit_to_viewer.py`，以及擴充 `--installed` 跨倉冒煙探針。
 
 ## 2026-12-20 — v1.10.0 Phase 2 閉環接線與跨倉冒煙守衛（T1）
 
