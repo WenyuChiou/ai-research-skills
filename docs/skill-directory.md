@@ -136,7 +136,7 @@ Each task has one primary owner so handoffs do not overlap. External optional to
 | Tool | Use when | Don't use it to |
 |---|---|---|
 | `research-hub` skill | Combine host-native search with optional Hub / Zotero / Obsidian saving | Clean up an existing large Zotero library |
-| `research-hub context verify-citations` / `sync-citations` | Check manuscript citations against your library (start with MCP `view="summary"`); **external writes require explicit `--apply` (MCP `apply=True`) and `--approve-candidates`** | Broadly discover a new topic |
+| `research-hub context verify-citations` / `sync-citations` *(owned with `paper-memory-builder`)* | Check manuscript citations against your library (start with MCP `view="summary"`); **external writes require explicit `--apply` (MCP `apply=True`) and `--approve-candidates`** | Broadly discover a new topic |
 | `notebooklm-brief-verifier` | Check a downloaded NotebookLM brief for missed sources or unsupported claims | Audit manuscript in-text citations |
 | `zotero-library-curator` → `zotero-skills` | Run a read-only audit first (duplicate DOIs / tag hygiene), back up `zotero.sqlite` + `storage/`, then perform bulk edits | Discover new literature |
 
@@ -154,8 +154,10 @@ Each task has one primary owner so handoffs do not overlap. External optional to
 
 | Tool | Use when | Don't use it to |
 |---|---|---|
-| `research-analysis-verifier` (`check-analysis`) | Stage 4–6 checks for split leakage, impossible statistics, run provenance, and figure numbers → `.research/analysis_audit.json` | Edit manuscript prose |
-| `paper-memory-builder` | Lock `.paper/claims.yml` and `.paper/figures.yml` before drafting | Verify raw data or experiment code |
+| `research-analysis-verifier` (`check-analysis` / `revision-impact`) | Two-Pass Stage 4–6 empirical gate (Pass 1 before `paper-memory-builder`; Pass 2 full snapshot) + Qualitative pack & R1→R2 `revision-impact` cascade | Edit manuscript prose |
+| `paper-memory-builder` | Lock `.paper/claims.yml` and `.paper/figures.yml`, tag PDF `extraction_quality`, and own manuscript citation verification/sync handoff | Verify raw data or experiment code |
+
+*Optional connectors (zero lock-in):* see [optional-connectors.md](optional-connectors.md) for capability-probed bridges to `undermind`, `paper_processing` + `dataset_curator`, `citations_viewer_mcp` read-only PDF highlight projection, `gdrive`, `Deep Review`, and `gdocs`.
 
 *Cross-OS SHA-256 note: add `* text=auto eol=lf` in `.gitattributes` for shared empirical projects so Windows/macOS/Linux compute identical input hashes across `.research/analysis_audit.json` and `.paper/figures.yml`.*
 
@@ -174,7 +176,7 @@ Each task has one primary owner so handoffs do not overlap. External optional to
 
 | Tool | Use when |
 |---|---|
-| `academic-writing-skills` (`v2.5.0`) | Extended outlines, drafting/revising paragraphs, terminology and flow checks, empirical submission gating (`--require-analysis-audit` / `.research/analysis_audit.json`), and reviewer response letters |
+| `academic-writing-skills` (`v2.6.0`) | Extended outlines, drafting/revising paragraphs, terminology and flow checks, empirical submission gating (`--require-analysis-audit` / `.research/analysis_audit.json`), and reviewer response letters |
 | `paper-review` | Review-only scientific critique memo (no direct manuscript edits), with discipline overlays and round checks |
 | `manuscript-delegate-pass` *(external optional)* | Delegate a scoped block edit/check to another model with SHA-256 prepare → verify |
 | Hub `project submission-readiness` | Read-only 5-pillar pre-submission readiness check (waivers bound to current snapshot) |

@@ -1,5 +1,5 @@
 version: 4
-updated: "2026-12-20"
+updated: "2026-12-22"
 catalog_name: ai-research-skills
 description: Curated AI skills for research workflows, literature management, academic writing, and multi-agent delegation.
 
@@ -30,7 +30,7 @@ families:
     install:
       summary: Install all packaged research-hub skills through the research-hub CLI; `setup` is the recommended onboarding (init + install + persona + optional NotebookLM login in one command), and `open` (in `research-hub-pipeline>=1.3.0` or source install; check `research-hub open --help` first) launches the local SQLite visual workstation.
       commands:
-        - pip install -U "research-hub-pipeline>=1.15.0"
+        - pip install -U "research-hub-pipeline>=1.16.0"
         - research-hub setup --persona researcher  # or: analyst | humanities | internal
       optional_commands:
         - pip install "research-hub-pipeline[playwright]"
@@ -454,12 +454,15 @@ families:
           Sync note (`research-hub` `v1.15.0` / `0.5.67`, 2026-12-20): adds
           optional `print_width_in`, `min_print_pt`, and explicit `palette`
           fields in `figures.schema.json` (synced with `skills_data/`).
+          Sync note (`research-hub` `v1.16.0` / `0.5.68`, 2026-12-22, commit `d07b9a4f`): adds
+          `extraction_quality` tagging, Two-Pass `check-analysis` handoff,
+          and `context revision-impact` R1->R2 cascade trace.
         lifecycle_status: active
         workflow_stages: [synthesize, write]
         runtime_mode: instructions
-        mutation_class: local-reversible
-        human_gates: []
-        integrations: [filesystem]
+        mutation_class: mixed
+        human_gates: [external_write]
+        integrations: [research-hub, filesystem, zotero, obsidian]
       - name: paper-summarize
         directory: skills/paper-summarize
         repo_url: https://github.com/WenyuChiou/research-hub
@@ -669,8 +672,8 @@ families:
         lifecycle_status: active
         workflow_stages: [discover, cross-cutting]
         runtime_mode: hybrid
-        mutation_class: mixed
-        human_gates: [external_write]
+        mutation_class: read-only
+        human_gates: []
         integrations: [zotero, research-hub]
       - name: research-workflow-orchestrator
         directory: skills/research-workflow-orchestrator
@@ -802,6 +805,7 @@ families:
           2026-12-17 sync note (`2.3.0`, commit `c1118e59`, PR #69): switches `publication_figure_template.py` default panel tags to `(a)`/`(b)`/`(c)` across domains with explicit `nature` (`a`/`b`) and `science-cell` (`A`/`B`) overrides, adds `FIG010` PDF `/Type3` bitmap font and corrupt-PDF checks plus `11 pt` `FIG008` PDF micro-text and O(N) negative scientific mathtext precision in `audit_figure_style.py`, upgrades `Table 1.` spanner examples across EN/zh-TW/zh-CN, and routes complex multi-domain plots/tables and 4-step hybrid diagrams to companion `WenyuChiou/technical-visual-explainer` (`v1.1.0`, superseded by `v1.1.1` commit `810616ae`) (`43/43` regression checks, `adapter_version: 1.0.0`, `verified_files: 186`).
           2026-12-18 sync note (`2.3.0`, commit `4ef6aea5`, PR #70/#71): streamlines cover READMEs, restores localized section-guide link tables across `docs/USER_GUIDE{,.zh-TW,.zh-CN}.md`, and aligns `Meta Muse Code` labels without altering `skills/**`. Historical accepted baseline `1.3.24` and `verified_on` remain unchanged.
           2026-12-20 sync note (`2.5.0`, commit `c9ea3309`, PR #73): adds pure-stdlib `audit_analysis_report.py` (`ANALYSIS001`–`ANALYSIS006`) wired into `manuscript_check.py` (mirrored byte-identically across EN/zh-TW/zh-CN) and bundled in flat delegate shims (`install_flat_host_shims.py`), enforcing strict empty/SKIP/empty-manifest rejection, per-code `--analysis-accept-warn` (including warning-only audits), explicit `--project-root` only, stateless `project_scopes` & placeholder ID blocking, streamed 1 MiB SHA-256 + size pre-checks, symlink/junction rejection, and `discovery` replay (`adapter_version: 1.0.0`, `verified_files: 192`). Historical accepted baseline `1.3.24` and `verified_on` remain unchanged.
+          2026-12-22 sync note (`2.6.0`, commit `2be81289`, PR #74): adds `audit_epistemic_diff.py` (`EPIST001`–`EPIST004`), `audience-contract.md` (6 reader archetypes, EN/zh-TW/zh-CN), `paper-review` `READER:` + `reporting-guidelines.md` (`PRISMA`/`CONSORT`/`STROBE`), CJK sentence splitting & `PROSE023`–`PROSE027` diagnostics, `PROSE017` demotion to diagnostic, and `ANALYSIS007` waiver-vs-failing-audit conflict guard. Historical accepted baseline `1.3.24` and `verified_on` remain unchanged.
         lifecycle_status: active
         workflow_stages: [write, release]
         runtime_mode: instructions
