@@ -5,7 +5,7 @@
 > Gemini commands below are preserved historical evidence only. Current machine
 > status is catalog v4 plus the optional `agent-collab-harness` extension.
 
-**Current catalog sync:** 2026-12-23 for catalog 1.11.1 docs.
+**Current catalog sync:** 2026-12-23 for catalog 1.11.2 docs.
 Current machine-readable status lives in
 [`catalog/skills.yml`](../catalog/skills.yml): 18 active skills across
 5 plugins plus 2 registered optional companions (`technical-visual-explainer`
@@ -28,6 +28,11 @@ Static schema checks do not establish live host behavior. Report-only monthly he
 **Tester:** Claude (Opus 4.7) against the user's real workspace (1100+
 papers in `knowledge-base`, active Zotero library, live NotebookLM
 session).
+
+## 2026-12-23 — v1.11.2 Badge Polish, Calibrated Custom Chips & AWS v2.7.3 Sync (T1)
+
+- **Badge & chip polish across all 5 READMEs (`README{,.zh-TW,.zh-CN,.ja,.ko}.md`):** Removed the clashing Shields.io MIT badge above the hero cover (cover first, bolded active language link below), trimmed to 4 authentic platform/tool rows (15 chips, zero duplicate `Gemini`, zero homemade internal-module chips), tightened category-to-chip spacing (`<sub>**Category**</sub><br>`), calibrated custom chip typography to `reply-like-me` (`Segoe UI` semibold `1.74 px` stem, `x_start=32.7`, `baseline_y=19.04`, `cap_h=10.19`), and added crisp inner tile borders to `NotebookLM` (`#0a0a0a`/`#43474b`) and `Obsidian` (`#26143c`/`#4c356b`). Visually verified on GitHub dark (`#0d1117`) and light (`#ffffff`) via Playwright screenshot.
+- **Manifest observation sync:** Updated `academic-writing-skills` to `2.7.3` (`d55b2143`, PRs #79/#80).
 
 ## 2026-12-23 — v1.11.1 Cover-First Ecosystem READMEs, Vector Agent Chips & Academic Writing Sync (T1)
 
