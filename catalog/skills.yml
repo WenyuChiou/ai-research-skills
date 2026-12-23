@@ -807,6 +807,7 @@ families:
           2026-12-20 sync note (`2.5.0`, commit `c9ea3309`, PR #73): adds pure-stdlib `audit_analysis_report.py` (`ANALYSIS001`–`ANALYSIS006`) wired into `manuscript_check.py` (mirrored byte-identically across EN/zh-TW/zh-CN) and bundled in flat delegate shims (`install_flat_host_shims.py`), enforcing strict empty/SKIP/empty-manifest rejection, per-code `--analysis-accept-warn` (including warning-only audits), explicit `--project-root` only, stateless `project_scopes` & placeholder ID blocking, streamed 1 MiB SHA-256 + size pre-checks, symlink/junction rejection, and `discovery` replay (`adapter_version: 1.0.0`, `verified_files: 192`). Historical accepted baseline `1.3.24` and `verified_on` remain unchanged.
           2026-12-22 sync note (`2.6.0`, commit `2be81289`, PR #74): adds `audit_epistemic_diff.py` (`EPIST001`–`EPIST004`), `audience-contract.md` (6 reader archetypes, EN/zh-TW/zh-CN), `paper-review` `READER:` + `reporting-guidelines.md` (`PRISMA`/`CONSORT`/`STROBE`), CJK sentence splitting & `PROSE023`–`PROSE027` diagnostics, `PROSE017` demotion to diagnostic, and `ANALYSIS007` waiver-vs-failing-audit conflict guard. Historical accepted baseline `1.3.24` and `verified_on` remain unchanged.
           2026-12-23 sync note (`2.7.1`, commit `3de3acc`, PRs #76/#75/#77/#78): incorporates `v2.6.1` cover-first READMEs + `docs/PAPER_REVIEW{,.zh-TW,.zh-CN}.md`, `v2.7.0` structure/flow review (`audit_revision_coherence.py`, `outline-to-paragraph.md`, `revising-across-requests.md`, `field-writing-profiles.md`, `figure_kit.py` + `ex5_diagram`/`ex6_printsize`), `v2.7.1` strict proofread `MEANING_DRIFT` claim-level fixes & complete flat-host shim bundling, and PR #78 canonical 3-row agent chips (`Claude Duet · Muse · Grok Bot · dots`). Historical accepted baseline `1.3.24` and `verified_on` remain unchanged.
+          2026-12-23 sync note (`2.7.3`, commit `d55b214`, PRs #79/#80): matches clauses before comparing negation, reads bracketed years, locks stated questions, and reports Chinese renames. Historical accepted baseline `1.3.24` and `verified_on` remain unchanged.
         lifecycle_status: active
         workflow_stages: [write, release]
         runtime_mode: instructions
@@ -845,6 +846,7 @@ families:
           mechanisms and observable formulaic prose.
 
           2026-12-23 sync note (`2.7.1`, commit `3de3acc`, PRs #76/#75/#77/#78): adds 10-second `paper-review` first screen + `docs/PAPER_REVIEW{,.zh-TW,.zh-CN}.md` doorway (`v2.6.1`), `v2.7.0`/`v2.7.1` structure/coherence/strict-proofread enhancements, and canonical 3-row agent chip headers. Historical accepted baseline `1.3.24` and `verified_on` remain unchanged.
+          2026-12-23 sync note (`2.7.3`, commit `d55b214`, PRs #79/#80): manifest observation synced with `academic-writing-skills` `2.7.3`. Historical accepted baseline `1.3.24` and `verified_on` remain unchanged.
         lifecycle_status: active
         workflow_stages: [write, release]
         runtime_mode: instructions

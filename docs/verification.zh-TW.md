@@ -4,7 +4,7 @@
 > catalog、marketplace、install 或 routing surface。下方 Gemini 指令只保留為歷史
 > 證據。目前 machine-readable 狀態是 catalog v4 與選配 `agent-collab-harness`。
 
-**目前 catalog 同步：** 2026-12-23，對應 catalog 1.11.1 文件。
+**目前 catalog 同步：** 2026-12-23，對應 catalog 1.11.2 文件。
 機器可讀狀態以 [`catalog/skills.yml`](../catalog/skills.yml) 為準：
 5 個 plugin、18 個 active skills 另登記 2 個選配伴隨技能（`technical-visual-explainer`
 `v1.2.0`、`research-talk-coach` `v1.0.0`）；`research-workspace` 有 13 個 skills，
@@ -26,6 +26,11 @@ Phase 2 閉環接線：`research-hub` / `research-workspace`（`v1.15.0` / `0.5.
 完整逐項命令、預期、實際輸出與證據路徑見英文版 [verification.md](verification.md)。本檔提供中文使用者的快速摘要與本次 pass 變更紀錄。
 
 [`catalog/skills.yml`](../catalog/skills.yml) 的 `verified_on` 欄位是機器可讀的真實來源。
+
+## 2026-12-23 — v1.11.2 README 徽章精修、自訂 Chip 幾何校準與 AWS v2.7.3 同步（T1）
+
+- **5 語系 README 徽章精修：** 移除封面圖上方衝突的綠色 Shields.io MIT 徽章（改為封面置頂、下方語言切換並加粗當前語系）；精簡為 4 列真實平台／工具（15 枚 chip，移除重複 `Gemini` 與自製內部模組 chip）；收緊分類標題與 chip 間距（`<sub>**Category**</sub><br>`）；校準自訂 chip 字重與基線對齊 `reply-like-me`（`Segoe UI` semibold `1.74 px`、`x_start=32.7`、`baseline_y=19.04`、`cap_h=10.19`），並為 `NotebookLM`（`#0a0a0a`/`#43474b`）與 `Obsidian`（`#26143c`/`#4c356b`）補上內框描邊；經 Playwright 深淺雙底色實拍核驗。
+- **Manifest observation 同步：** 更新 `academic-writing-skills` 至 `2.7.3`（`d55b2143`，PR #79/#80）。
 
 ## 2026-12-23 — v1.11.1 封面優先 README、矢量代理徽章與 Academic Writing v2.7.1 同步（T1）
 

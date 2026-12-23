@@ -15,6 +15,14 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.11.2] - 2026-12-23
+
+### Changed
+
+- Polished all 5 localized README headers and badge walls (`README.md`, `README.zh-TW.md`, `README.zh-CN.md`, `README.ja.md`, `README.ko.md`) against the `reply-like-me` benchmark: cover image first with centered language switcher below (active language bolded), removed the clashing green Shields.io MIT badge above the artwork, trimmed from 5 rows / 19 chips to 4 authentic platform/tool rows (15 chips, zero duplicate `Gemini`, zero homemade internal-module chips), and tightened label-to-chip spacing (`<sub>**Category**</sub><br>`).
+- Calibrated custom vector `chip-*.svg` typography (`Segoe UI` semibold `1.74 px` stem, `x_start=32.7`, `baseline_y=19.04`, `cap_h=10.19`) to match `reply-like-me` chips, and added crisp inner borders to dark icon tiles (`chip-notebooklm.svg` `#0a0a0a`/`#43474b`, `chip-obsidian.svg` `#26143c`/`#4c356b`).
+- Synchronized `.claude-plugin/marketplace.json` (`1.11.2`), `test-corpus/integration/manifest-observations.json`, `catalog/skills.yml`, `docs/accepted-source-verification.md`, `docs/glossary{,.zh-TW}.md`, `docs/verification{,.zh-TW}.md`, and `tests/test_academic_manifest_observation.py` to `academic-writing-skills` `2.7.3` (`d55b2143`, PRs #79/#80).
+
 ## [1.11.1] - 2026-12-23
 
 ### Added
@@ -2688,6 +2696,7 @@ Pinning `marketplace.json` plugin `ref` to `v0.1.0` is deferred — see
 - `LICENSE` — MIT.
 
 [Unreleased]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.10.0...HEAD
+[1.11.2]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.11.1...v1.11.2
 [1.11.1]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.11.0...v1.11.1
 [1.11.0]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.10.0...v1.11.0
 [1.10.0]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.9.15...v1.10.0
