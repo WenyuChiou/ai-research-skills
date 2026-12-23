@@ -5,7 +5,7 @@
 > Gemini commands below are preserved historical evidence only. Current machine
 > status is catalog v4 plus the optional `agent-collab-harness` extension.
 
-**Current catalog sync:** 2026-12-22 for catalog 1.11.0 docs.
+**Current catalog sync:** 2026-12-23 for catalog 1.11.1 docs.
 Current machine-readable status lives in
 [`catalog/skills.yml`](../catalog/skills.yml): 18 active skills across
 5 plugins plus 2 registered optional companions (`technical-visual-explainer`
@@ -20,12 +20,20 @@ plus the cross-repo contract smoke checker (`scripts/check_cross_repo_smoke.py`)
 Historical audit sections below preserve point-in-time evidence, including
 the 2026-05-09 archived `gemini-delegate` checks.
 
+Static schema checks do not establish live host behavior. Report-only monthly health/drift checks never renew a human verification date, and unresolved findings need human review.
+
 **Last full historical run:** 2026-05-09 (delegate cleanup pass; supersedes 2026-04-25 T1 promotion pass)
 **Tested on:** Windows 11, Python 3.14, `research-hub-pipeline` 0.45.0,
 `codex-cli` 0.121.0, `gemini` 0.38.2.
 **Tester:** Claude (Opus 4.7) against the user's real workspace (1100+
 papers in `knowledge-base`, active Zotero library, live NotebookLM
 session).
+
+## 2026-12-23 — v1.11.1 Cover-First Ecosystem READMEs, Vector Agent Chips & Academic Writing Sync (T1)
+
+- **`academic-writing-skills` (`v2.7.1`, commit `3de3acc`, PRs #76/#75/#77/#78):** Synchronized `v2.6.1` 10-second `paper-review` first screen & `docs/PAPER_REVIEW{,.zh-TW,.zh-CN}.md`, `v2.7.0` structure/flow/figure_kit additions (`audit_revision_coherence.py`, `figure_kit.py`, `ex5_diagram`, `ex6_printsize`), `v2.7.1` claim-level `MEANING_DRIFT` strict proofread fixes & complete flat-host shim bundling, and PR #78 canonical 3-row agent chips (`pytest`, `skill-version-guard`, `Greptile Review` PASS).
+- **`research-hub` (`v1.16.0` / `0.5.68`, commit `df47cbf0`, PR #370) & `zotero-skills` (`0.4.0`, commit `5a4c20b1`, PR #14):** Docs-only canonical badge alignment (`Coding & CLI agents`, `Personal agents`: `Claude Duet · Muse · Grok Bot · dots`, bold custom vector chips); `src/`, `skills/`, and `plugin.json` blobs unchanged (CI + Greptile `5/5` APPROVED + Codex 0 findings).
+- **`ai-research-skills` (`v1.11.1`):** Cover-first redesign across all 5 localized READMEs (`README{,.zh-TW,.zh-CN,.ja,.ko}.md`) with 18 bold `28px` vector chips (`docs/img/chips/`), collapsed roadmap `<details>`, 6-row `Skills by Task` table, de-disclaimed `Verification Scope` row (detailed limits moved here), tightened `docs/optional-connectors.md` title, and updated `test_catalog.py` / `test_closeout_documentation.py`.
 
 ## 2026-12-22 — v1.11.0 Layer 1 Contracts, Optional Connectors & Phase 3 Sync (T1)
 

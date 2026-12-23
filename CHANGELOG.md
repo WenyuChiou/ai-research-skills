@@ -15,6 +15,21 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.11.1] - 2026-12-23
+
+### Added
+
+- Added 18 bold `28px` `reply-like-me`-style vector `chip-*.svg` badges and `CREDITS.md` under `docs/img/chips/` (zero `<text>` tags, zero external URLs, LF-normalized), grouped canonically across Coding & CLI agents (`Claude Code · Codex · Gemini · Antigravity · Cursor · OpenClaw`), Personal agents (`Claude Duet · Muse · Grok Bot · dots`), Chat & web apps (`Claude · ChatGPT · Gemini`), Library & notes (`Zotero · Obsidian · NotebookLM`), and Workstation/writing/review (`Research Hub · Academic Writing · Paper Review`).
+
+### Changed
+
+- Redesigned all 5 localized READMEs (`README.md`, `README.zh-TW.md`, `README.zh-CN.md`, `README.ja.md`, `README.ko.md`) cover-first with categorized chips, collapsed roadmap `<details>`, 6-row `Skills by Task` table, and concise de-disclaimed `Verification Scope` row (detailed limits moved to `docs/verification{,.zh-TW}.md`); shortened `docs/optional-connectors.md` heading to `# Optional Connectors`.
+- Updated `tests/test_catalog.py` to require all canonical agents and verify local `<img src="...">` chip paths across all 5 READMEs, and updated `tests/test_closeout_documentation.py` to verify machine health/live-boundary clauses in `docs/verification{,.zh-TW}.md`.
+- Synchronized `.claude-plugin/marketplace.json` (`1.11.1`), `catalog/skills.yml`, `test-corpus/integration/manifest-observations.json`, `docs/accepted-source-verification.md`, `docs/glossary{,.zh-TW}.md`, `docs/verification{,.zh-TW}.md`, and pinned observation tests to:
+  - `academic-writing-skills` `v2.7.1` (`3de3acce`, PRs #76/#75/#77/#78)
+  - `research-hub` / `research-workspace` `v1.16.0` / `0.5.68` (`df47cbf0`, docs PR #370; manifest blob unchanged)
+  - `zotero-skills` `0.4.0` (`5a4c20b1`, docs PR #14; manifest blob unchanged)
+
 ## [1.11.0] - 2026-12-22
 
 ### Added
@@ -2673,6 +2688,7 @@ Pinning `marketplace.json` plugin `ref` to `v0.1.0` is deferred — see
 - `LICENSE` — MIT.
 
 [Unreleased]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.10.0...HEAD
+[1.11.1]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.11.0...v1.11.1
 [1.11.0]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.10.0...v1.11.0
 [1.10.0]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.9.15...v1.10.0
 [1.9.15]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.9.14...v1.9.15

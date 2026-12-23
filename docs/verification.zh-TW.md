@@ -4,7 +4,7 @@
 > catalog、marketplace、install 或 routing surface。下方 Gemini 指令只保留為歷史
 > 證據。目前 machine-readable 狀態是 catalog v4 與選配 `agent-collab-harness`。
 
-**目前 catalog 同步：** 2026-12-22，對應 catalog 1.11.0 文件。
+**目前 catalog 同步：** 2026-12-23，對應 catalog 1.11.1 文件。
 機器可讀狀態以 [`catalog/skills.yml`](../catalog/skills.yml) 為準：
 5 個 plugin、18 個 active skills 另登記 2 個選配伴隨技能（`technical-visual-explainer`
 `v1.2.0`、`research-talk-coach` `v1.0.0`）；`research-workspace` 有 13 個 skills，
@@ -17,6 +17,8 @@ Phase 2 閉環接線：`research-hub` / `research-workspace`（`v1.15.0` / `0.5.
 下方保留 point-in-time 歷史稽核證據，包含 2026-05-09 archived
 `gemini-delegate` checks。
 
+靜態結構檢查不代表 live host 行為已驗證；每月 report-only health／drift 檢查不會更新人工驗證日期，未解決的發現仍需人工審查。
+
 **最近一次完整歷史 run：** 2026-05-09（delegate 清理 pass；接續 2026-04-25 T1 升級 pass）
 **測試環境：** Windows 11、Python 3.14、`research-hub-pipeline` 0.45.0、`codex-cli` 0.121.0、`gemini` 0.38.2。
 **測試者：** Claude（Opus 4.7），對使用者真實工作區（`knowledge-base` 1100+ 篇論文、活躍 Zotero 庫、現役 NotebookLM session）執行。
@@ -24,6 +26,12 @@ Phase 2 閉環接線：`research-hub` / `research-workspace`（`v1.15.0` / `0.5.
 完整逐項命令、預期、實際輸出與證據路徑見英文版 [verification.md](verification.md)。本檔提供中文使用者的快速摘要與本次 pass 變更紀錄。
 
 [`catalog/skills.yml`](../catalog/skills.yml) 的 `verified_on` 欄位是機器可讀的真實來源。
+
+## 2026-12-23 — v1.11.1 封面優先 README、矢量代理徽章與 Academic Writing v2.7.1 同步（T1）
+
+- **`academic-writing-skills`（`v2.7.1`，commit `3de3acc`，PR #76/#75/#77/#78）：** 同步 `v2.6.1` 的 `paper-review` 10 秒第一屏與 `docs/PAPER_REVIEW{,.zh-TW,.zh-CN}.md`、`v2.7.0` 結構與圖表範本（`audit_revision_coherence.py`、`figure_kit.py`、`ex5_diagram`、`ex6_printsize`）、`v2.7.1` `MEANING_DRIFT` 嚴格校對修正與完整 flat-host shim，以及 PR #78 三列標準代理徽章（`pytest`、`skill-version-guard`、`Greptile Review` 全綠）。
+- **`research-hub`（`v1.16.0` / `0.5.68`，commit `df47cbf0`，PR #370）與 `zotero-skills`（`0.4.0`，commit `5a4c20b1`，PR #14）：** 僅更新文件與三列標準加粗矢量徽章（`Personal agents`：`Claude Duet · Muse · Grok Bot · dots`），`src/`、`skills/` 與 `plugin.json` blob 不變（CI + Greptile `5/5` APPROVED + Codex 0 findings）。
+- **`ai-research-skills`（`v1.11.1`）：** 改版 5 語系封面優先 README、匯入 18 枚加粗 `28px` 矢量 chip（`docs/img/chips/`）、收合全景路線圖 `<details>`、精簡為 6 列任務表、移除過度 disclaim（細項集中至本頁）、精簡 `docs/optional-connectors.md` 標題，並更新 `test_catalog.py` 與 `test_closeout_documentation.py`。
 
 ## 2026-12-22 — v1.11.0 Layer 1 契約、選用連接器與 Phase 3 同步（T1）
 
