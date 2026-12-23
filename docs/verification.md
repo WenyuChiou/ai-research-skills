@@ -5,7 +5,7 @@
 > Gemini commands below are preserved historical evidence only. Current machine
 > status is catalog v4 plus the optional `agent-collab-harness` extension.
 
-**Current catalog sync:** 2026-12-23 for catalog 1.11.3 docs.
+**Current catalog sync:** 2026-12-23 for catalog 1.11.4 docs.
 Current machine-readable status lives in
 [`catalog/skills.yml`](../catalog/skills.yml): 18 active skills across
 5 plugins plus 2 registered optional companions (`technical-visual-explainer`
@@ -28,6 +28,10 @@ Static schema checks do not establish live host behavior. Report-only monthly he
 **Tester:** Claude (Opus 4.7) against the user's real workspace (1100+
 papers in `knowledge-base`, active Zotero library, live NotebookLM
 session).
+
+## 2026-12-23 — v1.11.4 Child-Repo Badge Polish Sync (T1)
+
+- **Manifest observation & preview pin sync:** Refreshed recorded commit/tree observations and the 5-locale Research Hub preview pin to the badge-polish child-repo heads: `research-hub` `0.5.68` (`cb82a9dc`, PR #371), `zotero-skills` `0.4.0` (`1a0492cb`, PR #15), and `academic-writing-skills` `2.8.2` (`1878310b`, PR #85). Accepted baselines and plugin versions remain unchanged; manifest-only refresh.
 
 ## 2026-12-23 — v1.11.3 Academic Writing v2.8.2 Sync (T1)
 

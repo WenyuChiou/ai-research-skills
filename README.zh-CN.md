@@ -10,7 +10,7 @@
 
 **收录 18 个开放 `SKILL.md` 模块，供研究生、博士后和科研支持人员使用。**
 
-图解对应 8 阶段研究流程；独立本地工作台见 [Research Hub 实际界面（预览版，英文）](https://github.com/WenyuChiou/research-hub/blob/df47cbf03df758ed07a28458164d17dfafbc418b/README.md#workspace-preview)。
+图解对应 8 阶段研究流程；独立本地工作台见 [Research Hub 实际界面（预览版，英文）](https://github.com/WenyuChiou/research-hub/blob/cb82a9dc44d13ba91088afd3455a6fc7bde72c34/README.md#workspace-preview)。
 
 <sub>**编程与命令行助手**</sub><br>
 <img src="docs/img/chips/chip-claude-code.svg" alt="Claude Code" height="28"> <img src="docs/img/chips/chip-codex.svg" alt="Codex" height="28"> <img src="docs/img/chips/chip-antigravity.svg" alt="Antigravity" height="28"> <img src="docs/img/chips/chip-cursor.svg" alt="Cursor" height="28"> <img src="docs/img/chips/chip-openclaw.svg" alt="OpenClaw" height="28">
