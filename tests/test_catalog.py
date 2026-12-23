@@ -95,8 +95,8 @@ def test_zh_readme_mirrors_persona_table():
 
 def test_multilingual_readmes_have_language_switcher_and_skill_tables():
     """All 5 language READMEs (en, zh-TW, zh-CN, ja, ko) must cross-link,
-    avoid personal-agent prose clutter, cover all 5 core AI hosts, list all
-    18 core + companion skills, and resolve every local link/image."""
+    list all canonical coding/CLI and personal agents, cover all 18 core +
+    companion skills, and resolve every local link/image."""
     data = yaml.safe_load((ROOT / "catalog" / "skills.yml").read_text(encoding="utf-8"))
     core_skills = [s["name"] for f in data["families"] for s in f["skills"]]
     locales = ["README.md", "README.zh-TW.md", "README.zh-CN.md", "README.ja.md", "README.ko.md"]
@@ -104,16 +104,29 @@ def test_multilingual_readmes_have_language_switcher_and_skill_tables():
         text = (ROOT / fname).read_text(encoding="utf-8")
         for target in locales:
             assert f"({target})" in text, f"{fname} missing language link to {target}"
-        for host in ("Claude Code", "Codex", "Gemini", "Antigravity", "Cursor"):
-            assert host in text, f"{fname} missing core AI host {host}"
-        for removed in ("Muse", "OpenClaw"):
-            assert removed not in text, f"{fname} should not contain personal-agent prose {removed}"
+        for host in (
+            "Claude Code",
+            "Codex",
+            "Gemini",
+            "Antigravity",
+            "Cursor",
+            "OpenClaw",
+            "Claude Duet",
+            "Muse",
+            "Grok Bot",
+            "dots",
+        ):
+            assert host in text, f"{fname} missing canonical agent {host}"
         for skill_name in [*core_skills, "research-talk-coach", "technical-visual-explainer"]:
             assert skill_name in text, f"{fname} missing skill {skill_name}"
         for rel_target in re.findall(r"\[[^]]*\]\(([^)#]+)(?:#[^)]*)?\)", text):
             if rel_target.startswith(("https://", "http://", "mailto:")):
                 continue
             assert (ROOT / rel_target).exists(), f"{fname} has broken local link {rel_target}"
+        for img_src in re.findall(r'<img[^>]+src="([^"]+)"', text):
+            if img_src.startswith(("https://", "http://")):
+                continue
+            assert (ROOT / img_src).exists(), f"{fname} has broken local <img> src {img_src}"
 
 
 def test_researcher_workflow_checklist_lists_core_research_combinations():

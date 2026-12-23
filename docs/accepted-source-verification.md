@@ -123,23 +123,23 @@ The offline validator binds recorded manifest bytes to their Git blob hash.
 Commit/tree IDs are recorded provenance: it does **not** independently prove
 commit-to-tree-to-path linkage or remote origin. A maintainer must verify that
 lineage from the canonical source before adding a real observation. The Zotero
-0.4.0 observation comes from commit `f86213a6e7c6070bd0fbb3abc0975f0c74f0ebe4`
-(tree `1dda31776b0a11e71f1bc14a2278fabef9eb14d7`, manifest blob
-`eaabcb7b42c437f8cf052b4079d44001f2228a60`; GitHub Release `v0.4.0` published on
-2026-12-18; historical accepted baseline remains `0.3.1`). The earlier Hub
-0.5.10 observation and accepted source reviews through 0.5.20 are preserved in
+0.4.0 observation comes from commit `5a4c20b11a2569c20f8757111b9a5bc0b5d59cf5`
+(tree `23122243441209d395833958bb0e3a26afeaf982`, manifest blob
+`eaabcb7b42c437f8cf052b4079d44001f2228a60`; docs-only README chip alignment PR #14;
+GitHub Release `v0.4.0` published on 2026-12-18; historical accepted baseline remains `0.3.1`).
+The earlier Hub 0.5.10 observation and accepted source reviews through 0.5.20 are preserved in
 the Hub source history. The active Hub 0.5.68 record (`research-hub` `v1.16.0`,
-PR #368, PyPI `research-hub-pipeline==1.16.0`) is a manifest-only
-observation at commit `d07b9a4f97cac0e708be366bcc1711df716443bb`, with tree
-`98301937395e02e6a13560e5873404c4764b67cc` and plugin manifest blob
+PR #368 + docs-only chip alignment PR #370, PyPI `research-hub-pipeline==1.16.0`) is a manifest-only
+observation at commit `df47cbf03df758ed07a28458164d17dfafbc418b`, with tree
+`238b7530ca4a8aa87543d837fafb995de360c8f4` and plugin manifest blob
 `bf505578409d40c4aa2967be033be356c854ad08`, not a renewed accepted-source
 review. The accepted Hub baseline remains 0.5.20, and the floating installation
 ref remains `master`. No source-content or host-loading acceptance is renewed.
 
-The current academic-writing-skills 2.6.0 cache observation follows `main`
-at commit `2be81289bd7ccf2b23ff4f4d246bcadbd10fe65e`, tree
-`0d18f6aa3447ad0103a4aeedef7430c3c3145cf3` and plugin manifest blob
-`cfca7756d7e9a1ef9716b0cc273e3b7fefcf8cc7`. The accepted snapshot remains
+The current academic-writing-skills 2.7.1 cache observation follows `main`
+at commit `3de3accecf8304483a3f736175ddab30211c4171`, tree
+`f6ae9be30ff5ba2b2d7f5bc20c3213d6d680c323` and plugin manifest blob
+`8299959cc51b9cab698b18eccb6a8dc491afdb22`. The accepted snapshot remains
 1.3.24. This refresh covers only the manifest.
 
 The previous academic-writing-skills 2.4.0 cache observation followed `main`

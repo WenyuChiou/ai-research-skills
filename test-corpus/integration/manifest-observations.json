@@ -8,8 +8,8 @@
         "version": "0.4.0"
       },
       "ref": "master",
-      "commit": "f86213a6e7c6070bd0fbb3abc0975f0c74f0ebe4",
-      "tree": "1dda31776b0a11e71f1bc14a2278fabef9eb14d7",
+      "commit": "5a4c20b11a2569c20f8757111b9a5bc0b5d59cf5",
+      "tree": "23122243441209d395833958bb0e3a26afeaf982",
       "manifest_blob": "eaabcb7b42c437f8cf052b4079d44001f2228a60",
       "manifest_text": "{\n  \"name\": \"zotero-skills\",\n  \"description\": \"Full Zotero CRUD: search, add, update, tag, trash/restore, delete, merge duplicates, and attach PDFs via pyzotero. Dual local/Web API routing; writes work even when the separately configured zotero MCP server is read-only.\",\n  \"version\": \"0.4.0\",\n  \"author\": {\n    \"name\": \"Wenyu Chiou\"\n  },\n  \"homepage\": \"https://github.com/WenyuChiou/zotero-skills\",\n  \"repository\": \"https://github.com/WenyuChiou/zotero-skills\",\n  \"license\": \"MIT\",\n  \"keywords\": [\n    \"zotero\",\n    \"research\",\n    \"citations\",\n    \"literature-management\"\n  ]\n}\n",
       "scope": "manifest-only; not accepted-source or published-release verification"
@@ -21,8 +21,8 @@
         "version": "0.5.68"
       },
       "ref": "master",
-      "commit": "d07b9a4f97cac0e708be366bcc1711df716443bb",
-      "tree": "98301937395e02e6a13560e5873404c4764b67cc",
+      "commit": "df47cbf03df758ed07a28458164d17dfafbc418b",
+      "tree": "238b7530ca4a8aa87543d837fafb995de360c8f4",
       "manifest_blob": "bf505578409d40c4aa2967be033be356c854ad08",
       "manifest_text": "{\n  \"name\": \"research-workspace\",\n  \"description\": \"13 research-hub skills, including empirical data/model/figure verification, a resumable human-in-the-loop workflow orchestrator, literature triage, context compression, project orientation, research design, verified multi-agent routing, NotebookLM brief verification, paper memory and summaries, Zotero curation, gap-to-topic decisions, and the research-hub CLI operator. Auto-discovered from skills/<name>/SKILL.md.\",\n  \"version\": \"0.5.68\",\n  \"author\": {\n    \"name\": \"Wenyu Chiou\"\n  },\n  \"homepage\": \"https://github.com/WenyuChiou/research-hub\",\n  \"repository\": \"https://github.com/WenyuChiou/research-hub\",\n  \"license\": \"MIT\",\n  \"keywords\": [\"research\", \"zotero\", \"obsidian\", \"notebooklm\", \"literature-review\", \"academic\"]\n}\n",
       "scope": "manifest-only; not accepted-source or published-release verification"
@@ -31,13 +31,13 @@
       "repo_url": "https://github.com/WenyuChiou/academic-writing-skills",
       "plugin": {
         "name": "academic-writing-skills",
-        "version": "2.6.0"
+        "version": "2.7.1"
       },
       "ref": "main",
-      "commit": "2be81289bd7ccf2b23ff4f4d246bcadbd10fe65e",
-      "tree": "0d18f6aa3447ad0103a4aeedef7430c3c3145cf3",
-      "manifest_blob": "cfca7756d7e9a1ef9716b0cc273e3b7fefcf8cc7",
-      "manifest_text": "{\n  \"name\": \"academic-writing-skills\",\n  \"description\": \"Frame research arguments, plan and revise connected paragraphs, and review academic evidence. Progressive section and domain guides cover abstracts, supplements, references and reviewer responses, with checks scoped to a passage, section or revision package.\",\n  \"version\": \"2.6.0\",\n  \"author\": {\n    \"name\": \"Wenyu Chiou\"\n  },\n  \"homepage\": \"https://github.com/WenyuChiou/academic-writing-skills\",\n  \"repository\": \"https://github.com/WenyuChiou/academic-writing-skills\",\n  \"license\": \"MIT\",\n  \"keywords\": [\n    \"academic-writing\",\n    \"manuscript\",\n    \"psychometrics\",\n    \"research\",\n    \"sem\",\n    \"llm\",\n    \"water-resources\",\n    \"writing\",\n    \"peer-review\"\n  ]\n}\n",
+      "commit": "3de3accecf8304483a3f736175ddab30211c4171",
+      "tree": "f6ae9be30ff5ba2b2d7f5bc20c3213d6d680c323",
+      "manifest_blob": "8299959cc51b9cab698b18eccb6a8dc491afdb22",
+      "manifest_text": "{\n  \"name\": \"academic-writing-skills\",\n  \"description\": \"Frame research arguments, plan and revise connected paragraphs, and review academic evidence. Progressive section and domain guides cover abstracts, supplements, references and reviewer responses, with checks scoped to a passage, section or revision package.\",\n  \"version\": \"2.7.1\",\n  \"author\": {\n    \"name\": \"Wenyu Chiou\"\n  },\n  \"homepage\": \"https://github.com/WenyuChiou/academic-writing-skills\",\n  \"repository\": \"https://github.com/WenyuChiou/academic-writing-skills\",\n  \"license\": \"MIT\",\n  \"keywords\": [\n    \"academic-writing\",\n    \"manuscript\",\n    \"psychometrics\",\n    \"research\",\n    \"sem\",\n    \"llm\",\n    \"water-resources\",\n    \"writing\",\n    \"peer-review\"\n  ]\n}\n",
       "scope": "manifest-only; not accepted-source or published-release verification"
     },
     {

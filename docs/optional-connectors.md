@@ -1,4 +1,4 @@
-# Optional Connectors & Zero-Lock-In Projection Architecture
+# Optional Connectors
 
 Local core `ai-research-skills` workflows run offline with zero mandatory plugins, MCP servers, or cloud accounts (network access is only needed if you invoke optional online scholarly search such as OpenAlex/Crossref or cloud connectors). Optional host connectors accelerate discovery, structured extraction, interactive verification, and non-CLI collaboration through a **Capability Probe + One-Way Projection** pattern.
 
