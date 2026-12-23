@@ -10,7 +10,7 @@
 
 **收錄 18 個開放 `SKILL.md` 模組，供研究生、博士後與研究支援人員使用。**
 
-圖解對應 8 階段研究流程；獨立本機工作臺見 [Research Hub 實際畫面（預覽版）](https://github.com/WenyuChiou/research-hub/blob/df47cbf03df758ed07a28458164d17dfafbc418b/README.zh-TW.md#workspace-preview)。
+圖解對應 8 階段研究流程；獨立本機工作臺見 [Research Hub 實際畫面（預覽版）](https://github.com/WenyuChiou/research-hub/blob/cb82a9dc44d13ba91088afd3455a6fc7bde72c34/README.zh-TW.md#workspace-preview)。
 
 <sub>**程式與命令列助手**</sub><br>
 <img src="docs/img/chips/chip-claude-code.svg" alt="Claude Code" height="28"> <img src="docs/img/chips/chip-codex.svg" alt="Codex" height="28"> <img src="docs/img/chips/chip-antigravity.svg" alt="Antigravity" height="28"> <img src="docs/img/chips/chip-cursor.svg" alt="Cursor" height="28"> <img src="docs/img/chips/chip-openclaw.svg" alt="OpenClaw" height="28">

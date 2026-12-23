@@ -15,6 +15,14 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.11.4] - 2026-12-23
+
+### Changed
+
+- Synchronized manifest observations, verification docs, catalog sync notes, and pinned observation tests to the three docs-only child-repo badge-polish PRs: `research-hub` `0.5.68` (`cb82a9dc`, PR #371), `zotero-skills` `0.4.0` (`1a0492cb`, PR #15), and `academic-writing-skills` `2.8.2` (`1878310b`, PR #85).
+- Updated the pinned Research Hub workspace preview commit in all 5 localized READMEs (`README.md`, `README.zh-TW.md`, `README.zh-CN.md`, `README.ja.md`, `README.ko.md`) from `df47cbf0` to `cb82a9dc`.
+- Bumped `marketplace.json` `metadata.version` to `1.11.4`; plugin versions and accepted baselines remain unchanged.
+
 ## [1.11.3] - 2026-12-23
 
 ### Changed
@@ -2701,7 +2709,8 @@ Pinning `marketplace.json` plugin `ref` to `v0.1.0` is deferred — see
   matching, default-branch ↔ marketplace `ref` matching.
 - `LICENSE` — MIT.
 
-[Unreleased]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.10.0...HEAD
+[Unreleased]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.11.4...HEAD
+[1.11.4]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.11.3...v1.11.4
 [1.11.3]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.11.2...v1.11.3
 [1.11.2]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.11.1...v1.11.2
 [1.11.1]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.11.0...v1.11.1

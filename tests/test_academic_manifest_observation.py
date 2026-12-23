@@ -32,8 +32,8 @@ def test_academic_cache_observation_keeps_historical_acceptance():
     assert source['plugin']['version'] == '1.3.24'
     assert plugin['version'] == record['plugin']['version'] == '2.8.2'
     assert plugin['source']['ref'] == source['default_branch'] == record['ref'] == 'main'
-    assert record['commit'] == '655db5d364e5967301d81d533ff360127415672b'
-    assert record['tree'] == '842f52bfba9a161d9c5ff42c07cf38d753c70f3b'
+    assert record['commit'] == '1878310b5fa51afabdcd1757154852a4f3e8b8cd'
+    assert record['tree'] == '95eeabc3d1e2e8aab57c22004f760ca6ab50e994'
     raw = record['manifest_text'].encode('utf-8')
     assert hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest() == record['manifest_blob'] == '8351f84be47023ef6b5fcbefc3f38934a27100e5'
     assert len(source['skills']) == 2
