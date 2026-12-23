@@ -15,6 +15,12 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.11.3] - 2026-12-23
+
+### Changed
+
+- Synchronized the marketplace entry, manifest observation, sync notes, verification docs, and pinned observation test to `academic-writing-skills` `2.8.2` (`655db5d3`, PRs #81/#82/#83/#84). The accepted baseline stays `1.3.24`.
+
 ## [1.11.2] - 2026-12-23
 
 ### Changed
@@ -2696,6 +2702,7 @@ Pinning `marketplace.json` plugin `ref` to `v0.1.0` is deferred — see
 - `LICENSE` — MIT.
 
 [Unreleased]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.10.0...HEAD
+[1.11.3]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.11.2...v1.11.3
 [1.11.2]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.11.1...v1.11.2
 [1.11.1]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.11.0...v1.11.1
 [1.11.0]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.10.0...v1.11.0
