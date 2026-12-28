@@ -128,11 +128,11 @@ lineage from the canonical source before adding a real observation. The Zotero
 `eaabcb7b42c437f8cf052b4079d44001f2228a60`; docs-only README chip alignment PRs #14/#15;
 GitHub Release `v0.4.0` published on 2026-12-18; historical accepted baseline remains `0.3.1`).
 The earlier Hub 0.5.10 observation and accepted source reviews through 0.5.20 are preserved in
-the Hub source history. The active Hub 0.5.68 record (`research-hub` `v1.16.0`,
-PR #368 + docs-only chip alignment PRs #370/#371, PyPI `research-hub-pipeline==1.16.0`) is a manifest-only
-observation at commit `cb82a9dc44d13ba91088afd3455a6fc7bde72c34`, with tree
-`0bf61df0a352de0f8eac8dd4e33ecebe628db907` and plugin manifest blob
-`bf505578409d40c4aa2967be033be356c854ad08`, not a renewed accepted-source
+the Hub source history. The active Hub 0.5.72 record (`research-hub` `v1.17.0`,
+PR #372 + workflow checkpoint/acceptance PRs #374/#375, PyPI `research-hub-pipeline==1.17.0`) is a manifest-only
+observation at commit `970ecbebce289f0b024651111e89e6cef6d75c55`, with tree
+`bb14ca313d680fb87ab5cd035be335fa86cdf4f5` and plugin manifest blob
+`1cb995ec3ad25151a717eebdd965757cbe371159`, not a renewed accepted-source
 review. The accepted Hub baseline remains 0.5.20, and the floating installation
 ref remains `master`. No source-content or host-loading acceptance is renewed.
 

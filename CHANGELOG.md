@@ -15,6 +15,14 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.11.5] - 2026-12-28
+
+### Changed
+
+- Synchronized `.claude-plugin/marketplace.json` (`1.11.5`, `research-workspace` `0.5.72`), `catalog/skills.yml` (`research-hub-pipeline>=1.17.0`, updated `research-hub` and `paper-memory-builder` sync notes), `test-corpus/integration/manifest-observations.json`, `docs/accepted-source-verification.md`, `docs/glossary{,.zh-TW}.md`, `docs/verification{,.zh-TW}.md`, and pinned observation/install tests to `research-hub` `v1.17.0` / `0.5.72` (`970ecbeb`, PR #372 plus workflow PRs #374/#375, PyPI `research-hub-pipeline==1.17.0`, wheel SHA-256 `3712d4d40aff11bb8c8a08a537686d7f4a548c6b04bb0252694d9a309ce0410e`).
+- Updated the pinned Research Hub workspace preview commit in all 5 localized READMEs (`README.md`, `README.zh-TW.md`, `README.zh-CN.md`, `README.ja.md`, `README.ko.md`) from `cb82a9dc` to `970ecbeb`.
+- Accepted Hub baseline remains `0.5.20`; floating ref remains `master`.
+
 ## [1.11.4] - 2026-12-23
 
 ### Changed
@@ -2709,7 +2717,8 @@ Pinning `marketplace.json` plugin `ref` to `v0.1.0` is deferred — see
   matching, default-branch ↔ marketplace `ref` matching.
 - `LICENSE` — MIT.
 
-[Unreleased]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.11.4...HEAD
+[Unreleased]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.11.5...HEAD
+[1.11.5]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.11.4...v1.11.5
 [1.11.4]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.11.3...v1.11.4
 [1.11.3]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.11.2...v1.11.3
 [1.11.2]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.11.1...v1.11.2

@@ -5,7 +5,7 @@
 > Gemini commands below are preserved historical evidence only. Current machine
 > status is catalog v4 plus the optional `agent-collab-harness` extension.
 
-**Current catalog sync:** 2026-12-23 for catalog 1.11.4 docs.
+**Current catalog sync:** 2026-12-28 for catalog 1.11.5 docs.
 Current machine-readable status lives in
 [`catalog/skills.yml`](../catalog/skills.yml): 18 active skills across
 5 plugins plus 2 registered optional companions (`technical-visual-explainer`
@@ -28,6 +28,11 @@ Static schema checks do not establish live host behavior. Report-only monthly he
 **Tester:** Claude (Opus 4.7) against the user's real workspace (1100+
 papers in `knowledge-base`, active Zotero library, live NotebookLM
 session).
+
+## 2026-12-28 — v1.11.5 Research Hub v1.17.0 Citation Verification & Undermind-Parity Sync (T1)
+
+- **`research-hub` / `research-workspace` (`v1.17.0` / `0.5.72`, commit `970ecbeb`, PR #372 + PRs #374/#375, PyPI `research-hub-pipeline==1.17.0`, wheel SHA-256 `3712d4d40aff11bb8c8a08a537686d7f4a548c6b04bb0252694d9a309ce0410e`):** Multi-registry `verify_reference_metadata` (arXiv Atom with explicit `vN` conflict detection, CrossRef, OpenAlex, DataCite, Semantic Scholar), SSRF/redirect-bounded `fetch_oa_fulltext` + EuropePMC JATS XML fallback + `.paper/source_texts/<slug>.txt`, epistemic-safe `auto_signals`/`screening_status`, Nature/Vancouver/APA `_parse_in_doc_references`, `[DISPUTED QUOTE — NOT IN SOURCE]` propagation across audit/Obsidian/Zotero, MCP `sync_manuscript_citations` `verify_online`+`fetch_oa`, `analysis_verifier.py` claim-metric cross-checking, and workflow checkpoint/acceptance updates (`31/31` CI + Greptile Review PASS; Pre-PR Rounds 1–2 and Astra Option-B Rounds 1–2 PASS with `0` must-fix blockers).
+- **Manifest observation & preview pin sync:** Updated `marketplace.json` (`1.11.5`, `research-workspace` `0.5.72`), `catalog/skills.yml` (`research-hub-pipeline>=1.17.0`), `test-corpus/integration/manifest-observations.json`, `docs/accepted-source-verification.md`, and 5-locale README Research Hub preview pins (`cb82a9dc` -> `970ecbeb`). Accepted Hub baseline remains `0.5.20`.
 
 ## 2026-12-23 — v1.11.4 Child-Repo Badge Polish Sync (T1)
 
