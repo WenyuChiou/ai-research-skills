@@ -15,6 +15,12 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.11.6] - 2026-12-28
+
+### Changed
+
+- Synchronized `.claude-plugin/marketplace.json` (`1.11.6`, `academic-writing-skills` `2.9.0`), `catalog/skills.yml` (`academic-writing-skills` and `paper-review` sync notes), `test-corpus/integration/manifest-observations.json`, `docs/accepted-source-verification.md`, `docs/glossary{,.zh-TW}.md`, `docs/verification{,.zh-TW}.md`, and `tests/test_academic_manifest_observation.py` to `academic-writing-skills` `v2.9.0` (`f37d4cab`, PR #87): multi-study citation synthesis rules (EN/zh-TW/zh-CN) and matching `paper-review` checks, non-blocking paragraph-scoped `PROSE012` closer cue (`"severity": "diagnostic"`), and the read-only OOXML-grounded author default `.docx` formatting baseline. The accepted baseline stays `1.3.24`.
+
 ## [1.11.5] - 2026-12-28
 
 ### Changed
@@ -2717,7 +2723,8 @@ Pinning `marketplace.json` plugin `ref` to `v0.1.0` is deferred — see
   matching, default-branch ↔ marketplace `ref` matching.
 - `LICENSE` — MIT.
 
-[Unreleased]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.11.5...HEAD
+[Unreleased]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.11.6...HEAD
+[1.11.6]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.11.5...v1.11.6
 [1.11.5]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.11.4...v1.11.5
 [1.11.4]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.11.3...v1.11.4
 [1.11.3]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.11.2...v1.11.3

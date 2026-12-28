@@ -5,7 +5,7 @@
 > Gemini commands below are preserved historical evidence only. Current machine
 > status is catalog v4 plus the optional `agent-collab-harness` extension.
 
-**Current catalog sync:** 2026-12-28 for catalog 1.11.5 docs.
+**Current catalog sync:** 2026-12-28 for catalog 1.11.6 docs.
 Current machine-readable status lives in
 [`catalog/skills.yml`](../catalog/skills.yml): 18 active skills across
 5 plugins plus 2 registered optional companions (`technical-visual-explainer`
@@ -28,6 +28,11 @@ Static schema checks do not establish live host behavior. Report-only monthly he
 **Tester:** Claude (Opus 4.7) against the user's real workspace (1100+
 papers in `knowledge-base`, active Zotero library, live NotebookLM
 session).
+
+## 2026-12-28 — v1.11.6 Academic Writing v2.9.0 Sync (T1)
+
+- **`academic-writing-skills` (`v2.9.0`, commit `f37d4cab`, PR #87):** Multi-study citation synthesis rules and a 4-row relation-to-closing table across EN/zh-TW/zh-CN (`introduction-and-study-context.md`, `discussion-and-limitations.md`, `prose-and-citation-editing.md`, `banned_words.md`, plus matching `paper-review/SKILL.md` Framing & Discussion checks), non-blocking paragraph-scoped `PROSE012` closer cue (`"severity": "diagnostic"`, excluding literal `show up` while retaining `show up to`) in `audit_prose_patterns.py`, and a read-only OOXML-grounded author default `.docx` formatting baseline in `figures-tables-and-supplements.md` (overridden by active venue guides).
+- **Manifest observation sync:** Updated `marketplace.json` (`1.11.6`, `academic-writing-skills` `2.9.0`), `catalog/skills.yml`, `test-corpus/integration/manifest-observations.json`, `docs/accepted-source-verification.md`, `docs/glossary{,.zh-TW}.md`, and `tests/test_academic_manifest_observation.py`. Accepted baseline remains `1.3.24`; floating ref remains `main`.
 
 ## 2026-12-28 — v1.11.5 Research Hub v1.17.0 Citation Verification & Undermind-Parity Sync (T1)
 
