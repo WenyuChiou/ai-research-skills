@@ -136,13 +136,18 @@ observation at commit `970ecbebce289f0b024651111e89e6cef6d75c55`, with tree
 review. The accepted Hub baseline remains 0.5.20, and the floating installation
 ref remains `master`. No source-content or host-loading acceptance is renewed.
 
-The current academic-writing-skills 2.8.2 cache observation follows `main`
-at commit `1878310b5fa51afabdcd1757154852a4f3e8b8cd`, tree
+The current academic-writing-skills 2.9.0 cache observation follows `main`
+at commit `f37d4cabb72134a7292c15320421d1be213a5871`, tree
+`403d3bedaa956bf1fd7b4a33dd88471f9d7afcbf` and plugin manifest blob
+`0cca8acf01c415d1f96c6d544853cd0512a8e139` (GitHub Release `v2.9.0`, PR #87).
+The accepted snapshot remains 1.3.24. This refresh covers only the manifest.
+
+The previous academic-writing-skills 2.8.2 cache observation was bound to commit
+`1878310b5fa51afabdcd1757154852a4f3e8b8cd`, tree
 `95eeabc3d1e2e8aab57c22004f760ca6ab50e994` and plugin manifest blob
-`8351f84be47023ef6b5fcbefc3f38934a27100e5` (including docs-only badge-polish PR #85).
-The previous `2.8.2` observation was at commit `655db5d364e5967301d81d533ff360127415672b`,
-tree `842f52bfba9a161d9c5ff42c07cf38d753c70f3b`. The accepted snapshot remains
-1.3.24. This refresh covers only the manifest.
+`8351f84be47023ef6b5fcbefc3f38934a27100e5` (including docs-only badge-polish PR #85;
+earlier `2.8.2` observation: commit `655db5d364e5967301d81d533ff360127415672b`,
+tree `842f52bfba9a161d9c5ff42c07cf38d753c70f3b`).
 
 The previous academic-writing-skills 2.7.3 cache observation was bound to commit
 `d55b2143568661b34258b4ba287450b8cdeab70b`, tree
