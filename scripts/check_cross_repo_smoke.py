@@ -100,11 +100,20 @@ def _valid_svg() -> str:
     )
 
 
+def _resolve_aws_manuscript_check(home: Path) -> Path:
+    """Prefer canonical flat deploy.ps1/deploy.sh path, falling back to nested repo clone."""
+    candidates = (
+        home / ".agents" / "skills" / "academic-writing-skills" / "scripts" / "manuscript_check.py",
+        home / ".agents" / "skills" / "academic-writing-skills" / "skills" / "academic-writing-skills" / "scripts" / "manuscript_check.py",
+    )
+    return next((p for p in candidates if p.is_file()), candidates[0])
+
+
 def run_installed_probe() -> list[str]:
     errors: list[str] = []
     home = Path.home()
     tve_script = home / ".agents" / "skills" / "technical-visual-explainer" / "scripts" / "audit_figures_manifest.py"
-    aws_mc = home / ".agents" / "skills" / "academic-writing-skills" / "skills" / "academic-writing-skills" / "scripts" / "manuscript_check.py"
+    aws_mc = _resolve_aws_manuscript_check(home)
     for label, path in (("TVE audit_figures_manifest.py", tve_script), ("AWS manuscript_check.py", aws_mc)):
         if not path.is_file():
             errors.append(f"missing deployed script for {label}: {path}")
