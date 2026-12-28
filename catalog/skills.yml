@@ -30,7 +30,7 @@ families:
     install:
       summary: Install all packaged research-hub skills through the research-hub CLI; `setup` is the recommended onboarding (init + install + persona + optional NotebookLM login in one command), and `open` (in `research-hub-pipeline>=1.3.0` or source install; check `research-hub open --help` first) launches the local SQLite visual workstation.
       commands:
-        - pip install -U "research-hub-pipeline>=1.16.0"
+        - pip install -U "research-hub-pipeline>=1.17.0"
         - research-hub setup --persona researcher  # or: analyst | humanities | internal
       optional_commands:
         - pip install "research-hub-pipeline[playwright]"
@@ -145,6 +145,19 @@ families:
           references, synced dual schemas, version-aware
           `WritingAdapter.manuscript_check` for AWS `<2.5.0` vs `>=2.5.0`, and
           `workspace manuscript check` analysis-audit CLI flags.
+          Sync note (`research-hub` `v1.17.0` / `0.5.72`, 2026-12-28): PyPI
+          `research-hub-pipeline==1.17.0` (wheel SHA-256
+          `3712d4d40aff11bb8c8a08a537686d7f4a548c6b04bb0252694d9a309ce0410e`,
+          `master` commit `970ecbeb`, PR #372 plus workflow checkpoint/acceptance
+          PRs #374/#375) adds multi-registry `verify_reference_metadata`
+          (arXiv Atom with explicit `vN` conflict detection, CrossRef, OpenAlex,
+          DataCite, Semantic Scholar), SSRF/redirect-bounded `fetch_oa_fulltext`
+          with EuropePMC JATS XML fallback and `.paper/source_texts/<slug>.txt`,
+          epistemic-safe `auto_signals`/`screening_status`, Nature/Vancouver/APA
+          `_parse_in_doc_references`, `[DISPUTED QUOTE — NOT IN SOURCE]`
+          propagation across audit/Obsidian/Zotero, MCP `sync_manuscript_citations`
+          `verify_online`+`fetch_oa`, and `analysis_verifier.py` claim-metric
+          cross-checking.
         lifecycle_status: active
         workflow_stages: [discover, synthesize, cross-cutting]
         runtime_mode: hybrid
@@ -457,6 +470,13 @@ families:
           Sync note (`research-hub` `v1.16.0` / `0.5.68`, 2026-12-22, commit `d07b9a4f`): adds
           `extraction_quality` tagging, Two-Pass `check-analysis` handoff,
           and `context revision-impact` R1->R2 cascade trace.
+          Sync note (`research-hub` `v1.17.0` / `0.5.72`, 2026-12-28, commit `970ecbeb`): adds
+          multi-registry `verify_reference_metadata`, SSRF/redirect-bounded
+          `fetch_oa_fulltext` + EuropePMC JATS XML + `.paper/source_texts/<slug>.txt`,
+          epistemic-safe `auto_signals`/`screening_status`, Nature/Vancouver/APA
+          `_parse_in_doc_references`, `[DISPUTED QUOTE — NOT IN SOURCE]`
+          propagation across audit/Obsidian/Zotero, and MCP
+          `sync_manuscript_citations` `verify_online`+`fetch_oa`.
         lifecycle_status: active
         workflow_stages: [synthesize, write]
         runtime_mode: instructions

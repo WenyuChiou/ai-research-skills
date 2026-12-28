@@ -4,7 +4,7 @@
 > catalog、marketplace、install 或 routing surface。下方 Gemini 指令只保留為歷史
 > 證據。目前 machine-readable 狀態是 catalog v4 與選配 `agent-collab-harness`。
 
-**目前 catalog 同步：** 2026-12-23，對應 catalog 1.11.4 文件。
+**目前 catalog 同步：** 2026-12-28，對應 catalog 1.11.5 文件。
 機器可讀狀態以 [`catalog/skills.yml`](../catalog/skills.yml) 為準：
 5 個 plugin、18 個 active skills 另登記 2 個選配伴隨技能（`technical-visual-explainer`
 `v1.2.0`、`research-talk-coach` `v1.0.0`）；`research-workspace` 有 13 個 skills，
@@ -26,6 +26,11 @@ Phase 2 閉環接線：`research-hub` / `research-workspace`（`v1.15.0` / `0.5.
 完整逐項命令、預期、實際輸出與證據路徑見英文版 [verification.md](verification.md)。本檔提供中文使用者的快速摘要與本次 pass 變更紀錄。
 
 [`catalog/skills.yml`](../catalog/skills.yml) 的 `verified_on` 欄位是機器可讀的真實來源。
+
+## 2026-12-28 — v1.11.5 Research Hub v1.17.0 引文驗證與 Undermind 對齊同步（T1）
+
+- **`research-hub` / `research-workspace`（`v1.17.0` / `0.5.72`，commit `970ecbeb`，PR #372 + PR #374/#375，PyPI `research-hub-pipeline==1.17.0`，wheel SHA-256 `3712d4d40aff11bb8c8a08a537686d7f4a548c6b04bb0252694d9a309ce0410e`）：** 新增多資料庫 `verify_reference_metadata`（arXiv Atom 顯式 `vN` 衝突偵測、CrossRef、OpenAlex、DataCite、Semantic Scholar）、SSRF/重新導向受限的 `fetch_oa_fulltext` + EuropePMC JATS XML 回退與 `.paper/source_texts/<slug>.txt`、認識論安全的 `auto_signals`/`screening_status`、Nature/Vancouver/APA `_parse_in_doc_references`、`[DISPUTED QUOTE — NOT IN SOURCE]` 跨稽核/Obsidian/Zotero 傳播、MCP `sync_manuscript_citations` `verify_online`+`fetch_oa`、`analysis_verifier.py` 主張指標交叉核查，以及工作流檢查點與核可規則更新（`31/31` CI + Greptile Review 全綠；Pre-PR Round 1–2 與 Astra Option-B Round 1–2 均通過、`0` must-fix）。
+- **Manifest observation 與預覽圖釘選同步：** 更新 `marketplace.json`（`1.11.5`、`research-workspace` `0.5.72`）、`catalog/skills.yml`（`research-hub-pipeline>=1.17.0`）、`test-corpus/integration/manifest-observations.json`、`docs/accepted-source-verification.md` 及 5 語系 README 中的 Research Hub 預覽圖 commit（`cb82a9dc` -> `970ecbeb`）。Accepted Hub baseline 維持 `0.5.20`。
 
 ## 2026-12-23 — v1.11.4 子儲存庫徽章精修同步（T1）
 
