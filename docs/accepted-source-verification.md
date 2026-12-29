@@ -136,11 +136,17 @@ observation at commit `970ecbebce289f0b024651111e89e6cef6d75c55`, with tree
 review. The accepted Hub baseline remains 0.5.20, and the floating installation
 ref remains `master`. No source-content or host-loading acceptance is renewed.
 
-The current academic-writing-skills 2.9.0 cache observation follows `main`
-at commit `f37d4cabb72134a7292c15320421d1be213a5871`, tree
+The current academic-writing-skills 2.11.0 cache observation follows `main`
+at commit `a80b8e719c12db6b053352d142599d0e0b59720d`, tree
+`2d9c1fd03815abdd6f1cf97854a79849227ac73e` and plugin manifest blob
+`af5b588718492ddc036f853ed3bb87674780a907` (GitHub Release `v2.11.0`, PR #89;
+incorporates `v2.10.0` commit `7b06129550ab2a28b6d02c8ce9cffe84a44ab265`, PR #88).
+The accepted snapshot remains 1.3.24. This refresh covers only the manifest.
+
+The previous academic-writing-skills 2.9.0 cache observation was bound to commit
+`f37d4cabb72134a7292c15320421d1be213a5871`, tree
 `403d3bedaa956bf1fd7b4a33dd88471f9d7afcbf` and plugin manifest blob
 `0cca8acf01c415d1f96c6d544853cd0512a8e139` (GitHub Release `v2.9.0`, PR #87).
-The accepted snapshot remains 1.3.24. This refresh covers only the manifest.
 
 The previous academic-writing-skills 2.8.2 cache observation was bound to commit
 `1878310b5fa51afabdcd1757154852a4f3e8b8cd`, tree

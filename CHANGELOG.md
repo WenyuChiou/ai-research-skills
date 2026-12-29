@@ -15,6 +15,15 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.11.7] - 2026-12-28
+
+### Changed
+
+- Synchronized `.claude-plugin/marketplace.json` (`1.11.7`, `academic-writing-skills` `2.11.0`), `catalog/skills.yml` (`academic-writing-skills` and `paper-review` sync notes), `test-corpus/integration/manifest-observations.json`, `docs/accepted-source-verification.md`, `docs/glossary{,.zh-TW}.md`, `docs/verification{,.zh-TW}.md`, and `tests/test_academic_manifest_observation.py` to `academic-writing-skills` `v2.11.0` (`a80b8e71`, PR #89; also incorporating `v2.10.0` `7b061295`, PR #88):
+  - `v2.10.0`: `exemplar-style-calibration.md` (EN/zh-TW/zh-CN, metadata-only `.research/exemplar_style_profile.yml` + proactive open-access paper discovery without paywall/CAPTCHA bypass), optional `audience` + `exemplar_style_profile` fields in `manuscript_state_template.json`, `--exemplar-profile` wiring in `build_context_envelope.py` and `run_scoped_manuscript_pass.py` (`EXEMPLAR STYLE:` + `Onboarding reminder:` bounded header and `pass_manifest.json` hashes), and active `READER:` checks in `paper-review/SKILL.md`.
+  - `v2.11.0`: study-as-narrative-subject and role-before-detail order across `methods-and-assumptions.md`, `introduction-and-study-context.md`, `outline-to-paragraph.md`, `structure-and-flow-review.md`, `prose-and-citation-editing.md`, `field-writing-profiles.md`, `paper-review/SKILL.md` Pass 2, and `academic-writing-skills/SKILL.md`, plus stdlib YAML apostrophe/comment hardening (`_can_open_yaml_quote` + `bracket_depth`) and row-7 `reviewer preferences` wording.
+  - The accepted baseline stays `1.3.24`; floating ref stays `main`.
+
 ## [1.11.6] - 2026-12-28
 
 ### Changed
@@ -2723,7 +2732,8 @@ Pinning `marketplace.json` plugin `ref` to `v0.1.0` is deferred — see
   matching, default-branch ↔ marketplace `ref` matching.
 - `LICENSE` — MIT.
 
-[Unreleased]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.11.6...HEAD
+[Unreleased]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.11.7...HEAD
+[1.11.7]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.11.6...v1.11.7
 [1.11.6]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.11.5...v1.11.6
 [1.11.5]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.11.4...v1.11.5
 [1.11.4]: https://github.com/WenyuChiou/ai-research-skills/compare/v1.11.3...v1.11.4

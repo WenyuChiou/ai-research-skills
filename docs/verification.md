@@ -5,7 +5,7 @@
 > Gemini commands below are preserved historical evidence only. Current machine
 > status is catalog v4 plus the optional `agent-collab-harness` extension.
 
-**Current catalog sync:** 2026-12-28 for catalog 1.11.6 docs.
+**Current catalog sync:** 2026-12-28 for catalog 1.11.7 docs.
 Current machine-readable status lives in
 [`catalog/skills.yml`](../catalog/skills.yml): 18 active skills across
 5 plugins plus 2 registered optional companions (`technical-visual-explainer`
@@ -28,6 +28,13 @@ Static schema checks do not establish live host behavior. Report-only monthly he
 **Tester:** Claude (Opus 4.7) against the user's real workspace (1100+
 papers in `knowledge-base`, active Zotero library, live NotebookLM
 session).
+
+## 2026-12-28 — v1.11.7 Academic Writing v2.11.0 Sync (T1)
+
+- **`academic-writing-skills` (`v2.11.0`, commit `a80b8e71`, PR #89; incorporates `v2.10.0` `7b061295`, PR #88):**
+  - `v2.10.0`: Added `exemplar-style-calibration.md` (EN/zh-TW/zh-CN) with precedence guardrails, metadata-only `.research/exemplar_style_profile.yml`, and proactive open-access paper discovery (never bypassing paywalls/CAPTCHA); added optional `audience` + `exemplar_style_profile` fields to `manuscript_state_template.json`; wired `--exemplar-profile` into `build_context_envelope.py` and `run_scoped_manuscript_pass.py` (`EXEMPLAR STYLE:` + `Onboarding reminder:` bounded header and `pass_manifest.json` hashes); upgraded `paper-review/SKILL.md` `READER:` to active onboarding, register-drift, and precedence checks.
+  - `v2.11.0`: Added study-as-narrative-subject and role-before-detail order across `methods-and-assumptions.md`, `introduction-and-study-context.md`, `outline-to-paragraph.md`, `structure-and-flow-review.md`, `prose-and-citation-editing.md`, `field-writing-profiles.md`, `paper-review/SKILL.md` Pass 2, and `academic-writing-skills/SKILL.md` (EN/zh-TW/zh-CN; no `FLOW008` regex), plus stdlib YAML apostrophe/comment hardening (`_can_open_yaml_quote` + `bracket_depth`) and row-7 `reviewer preferences` wording.
+- **Manifest observation sync:** Updated `marketplace.json` (`1.11.7`, `academic-writing-skills` `2.11.0`), `catalog/skills.yml`, `test-corpus/integration/manifest-observations.json`, `docs/accepted-source-verification.md`, `docs/glossary{,.zh-TW}.md`, and `tests/test_academic_manifest_observation.py`. Accepted baseline remains `1.3.24`; floating ref remains `main`.
 
 ## 2026-12-28 — v1.11.6 Academic Writing v2.9.0 Sync (T1)
 
