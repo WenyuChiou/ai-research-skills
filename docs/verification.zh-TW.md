@@ -4,7 +4,7 @@
 > catalog、marketplace、install 或 routing surface。下方 Gemini 指令只保留為歷史
 > 證據。目前 machine-readable 狀態是 catalog v4 與選配 `agent-collab-harness`。
 
-**目前 catalog 同步：** 2026-12-28，對應 catalog 1.11.6 文件。
+**目前 catalog 同步：** 2026-12-28，對應 catalog 1.11.7 文件。
 機器可讀狀態以 [`catalog/skills.yml`](../catalog/skills.yml) 為準：
 5 個 plugin、18 個 active skills 另登記 2 個選配伴隨技能（`technical-visual-explainer`
 `v1.2.0`、`research-talk-coach` `v1.0.0`）；`research-workspace` 有 13 個 skills，
@@ -26,6 +26,13 @@ Phase 2 閉環接線：`research-hub` / `research-workspace`（`v1.15.0` / `0.5.
 完整逐項命令、預期、實際輸出與證據路徑見英文版 [verification.md](verification.md)。本檔提供中文使用者的快速摘要與本次 pass 變更紀錄。
 
 [`catalog/skills.yml`](../catalog/skills.yml) 的 `verified_on` 欄位是機器可讀的真實來源。
+
+## 2026-12-28 — v1.11.7 Academic Writing v2.11.0 同步（T1）
+
+- **`academic-writing-skills`（`v2.11.0`，commit `a80b8e71`，PR #89；含 `v2.10.0` `7b061295`，PR #88）：**
+  - `v2.10.0`：新增 `exemplar-style-calibration.md`（EN/zh-TW/zh-CN），含優先順序護欄、僅存中繼資料的 `.research/exemplar_style_profile.yml` 與主動檢索公開取用（OA）論文（不繞過付費牆／CAPTCHA）；於 `manuscript_state_template.json` 新增可選 `audience` 與 `exemplar_style_profile` 欄位；於 `build_context_envelope.py` 與 `run_scoped_manuscript_pass.py` 接線 `--exemplar-profile`（`EXEMPLAR STYLE:` + `Onboarding reminder:` 邊界摘要與 `pass_manifest.json` 雜湊）；將 `paper-review/SKILL.md` 的 `READER:` 升級為主動引導、語域漂移與優先順序檢查。
+  - `v2.11.0`：於 `methods-and-assumptions.md`、`introduction-and-study-context.md`、`outline-to-paragraph.md`、`structure-and-flow-review.md`、`prose-and-citation-editing.md`、`field-writing-profiles.md`、`paper-review/SKILL.md` Pass 2 與 `academic-writing-skills/SKILL.md`（EN/zh-TW/zh-CN，未新增 `FLOW008` regex）加入「以研究為主體、角色先於細節」的敘述順序規則，並補強 stdlib YAML 撇號／註解邊界（`_can_open_yaml_quote` + `bracket_depth`）與第 7 列 `reviewer preferences` 措辭。
+- **Manifest observation 同步：** 更新 `marketplace.json`（`1.11.7`、`academic-writing-skills` `2.11.0`）、`catalog/skills.yml`、`test-corpus/integration/manifest-observations.json`、`docs/accepted-source-verification.md`、`docs/glossary{,.zh-TW}.md` 及 `tests/test_academic_manifest_observation.py`。Accepted baseline 維持 `1.3.24`；floating ref 維持 `main`。
 
 ## 2026-12-28 — v1.11.6 Academic Writing v2.9.0 同步（T1）
 
